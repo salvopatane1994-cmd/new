@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mungibeddu Pizzeria</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Mungibeddu, pizzeria d'asporto e a domicilio a Milo, alle pendici dell'Etna. Impasto con farine tipo 0, tipo 1 e grano antico siciliano Perciasacchi bio.">
+<meta name="description" content="Mungibeddu, pizzeria a domicilio e asporto a Milo, alle pendici dell'Etna. Impasto con farine tipo 0, tipo 1 e grano antico siciliano Perciasacchi bio.">
 <meta name="theme-color" content="#171211">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <!-- Anteprima quando il link viene condiviso (WhatsApp, Facebook, Instagram). Con il dominio definitivo, rendere assoluti gli URL. -->
 <meta property="og:type" content="restaurant">
 <meta property="og:site_name" content="Mungibeddu Pizzeria">
-<meta property="og:title" content="Mungibeddu Pizzeria · Asporto e domicilio a Milo, Etna">
-<meta property="og:description" content="Pizza con grano antico siciliano Perciasacchi bio. Ordina su WhatsApp, ritira o ricevi a casa.">
+<meta property="og:title" content="Mungibeddu Pizzeria · Domicilio e asporto a Milo, Etna">
+<meta property="og:description" content="Pizza con grano antico siciliano Perciasacchi bio. Ordina su WhatsApp e ricevi a casa.">
 <meta property="og:image" content="assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Mungibeddu Pizzeria","slogan":"La nostra terra, i nostri sapori.","servesCuisine":["Pizza","Italiana","Siciliana"],"priceRange":"€","image":"assets/og.jpg","logo":"assets/icon-512.png","hasMenu":"#menu","acceptsReservations":false,"address":{"@type":"PostalAddress","addressLocality":"Milo","addressRegion":"CT","postalCode":"95010","addressCountry":"IT"},"areaServed":["Milo","Zafferana Etnea","Giarre","Sant'Alfio","Riposto"],"potentialAction":{"@type":"OrderAction","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModePickUp","http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"]}}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Mungibeddu Pizzeria","slogan":"La nostra terra, i nostri sapori.","servesCuisine":["Pizza","Italiana","Siciliana"],"priceRange":"€","image":"assets/og.jpg","logo":"assets/icon-512.png","hasMenu":"#menu","acceptsReservations":false,"telephone":"+393928825861","address":{"@type":"PostalAddress","streetAddress":"Via Etnea 37","addressLocality":"Milo","addressRegion":"CT","postalCode":"95010","addressCountry":"IT"},"areaServed":["Milo","Sant'Alfio","Zafferana Etnea"],"potentialAction":{"@type":"OrderAction","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet","http://purl.org/goodrelations/v1#DeliveryModePickUp"]}}
 </script>
 <link rel="preload" as="image" href="assets/pizza-top.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/etna-800.webp" imagesrcset="assets/etna-800.webp 800w, assets/etna-1400.webp 1400w" imagesizes="(max-width:860px) 33vw, 100vw">
@@ -55,7 +55,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:76px;scroll-padding-bottom:120px}
 body{margin:0;background:var(--lava);color:var(--crema);font:400 17px/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 html,body{overflow-x:clip}
 main,footer,section{overflow-x:clip}
@@ -129,16 +129,16 @@ body.ov .top{background:transparent;box-shadow:none;backdrop-filter:none;z-index
 .media.plate img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);-webkit-user-drag:none;pointer-events:none}
 .slide .inner{position:relative;z-index:1;width:100%;max-width:700px;padding:var(--top) var(--gutter-r) 44px var(--gutter);display:flex;flex-direction:column;align-items:center}
 .slide .media{width:var(--img);height:var(--img);flex:none;margin-bottom:30px;position:relative}
-.media.hero-pizza img{width:100%;height:100%;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);animation:spin 70s linear infinite;-webkit-user-drag:none;pointer-events:none}
+.media.hero-pizza img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);animation:spin 70s linear infinite;-webkit-user-drag:none;pointer-events:none}
 .hero-pizza::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(232,102,42,.28),transparent 65%);z-index:-1;animation:glow 4s ease-in-out infinite alternate}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes glow{from{opacity:.5;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
 .slide h1,.slide h2{font:italic 500 clamp(38px,6vw,64px)/1.06 var(--f-title);color:var(--oro);margin-bottom:16px}
 .slide p{color:var(--crema);margin:0 0 26px;max-width:32em;font-size:clamp(17px,1.7vw,20px);line-height:1.6}
 .slide .launch-row{margin-bottom:0}
-.sdots{display:flex;justify-content:center;gap:10px;margin-top:26px}
-.dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(246,238,224,.3);transition:background .4s,transform .4s}
-.dot.on{background:var(--crema);transform:scale(1.15)}
+.sdots{display:flex;justify-content:center;gap:2px;margin-top:16px}
+.dot{position:relative;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:transparent}.dot::after{content:"";position:absolute;inset:10px;border-radius:50%;background:rgba(246,238,224,.3);transition:background .4s,transform .4s}
+.dot.on::after{background:var(--crema);transform:scale(1.15)}
 .arrow{position:absolute;z-index:3;top:calc(var(--top) + var(--img) / 2);transform:translateY(-50%);width:48px;height:48px;border:0;background:transparent;color:var(--crema);display:grid;place-items:center;transition:color .3s,transform .3s}
 .arrow svg{width:30px;height:30px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
 .arrow:hover{color:var(--oro)}
@@ -192,7 +192,7 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 .feature{display:grid;grid-template-columns:.95fr 1.05fr;align-items:stretch;background:var(--inchiostro);color:var(--crema);border-radius:26px;overflow:hidden;margin-bottom:60px;scroll-margin-top:150px}
 .feature > *{min-width:0}
 .feature .im{position:relative;min-height:280px}
-.feature .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .feature .tx{padding:34px 34px 30px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .feature .lab{font:italic 500 24px var(--f-title);color:var(--oro)}
 .feature h3{font:italic 500 clamp(40px,5vw,58px)/1 var(--f-title)}
@@ -204,7 +204,7 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 
 /* ---------- fasce parallasse ---------- */
 .para{position:relative;overflow:hidden;min-height:440px;display:grid;place-items:center;text-align:center;padding-block:90px}
-.para .pbg{position:absolute;left:0;right:0;top:-22%;height:144%;will-change:transform}
+.para .pbg{position:absolute;left:0;right:0;top:-30%;height:160%;will-change:transform}
 .para .pbg img{width:100%;height:100%;object-fit:cover}
 .para::after{content:"";position:absolute;inset:0;background:rgba(23,18,17,.55)}
 .para .inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding-left:var(--gutter);padding-right:var(--gutter-r)}
@@ -222,7 +222,7 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 .impasto{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:90px;text-align:left}
 .impasto > *{min-width:0}
 .impasto .ph{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5}
-.impasto .ph img{position:absolute;left:0;right:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.impasto .ph img{position:absolute;left:0;right:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
 .impasto .ph .badge{position:absolute;right:18px;bottom:18px;width:120px;height:120px;border-radius:50%;background:var(--bordeaux);color:var(--crema);display:grid;place-items:center;text-align:center;font:italic 500 19px/1.1 var(--f-title);padding:14px}
 .impasto .story p{margin:0 0 16px;color:var(--muted-l)}
 .impasto .story h3{font:italic 500 clamp(30px,3.6vw,42px)/1.1 var(--f-title);color:var(--inchiostro);margin-bottom:18px}
@@ -242,16 +242,16 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 .home{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:70px}
 #ordina .notify{margin-top:70px}
 .home > *{min-width:0}
-.home-card{position:relative;border-radius:26px;overflow:hidden;background:var(--lava-3);min-height:340px;display:flex;align-items:center;padding:40px}
-.home-card img{position:absolute;right:-18%;top:50%;width:70%;margin-top:-35%;border-radius:50%;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.home-card .t{position:relative;z-index:1;max-width:60%}
+.home-card{border-radius:26px;overflow:hidden;background:var(--lava-3);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.home-card img{order:2;position:static;width:100%;height:100%;min-height:320px;object-fit:cover;object-position:center 55%;display:block}
+.home-card .t{order:1;position:relative;z-index:1;background:var(--lava-3);padding:40px;display:flex;flex-direction:column;justify-content:center}
 .home-card .t b{display:block;font:700 clamp(30px,4.2vw,52px)/1 var(--f-body);text-transform:uppercase;letter-spacing:.01em}
 .home-card .t span{display:block;margin-top:10px;font:600 clamp(16px,2vw,22px) var(--f-body);letter-spacing:.16em;color:var(--oro);text-transform:uppercase}
 .home-txt .lab{font:italic 500 24px var(--f-title);color:var(--brace)}
 .home-txt h3{font:500 18px/1.4 var(--f-body);letter-spacing:.08em;text-transform:uppercase;margin:6px 0 14px}
 .home-txt p{color:var(--muted-d);margin:0 0 24px}
 .home-txt .row{display:flex;align-items:center;gap:14px;text-decoration:none;font:500 13px var(--f-body);letter-spacing:.22em;text-transform:uppercase}
-@media (max-width:860px){.home{grid-template-columns:1fr}.home-card{min-height:280px;padding:28px}.home-card img{width:78%;right:-30%;margin-top:-39%}.home-card .t{max-width:68%}}
+@media (max-width:900px){.home{grid-template-columns:1fr}.home-card{display:flex;flex-direction:column}.home-card .t{order:1;width:100%;box-sizing:border-box;padding:28px 24px 22px}.home-card .t b{font-size:clamp(28px,8vw,36px)}.home-card img{order:2;width:100%;min-height:0;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 55%}}
 
 /* ---------- menu ---------- */
 .menu-sec .head{text-align:center;margin-bottom:40px}
@@ -268,7 +268,7 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 @keyframes panelIn{from{opacity:0;transform:translateY(16px)}}
 .banner{position:relative;height:150px;border-radius:22px;overflow:hidden;margin-bottom:8px;display:flex;align-items:flex-end;padding:18px 22px}
 @media (max-width:700px){.banner{height:118px;padding:14px 18px}}
-.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,18,17,.85),rgba(23,18,17,.05) 75%)}
 .banner h3{position:relative;z-index:1;font:italic 500 clamp(32px,4.4vw,46px)/1 var(--f-title);color:var(--crema);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .banner h3 small{font:500 12px var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--oro)}
@@ -277,21 +277,30 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 .mi{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(59,35,24,.13)}
 .mi-open{all:unset;cursor:pointer;display:block;min-width:0;border-radius:8px}
 .mi-open:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
-.mi-open:hover h4{color:var(--bordeaux)}
+.mi-open:hover .mi-name{color:var(--bordeaux)}
 .mi .more{display:inline-block;margin-top:6px;font:500 11px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-l);text-decoration:underline;text-underline-offset:3px}
 .tags{display:inline-flex;gap:5px;vertical-align:2px;margin-left:8px}
 .tag{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%}
 .tag svg{width:13px;height:13px}
 .tag.hot{background:#F6DCD5;color:#B3261E}.tag.veg{background:#DDEBD3;color:#3F7A2A}
 .mi > div{min-width:0}
-.mi h4{display:inline;font:500 16px/1.25 var(--f-body);transition:color .25s;letter-spacing:.12em;text-transform:uppercase;color:var(--inchiostro)}
+.mi .mi-name{display:inline;font:500 16px/1.25 var(--f-body);transition:color .25s;letter-spacing:.12em;text-transform:uppercase;color:var(--inchiostro)}
 .mi p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted-l)}
 .mi .tip{display:inline-block;margin-top:6px;font:500 11px var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--bordeaux)}
 .mi .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .mi .side b{font:italic 600 22px var(--f-title);color:var(--inchiostro);white-space:nowrap}
-.plus{width:36px;height:36px;border-radius:50%;border:1px solid var(--bordeaux);background:transparent;color:var(--bordeaux);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .3s,color .3s,transform .3s}
+.plus{width:44px;height:44px;border-radius:50%;border:1px solid var(--bordeaux);background:transparent;color:var(--bordeaux);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .3s,color .3s,transform .3s}
 .plus:hover{background:var(--bordeaux);color:var(--crema);transform:rotate(90deg)}
 .plus.done{background:#5d8a3e;border-color:#5d8a3e;color:#fff}
+.qty-badge{display:none;align-items:center;margin-left:8px;background:var(--bordeaux);color:var(--crema);border-radius:999px;padding:2px 9px;font:600 12px var(--f-body);letter-spacing:.04em;vertical-align:3px;white-space:nowrap}
+.qty-badge:not([hidden]){display:inline-flex}
+.mi.in-cart .mi-name{color:var(--bordeaux)}
+.mi.in-cart .plus{display:none}
+.qty-ctl{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--bordeaux);border-radius:999px;padding:3px;background:rgba(122,30,43,.06)}
+.qty-ctl[hidden]{display:none}
+.qty-ctl button{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--bordeaux);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .25s,color .25s}
+.qty-ctl button:hover,.qty-ctl button:active{background:var(--bordeaux);color:var(--crema)}
+.qty-ctl .q{min-width:26px;text-align:center;font:600 16px var(--f-body);color:var(--inchiostro)}
 .allergeni{font-size:14px;color:var(--muted-l);border-top:1px solid rgba(59,35,24,.15);padding-top:18px}
 
 /* ---------- scheda pizza ---------- */
@@ -302,10 +311,10 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 @media (min-width:761px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(540px,92vw);max-height:88vh;border-radius:26px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .3s}.sheet.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto;visibility:visible}}
 .sheet .grab{width:44px;height:4px;border-radius:4px;background:rgba(59,35,24,.25);margin:10px auto 0;flex:none}
 @media (min-width:761px){.sheet .grab{display:none}}
-.sh-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(23,18,17,.55);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center}
+.sh-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(23,18,17,.55);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center}
 .sh-scroll{overflow-y:auto;overscroll-behavior:contain}
 .sh-im{position:relative;margin:12px 16px 0;border-radius:20px;overflow:hidden;aspect-ratio:16/9}
-.sh-im img{width:100%;height:100%;object-fit:cover}
+.sh-im img{width:100%;height:100%;object-fit:cover;object-position:center}
 .sh-im small{position:absolute;left:10px;bottom:8px;font:500 10px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(23,18,17,.55);border-radius:999px;padding:3px 9px}
 .sh-body{padding:18px 22px 8px}
 .sh-cat{font:500 11px var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--bordeaux)}
@@ -381,6 +390,7 @@ footer small{display:block;font-size:13.5px;opacity:.85}
 .ob-in .btn{flex:1;justify-content:center;padding:15px 12px;white-space:nowrap;letter-spacing:.14em}
 .orderbar.show{transform:none;visibility:visible;transition:transform .5s var(--ease)}
 @media (min-width:861px){.orderbar{display:none}}
+@media (max-width:860px){footer{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 
 /* ---------- stato aperto / chiuso ---------- */
 .st{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1.3 var(--f-body);color:var(--crema)}
@@ -575,7 +585,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     <button class="burger" type="button" id="burger" aria-label="Apri il menù di navigazione" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
-<nav class="menu-ov" id="menuOv" aria-label="Navigazione">
+<nav class="menu-ov" id="menuOv" aria-label="Navigazione" inert>
   <a href="#menu">Menù</a><a href="#impasto">L'impasto</a><a href="#ordina">Come ordinare</a><a href="#contatti">Dove siamo</a>
 </nav>
 
@@ -590,7 +600,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
         <div class="inner">
           <div class="media hero-pizza"><img src="assets/pizza-top.webp" alt="Pizza margherita con bufala e basilico vista dall'alto" width="760" height="760"></div>
           <h1>La nostra terra, i nostri sapori.</h1>
-          <p>Pizza d'asporto e a domicilio alle pendici dell'Etna, con grano antico siciliano Perciasacchi.</p>
+          <p>Pizza a domicilio e da asporto alle pendici dell'Etna, con grano antico siciliano Perciasacchi.</p>
           <div class="launch" data-launch hidden>
             <span class="when" data-when></span>
             <div class="cd" data-cd hidden><div><b data-u="d">0</b><small>Giorni</small></div><div><b data-u="h">0</b><small>Ore</small></div><div><b data-u="m">0</b><small>Min</small></div><div><b data-u="s">0</b><small>Sec</small></div></div>
@@ -619,9 +629,9 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
       </div>
       <div class="slide" data-slide>
         <div class="inner">
-          <div class="media plate"><img src="assets/slide-asporto.webp" fetchpriority="low" decoding="async" alt="Pizza nel cartone da asporto" width="760" height="760"></div>
+          <div class="media plate"><img src="assets/slide-asporto.webp" fetchpriority="low" decoding="async" alt="Pizza nel cartone, pronta per consegna a domicilio o ritiro" width="760" height="760"></div>
           <h2>Mungibeddu a casa tua</h2>
-          <p>Scegli dal menù e invia l'ordine su WhatsApp. Passi a ritirarla calda o te la portiamo noi.</p>
+          <p>Scegli dal menù e invia l'ordine su WhatsApp. Te la portiamo noi a casa, oppure la ritiri calda in pizzeria.</p>
           <a class="btn btn-oro" href="#ordina">Ordina ora</a>
           <div class="sdots"></div>
         </div>
@@ -691,18 +701,18 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     <div class="steps-h"><h2 class="t-title" id="ordina-t" data-a="up">Comu s'ordina<span class="tr">Come ordinare</span></h2><p data-a="up" style="--d:.1s">Senza app e senza commissioni, in tre passi.</p></div>
     <div class="steps">
       <div class="step" data-a="up"><h3>Scegli</h3><p>Aggiungi pizze, fritti e bibite dal menù. Per ogni pizza puoi scegliere l'impasto.</p></div>
-      <div class="step" data-a="up" style="--d:.15s"><h3>Invia su WhatsApp</h3><p>Indica asporto o domicilio e l'orario. L'ordine arriva a noi già scritto, tu premi solo invia.</p></div>
-      <div class="step" data-a="up" style="--d:.3s"><h3>Ritira o ricevi</h3><p>Ti confermiamo l'orario in chat. Passi a prenderla calda, oppure te la portiamo noi.</p></div>
+      <div class="step" data-a="up" style="--d:.15s"><h3>Invia su WhatsApp</h3><p>Scegli domicilio o ritiro e orario (19:30–22:30, mercoledì chiuso). L'ordine arriva a noi già scritto, tu premi solo invia.</p></div>
+      <div class="step" data-a="up" style="--d:.3s"><h3>Ricevi a casa</h3><p>Ti confermiamo l'orario in chat: consegna a casa o ritiro in pizzeria, come preferisci.</p></div>
     </div>
     <div class="home">
       <div class="home-card" data-a="up">
-        <img src="assets/pizza-top.webp" alt="" width="900" height="900" loading="lazy">
+        <img src="assets/cat-stissi.webp" alt="Pizza intera appena sfornata, pronta per domicilio o ritiro" width="1000" height="562" loading="lazy">
         <div class="t"><b>Mungibeddu a casa tua</b><span>Ordina ora!</span></div>
       </div>
       <div class="home-txt" data-a="up" style="--d:.15s">
-        <span class="lab">Domicilio</span>
-        <h3>I sapori dell'Etna, comodamente a casa tua</h3>
-        <p>Consegniamo a Milo e nei paesi vicini: Zafferana Etnea, Sant'Alfio, Giarre e Riposto <span class="todo">zone e costo</span></p>
+        <span class="lab">Domicilio e ritiro</span>
+        <h3>I sapori dell'Etna, a casa tua o da ritirare</h3>
+        <p>Domicilio e ritiro/asporto, stessi orari: giovedì–martedì 19:30–22:30 (mercoledì chiuso). Consegna a pizza: Milo 1€, Sant'Alfio e Zafferana Etnea 1,50€, altri paesi 2€.</p>
         <button class="btn btn-oro" type="button" data-open-cart>Apri il tuo ordine</button>
       </div>
     </div>
@@ -722,9 +732,9 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   <div class="wrap">
     <div class="contact-h"><span class="caps" style="color:var(--bordeaux)" data-a="up">Sutta a Muntagna</span><h2 class="t-title" id="dove-t" data-a="up" style="--d:.1s">Unni semu<span class="tr">Dove siamo</span></h2></div>
     <div class="info">
-      <div data-a="up"><h3>Indirizzo</h3><p>Milo (CT), alle pendici dell'Etna <span class="todo">via e civico</span></p><p><a href="https://www.google.com/maps/search/?api=1&query=Milo+CT" target="_blank" rel="noopener">Apri in Google Maps</a></p></div>
-      <div data-a="up" style="--d:.12s"><h3>Orari</h3><span class="st" data-status hidden></span><ul class="orari-list" id="orariList" hidden></ul><p id="orariTodo">Giorni e orari di apertura <span class="todo">da completare</span></p><p class="muted">Nel weekend conviene ordinare con un po' di anticipo.</p></div>
-      <div data-a="up" style="--d:.24s"><h3>Ordini e domicilio</h3><p>WhatsApp e telefono <span class="todo">numero</span></p><p class="muted">Consegna a Milo e nei paesi vicini <span class="todo">zone e costo</span></p><p data-review hidden><a class="review-link" href="#" target="_blank" rel="noopener">★ Lascia una recensione su Google</a></p></div>
+      <div data-a="up"><h3>Indirizzo</h3><p>Via Etnea 37, Milo (CT) — domicilio e ritiro/asporto</p><p><a href="https://www.google.com/maps/search/?api=1&query=Via+Etnea+37+Milo+CT" target="_blank" rel="noopener">Apri in Google Maps</a></p></div>
+      <div data-a="up" style="--d:.12s"><h3>Orari</h3><span class="st" data-status hidden></span><ul class="orari-list" id="orariList" hidden></ul><p id="orariTodo">Giovedì–martedì 19:30–22:30 · mercoledì chiuso</p><p class="muted">Nel weekend conviene ordinare con un po' di anticipo.</p></div>
+      <div data-a="up" style="--d:.24s"><h3>Ordini, domicilio e ritiro</h3><p>WhatsApp ordini: <a href="https://wa.me/393928825861" target="_blank" rel="noopener">392 882 5861</a></p><p class="muted">Domicilio e ritiro/asporto, stessi orari. Consegna a pizza: Milo 1€ · Sant'Alfio/Zafferana Etnea 1,50€ · altri paesi 2€.</p><p data-review hidden><a class="review-link" href="#" target="_blank" rel="noopener">★ Lascia una recensione su Google</a></p></div>
     </div>
   </div>
 </section>
@@ -750,7 +760,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 <div class="orderbar" id="orderbar"><div class="ob-in"><span class="st" data-status hidden></span><button class="btn btn-oro" type="button" id="obBtn">Ordina ora</button></div></div>
 
 <div class="sh-scrim" id="shScrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true" inert>
   <div class="grab" aria-hidden="true"></div>
   <button class="sh-x" type="button" id="shX" aria-label="Chiudi">×</button>
   <div class="sh-scroll">
@@ -771,19 +781,21 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Il tuo ordine" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Il tuo ordine" aria-hidden="true" inert>
   <header><h2>U to ordini<span class="tr" style="font-size:11px;margin-top:6px">Il tuo ordine</span></h2><button class="x" type="button" id="closeCart" aria-label="Chiudi">×</button></header>
   <div class="dbody">
     <div id="lines"></div>
     <div id="checkout">
       <div class="seg" role="group" aria-label="Modalità">
-        <button type="button" id="m-asporto" aria-pressed="true">Asporto</button>
-        <button type="button" id="m-domicilio" aria-pressed="false">Domicilio</button>
+        <button type="button" id="m-asporto" aria-pressed="false">Ritiro / Asporto</button>
+        <button type="button" id="m-domicilio" aria-pressed="true">Domicilio</button>
       </div>
+      <p class="note" data-launch>Anteprima pre-apertura: stiamo per aprire, gli ordini non sono ancora attivi. Puoi preparare l'ordine e vedere il totale; l'invio si sblocca all'apertura.</p>
       <div class="fld"><label for="f-nome">Nome</label><input id="f-nome" autocomplete="name" placeholder="Il tuo nome"></div>
       <div class="fld" id="zonaWrap" hidden><label for="f-zona">Paese di consegna</label><select id="f-zona"></select></div>
       <div class="fld" id="addrWrap" hidden><label for="f-indirizzo">Indirizzo di consegna</label><input id="f-indirizzo" autocomplete="street-address" placeholder="Via, civico, paese"></div>
-      <div class="fld"><label for="f-ora">Orario desiderato</label><input id="f-ora" type="time" value="20:30"></div>
+      <div class="fld"><label for="f-giorno">Giorno di consegna / ritiro</label><select id="f-giorno"></select></div>
+      <div class="fld"><label for="f-ora">Orario di consegna / ritiro (19:30–22:30)</label><select id="f-ora"></select></div>
       <div class="fld"><label for="f-note">Note</label><textarea id="f-note" placeholder="Citofono, allergie, pizza tagliata…"></textarea></div>
       <label class="consent" for="f-consenso"><input type="checkbox" id="f-consenso"> <span>Voglio ricevere su WhatsApp le novità e le offerte di Mungibeddu. Posso annullare quando voglio scrivendo "STOP". <a href="privacy.html" target="_blank" rel="noopener">Informativa</a></span></label>
     </div>
@@ -794,24 +806,24 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     <div class="tot"><span>Totale</span><b data-total>0€</b></div>
     <p class="err" id="err" role="status"></p>
     <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Invia ordine su WhatsApp</a>
-    <p class="note">Paghi al ritiro o alla consegna. Ti confermiamo l'orario in chat.<br>Inviando l'ordine accetti il trattamento dei dati per gestirlo: <a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
+    <p class="note">Ti confermiamo l'orario in chat. Modalità di pagamento alla consegna: da confermare all'apertura.<br>Inviando l'ordine accetti il trattamento dei dati per gestirlo: <a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
   </div>
 </aside>
 
 <script>
 /* ===== Configurazione: da completare con i dati reali ===== */
 const CONFIG = {
-  whatsapp: "",            // es. "393331234567" (senza + e spazi)
+  whatsapp: "393928825861", // 392 882 5861 (senza + e spazi)
   apertura: "",            // es. "2026-12-12T18:00" — attiva conto alla rovescia e "Avvisami"; dopo questa data spariscono da soli
-  aperturaMese: "dicembre 2026", // testo mostrato finché la data esatta non è decisa
+  aperturaMese: "breve", // data apertura NON ancora decisa: "Apriamo a breve", nessuna data promessa
   canaleWhatsapp: "",      // link del canale WhatsApp, es. "https://whatsapp.com/channel/..."
   recensioniGoogle: "",    // link breve "Chiedi recensioni" dal Profilo dell'attività su Google
   instagram: "", facebook: "",
   // Orari per giorno (0 = domenica … 6 = sabato). Più fasce possibili; se si chiude dopo mezzanotte scrivere es. ["18:30","00:30"].
   // Esempio: orari: {0:[["18:30","23:30"]], 1:[], 2:[["18:30","23:30"]], …}  — vuoto = stato e orari nascosti
-  orari: {},
-  // Paesi serviti a domicilio e costo di consegna in euro. Esempio: [{paese:"Milo",costo:0},{paese:"Zafferana Etnea",costo:2}]
-  zone: [],
+  orari: {0:[["19:30","22:30"]],1:[["19:30","22:30"]],2:[["19:30","22:30"]],3:[],4:[["19:30","22:30"]],5:[["19:30","22:30"]],6:[["19:30","22:30"]]}, // giovedì-martedì, mercoledì chiuso
+  // Paesi serviti a domicilio e costo di consegna A PIZZA in euro.
+  zone: [{paese:"Milo",costo:1},{paese:"Sant'Alfio",costo:1.5},{paese:"Zafferana Etnea",costo:1.5},{paese:"Altri paesi",costo:2}], // costo A PIZZA, non a consegna
   minimoDomicilio: 0,      // ordine minimo per il domicilio in euro (0 = nessuno)
   impasti: ["Classico", "Etna", "Ai cereali"]
 };
@@ -857,7 +869,7 @@ aggiornaStato();setInterval(aggiornaStato,60000);
   }
   if(CONFIG.recensioniGoogle){document.querySelectorAll("[data-review]").forEach(p=>{p.hidden=false;p.querySelector("a").href=CONFIG.recensioniGoogle})}
   const soc={instagram:CONFIG.instagram,facebook:CONFIG.facebook,whatsapp:CONFIG.canaleWhatsapp||(CONFIG.whatsapp&&"https://wa.me/"+CONFIG.whatsapp)};
-  document.querySelectorAll(".social a").forEach(a=>{const k=a.getAttribute("aria-label").toLowerCase();if(soc[k]){a.href=soc[k];a.target="_blank";a.rel="noopener"}});
+  document.querySelectorAll(".social a").forEach(a=>{const k=a.getAttribute("aria-label").toLowerCase();if(soc[k]){a.href=soc[k];a.target="_blank";a.rel="noopener"}else a.hidden=true});
 })();
 
 /* ===== Menù (dal menù cartaceo) ===== */
@@ -869,7 +881,7 @@ const MENU = [
  {id:"stissi", t:"Sempri i stissi", g:"Le classiche", img:"cat-stissi.webp", kind:"pizza", items:[
   ["biancaneve","Biancaneve",5,"Doppia mozzarella fiordilatte, olio evo, basilico"],
   ["tedesca","Tedesca",7,"Salsa di pomodoro, mozzarella fiordilatte, würstel, patatine fritte, olio evo"],
-  ["vulcanica","Vulcanica",7,"Salsa di pomodoro, mozzarella fiordilatte, salame piccante, olio evo, basilico","Etna"],
+  ["vulcanica","Vulcanica",7,"Salsa di pomodoro, mozzarella fiordilatte, salame piccante, cipolletta fresca, olio evo, basilico","Etna"],
   ["norma","Norma",7.5,"Salsa di pomodoro, melanzane fritte, ricotta salata, olio evo, basilico"],
   ["ionica","Ionica",7.5,"Salsa di pomodoro, mozzarella fiordilatte, filetti di tonno del Mediterraneo, cipolletta fresca, olio evo, basilico"],
   ["capricciosa","Capricciosa",8.5,"Salsa di pomodoro, mozzarella fiordilatte, prosciutto cotto, funghi champignon, uovo, olio evo, basilico"],
@@ -888,9 +900,9 @@ const MENU = [
  {id:"cunsigghiati", t:"Sapuri cunsigghiati", g:"I consigliati", img:"cat-cunsigghiati.webp", kind:"pizza", items:[
   ["sfiziusa","Sfiziusa",13,"Mozzarella fiordilatte, provola affumicata, patate al forno, guanciale croccante, cipolletta fresca","cereali"],
   ["sbampanti","Sbampanti",13,"Salsa di pomodoro, mozzarella fiordilatte, salame piccante, cipolla rossa, olive nere, peperoncini sott'olio, olio evo, basilico","Etna"],
-  ["curiusa","Curiusa",13,"Crema di pistacchio artigianale, provola affumicata, mozzarella fiordilatte, salsiccia, funghi porcini, olio evo"],
-  ["salatazza","Salatazza",12,"Salsa di pomodoro, capuliato di pomodorini secchi, filetti di acciughe, olive nere, olio evo"],
-  ["mungibeddu","Mungibeddu",14,"Salsa di pomodoro, mozzarella di bufala, funghi porcini, salsiccia, cipolletta fresca, scagliette di grana padano DOP, olio evo, basilico"]]},
+  ["curiosa","Curiosa",13,"Crema di pistacchio artigianale, provola affumicata, mozzarella fiordilatte, salsiccia, funghi porcini, olio evo"],
+  ["salatazza","Salatazza",12,"Salsa di pomodoro, capuliato di pomodorini secchi, filetti di acciughe, olive nere, olio evo, basilico"],
+  ["mungibeddu","Mungibeddu",14,"Salsa di pomodoro, mozzarella di bufala, funghi porcini, salsiccia, granella di nocciole, scagliette di grana padano DOP, olio evo, basilico"]]},
  {id:"biviri", t:"Pi bìviri", g:"Da bere", img:"cat-biviri.webp", kind:"drink", items:[
   ["nat50","Acqua naturale 50 cl",1],["nat15","Acqua naturale 1,5 l",2],["friz50","Acqua frizzante 50 cl",1],["friz15","Acqua frizzante 1,5 l",2],
   ["lanna","Nda lanna",2,"In lattina: Coca-Cola, Fanta, Sprite, Chinotto"],["buttigghia","Nda buttigghia",3.5,"Coca-Cola in bottiglia"],
@@ -907,12 +919,12 @@ const ICONS=[
  ["Maturazione","Tempo e lavorazione attenta",`<svg viewBox="0 0 80 80" ${G}><path d="M24 8h32M24 72h32"/><path d="M27 8c0 16 26 20 26 32S27 56 27 72M53 8c0 16-26 20-26 32s26 16 26 32"/><path d="M33 64c3-4 11-4 14 0"/><path d="M36 22h8"/></svg>`],
  ["Cotta al momento","Cornicione alveolato e croccante",`<svg viewBox="0 0 80 80" ${G}><circle cx="40" cy="40" r="28"/><circle cx="40" cy="40" r="21"/><path d="M40 19v42M19 40h42M25 25l30 30M55 25L25 55"/><circle cx="33" cy="32" r="2.5"/><circle cx="48" cy="44" r="2.5"/><circle cx="36" cy="49" r="2"/></svg>`],
  ["Birra dell'Etna","Birrificio dell'Etna",`<svg viewBox="0 0 80 80" ${G}><path d="M20 22h32v46a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z"/><path d="M52 32h7a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-7"/><path d="M20 22c-4-8 6-14 12-9 4-6 14-5 16 2 6-1 9 5 4 7"/><path d="M29 34v28M36 34v28M43 34v28"/></svg>`],
- ["Asporto e domicilio","Ordini su WhatsApp",`<svg viewBox="0 0 80 80" ${G}><path d="M10 30l30-14 30 14-30 14z"/><path d="M10 30v20l30 14 30-14V30"/><path d="M40 44v20"/><path d="M28 24l30 14v8"/></svg>`]
+ ["Domicilio e asporto","Ordini su WhatsApp",`<svg viewBox="0 0 80 80" ${G}><path d="M10 30l30-14 30 14-30 14z"/><path d="M10 30v20l30 14 30-14V30"/><path d="M40 44v20"/><path d="M28 24l30 14v8"/></svg>`]
 ];
 const iconsEl=document.getElementById("icons");if(iconsEl)iconsEl.innerHTML=[ICONS[0],ICONS[2],ICONS[4]].map((x,i)=>`<div class="icon" data-a="up" style="--d:${i*.14}s">${x[2]}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
 function spiga(color,fill){return `<svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round"><path d="M20 37V10"/>${[0,1,2,3].map(i=>`<path d="M20 ${30-i*6}c-6 0-8-4-8-7 4 0 8 2 8 7zM20 ${30-i*6}c6 0 8-4 8-7-4 0-8 2-8 7z" fill="${fill}"/>`).join("")}</svg>`}
 document.querySelectorAll("[data-ico]").forEach((el,i)=>el.innerHTML=spiga("#3B2318",i?"rgba(122,30,43,.25)":"none"));
-document.getElementById("track").innerHTML=Array(2).fill(["Grano antico Perciasacchi","Farine tipo 0 e tipo 1","Maturazione studiata","Prodotti del territorio","Birra dell'Etna","Asporto e domicilio a Milo"].map(s=>`<span>${s}</span>`).join("")).join("");
+document.getElementById("track").innerHTML=Array(2).fill(["Grano antico Perciasacchi","Farine tipo 0 e tipo 1","Maturazione studiata","Prodotti del territorio","Birra dell'Etna","Domicilio e asporto a Milo"].map(s=>`<span>${s}</span>`).join("")).join("");
 
 /* ===== Menù a schede ===== */
 // Simboli dedotti dagli ingredienti: da far confermare al cliente
@@ -928,10 +940,10 @@ const tagsOf=id=>(PICCANTE.includes(id)?`<i class="tag hot" title="Piccante" ari
 const CAT={};MENU.forEach(c=>c.items.forEach(a=>CAT[a[0]]=c));
 const cats=document.getElementById("cats"),list=document.getElementById("menuList");
 const per=MENU.find(c=>c.id==="periudu"),tabs=TAB_ORDER.map(id=>MENU.find(c=>c.id===id));
-{const it=ITEMS[per.items[0][0]];document.getElementById("menuFeature").innerHTML=`<article class="mgroup feature" id="cat-periudu" data-a="up"><div class="im"><img src="assets/${per.img}" alt="Zucche di stagione" loading="lazy"></div><div class="tx"><span class="lab">${per.t} · la pizza di stagione</span><h3>${it.name}</h3><p>${it.desc}</p>${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}<div class="row"><b>${euro(it.price)}</b><button class="btn btn-oro" type="button" data-open="${it.id}">Scegli e aggiungi</button></div></div></article>`}
+{const it=ITEMS[per.items[0][0]];document.getElementById("menuFeature").innerHTML=`<article class="mgroup feature" id="cat-periudu" data-a="up"><div class="im"><img src="assets/${per.img}" alt="Zucche di stagione" loading="lazy"></div><div class="tx"><span class="lab">${per.t} · la pizza di stagione</span><h3>${it.name}</h3><p>${it.desc}</p>${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}<div class="row"><b>${euro(it.price)}</b><span class="qty-badge" data-qty-badge="${it.id}" hidden></span><button class="btn btn-oro" type="button" data-open="${it.id}">Scegli e aggiungi</button><div class="qty-ctl" data-qty-ctl="${it.id}" role="group" aria-label="Quantità ${it.name} nell'ordine" hidden><button type="button" data-dec="${it.id}" aria-label="Togli una ${it.name}">−</button><span class="q" data-qty="${it.id}">0</span><button type="button" data-add="${it.id}" aria-label="Aggiungi una ${it.name}">+</button></div></div></div></article>`}
 cats.innerHTML=tabs.map((c,i)=>`<button type="button" role="tab" id="tab-${c.id}" data-cat="${c.id}" aria-controls="cat-${c.id}" aria-selected="${i===0}" tabindex="${i?-1:0}">${c.t}<small>${c.items.length}</small></button>`).join("");
 list.innerHTML=tabs.map((c,i)=>`<div class="mgroup panel" id="cat-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}"${i?" hidden":""}><div class="banner"><img src="assets/${c.img}" alt="" loading="lazy"><h3>${c.t}<small>${c.g}</small></h3></div><div class="mlist">${c.items.map(a=>{const it=ITEMS[a[0]];
-  return `<div class="mi"><button class="mi-open" type="button" data-open="${it.id}"><h4>${it.name}</h4><span class="tags">${tagsOf(it.id)}</span>${it.desc?`<p>${it.desc}</p>`:""}${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}</button><div class="side"><b>${euro(it.price)}</b><button class="plus" type="button" data-add="${it.id}" aria-label="Aggiungi ${it.name}">+</button></div></div>`}).join("")}</div></div>`).join("");
+  return `<div class="mi" data-mi="${it.id}"><button class="mi-open" type="button" data-open="${it.id}"><span class="mi-name">${it.name}</span><span class="qty-badge" data-qty-badge="${it.id}" hidden></span><span class="tags">${tagsOf(it.id)}</span>${it.desc?`<p>${it.desc}</p>`:""}${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}</button><div class="side"><b>${euro(it.price)}</b><button class="plus" type="button" data-add="${it.id}" aria-label="Aggiungi ${it.name}">+</button><div class="qty-ctl" data-qty-ctl="${it.id}" role="group" aria-label="Quantità ${it.name} nell'ordine" hidden><button type="button" data-dec="${it.id}" aria-label="Togli una ${it.name}">−</button><span class="q" data-qty="${it.id}">0</span><button type="button" data-add="${it.id}" aria-label="Aggiungi una ${it.name}">+</button></div></div></div>`}).join("")}</div></div>`).join("");
 function showTab(id,focus){
   cats.querySelectorAll("[role=tab]").forEach(b=>{const on=b.dataset.cat===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on){cats.scrollTo({left:b.offsetLeft-20,behavior:"smooth"});if(focus)b.focus()}});
   list.querySelectorAll("[role=tabpanel]").forEach(p=>{const on=p.id==="cat-"+id;if(on&&p.hidden){p.hidden=false;p.classList.remove("panel");void p.offsetWidth;p.classList.add("panel")}else if(!on)p.hidden=true});
@@ -1005,11 +1017,11 @@ addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(o
 
 /* ===== Menu mobile ===== */
 const burger=document.getElementById("burger"),ov=document.getElementById("menuOv");
-function setOv(o){document.body.classList.toggle("ov",o);ov.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)}
+function setOv(o){document.body.classList.toggle("ov",o);ov.classList.toggle("open",o);ov.inert=!o;burger.setAttribute("aria-expanded",o)}
 burger.onclick=()=>setOv(!ov.classList.contains("open"));ov.addEventListener("click",e=>{if(e.target.closest("a"))setOv(false)});
 
 /* ===== Carrello ===== */
-let cart=[],mode="asporto";
+let cart=[],mode="domicilio"; // domicilio o ritiro/asporto, stessi orari
 try{cart=JSON.parse(localStorage.getItem("mb-cart")||"[]").filter(l=>ITEMS[l.id])}catch(e){}
 const save=()=>{try{localStorage.setItem("mb-cart",JSON.stringify(cart))}catch(e){}};
 const defImp=it=>it.kind==="pizza"?(it.tip==="Etna"?"Etna":it.tip==="cereali"?"Ai cereali":"Classico"):null;
@@ -1018,7 +1030,17 @@ function add(id,imp,q=1){const it=ITEMS[id];if(imp===undefined)imp=defImp(it);
   document.querySelectorAll(".cart-btn").forEach(b=>{b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;add(b.dataset.add);
   if(b.classList.contains("plus")){b.classList.add("done");b.textContent="✓";setTimeout(()=>{b.classList.remove("done");b.textContent="+"},1100)}
-  else{const o=b.textContent;b.textContent="Aggiunta ✓";setTimeout(()=>b.textContent=o,1200)}});
+  else if(!b.closest(".qty-ctl")){const o=b.textContent;b.textContent="Aggiunta ✓";setTimeout(()=>b.textContent=o,1200)}});
+// Quantità visibile nel menù: badge 2× accanto al nome e controllo − quantità +
+function syncMenuQty(){const map={};cart.forEach(l=>map[l.id]=(map[l.id]||0)+l.q);
+  document.querySelectorAll("[data-mi]").forEach(el=>el.classList.toggle("in-cart",!!map[el.dataset.mi]));
+  document.querySelectorAll("[data-qty-badge]").forEach(el=>{const q=map[el.dataset.qtyBadge]||0;el.hidden=!q;el.textContent=q?q+"× nell'ordine":""});
+  document.querySelectorAll("[data-qty-ctl]").forEach(el=>{el.hidden=!(map[el.dataset.qtyCtl]||0)});
+  document.querySelectorAll("[data-qty]").forEach(el=>el.textContent=map[el.dataset.qty]||0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dec]");if(!b)return;const id=b.dataset.dec,it=ITEMS[id];
+  let i=cart.findIndex(l=>l.id===id&&l.imp===defImp(it));
+  if(i<0){for(let k=cart.length-1;k>=0;k--)if(cart[k].id===id){i=k;break}}
+  if(i<0)return;cart[i].q--;if(cart[i].q<1)cart.splice(i,1);save();render()});
 /* ===== Scheda prodotto ===== */
 const sheet=document.getElementById("sheet"),shScrim=document.getElementById("shScrim");let shId=null,shQ=1,shLast=null;
 function shPrice(){const it=ITEMS[shId];document.getElementById("shQ").textContent=shQ;document.getElementById("shAdd").textContent=`Aggiungi · ${euro(it.price*shQ)}`}
@@ -1032,9 +1054,9 @@ function openSheet(id,from){const it=ITEMS[id],c=CAT[id];shId=id;shQ=1;shLast=fr
   if(it.kind==="pizza"){const d=defImp(it);document.getElementById("shImp").innerHTML=CONFIG.impasti.map((o,k)=>`<label><input type="radio" name="shimp" id="shimp-${k}" value="${o}"${o===d?" checked":""}><span>${o}${o===d&&o!=="Classico"?" <em>consigliato</em>":""}</span></label>`).join("")}
   const al=ALLERGENI[id];document.getElementById("shAll").textContent=al&&al.length?al.join(", "):"Elenco in arrivo. Per allergie e intolleranze chiedi al personale prima di ordinare.";
   shPrice();sheet.querySelector(".sh-scroll").scrollTop=0;
-  sheet.classList.add("open");shScrim.classList.add("open");sheet.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";
+  sheet.inert=false;sheet.classList.add("open");shScrim.classList.add("open");sheet.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";
   setTimeout(()=>document.getElementById("shX").focus(),60)}
-function closeSheet(){if(!sheet.classList.contains("open"))return;sheet.classList.remove("open");shScrim.classList.remove("open");sheet.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";if(shLast&&shLast.focus)shLast.focus()}
+function closeSheet(){if(!sheet.classList.contains("open"))return;sheet.classList.remove("open");shScrim.classList.remove("open");sheet.setAttribute("aria-hidden","true");sheet.inert=true;document.documentElement.style.overflow="";if(shLast&&shLast.focus)shLast.focus()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openSheet(b.dataset.open,b)});
 document.getElementById("shX").onclick=closeSheet;shScrim.onclick=closeSheet;
 document.getElementById("shMinus").onclick=()=>{if(shQ>1){shQ--;shPrice()}};
@@ -1052,9 +1074,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();
 const total=()=>cart.reduce((s,l)=>s+ITEMS[l.id].price*l.q,0);
 const ZONE=CONFIG.zone||[];
 const zona=()=>mode==="domicilio"&&ZONE.length?ZONE[+document.getElementById("f-zona").value]||null:null;
-const fee=()=>zona()?+zona().costo||0:0;
+const pizzaCount=()=>cart.reduce((s,l)=>s+(ITEMS[l.id].kind==="pizza"?l.q:0),0);
+const fee=()=>zona()?(+zona().costo||0)*pizzaCount():0; // consegna A PIZZA
 const grand=()=>total()+(cart.length?fee():0);
-document.getElementById("f-zona").innerHTML=ZONE.map((z,i)=>`<option value="${i}">${z.paese} — ${+z.costo?"consegna "+euro(+z.costo):"consegna gratuita"}</option>`).join("");
+document.getElementById("f-zona").innerHTML=ZONE.map((z,i)=>`<option value="${i}">${z.paese} — consegna ${euro(+z.costo)} a pizza</option>`).join("");
 document.getElementById("f-zona").addEventListener("change",()=>{render()});
 // barra "Ordina" fissa su telefono: compare dopo la prima schermata, o subito se c'è qualcosa nel carrello
 const obBar=document.getElementById("orderbar"),obBtn=document.getElementById("obBtn"),heroEl=document.querySelector(".hero");
@@ -1066,8 +1089,8 @@ function render(){
   const n=cart.reduce((s,l)=>s+l.q,0);
   document.querySelectorAll("[data-count]").forEach(el=>el.textContent=n);
   document.querySelectorAll("[data-total]").forEach(el=>el.textContent=euro(grand()));
-  const fr=document.getElementById("feeRow");fr.hidden=!(n&&zona());if(zona())document.getElementById("feeVal").textContent=fee()?euro(fee()):"gratuita";
-  obUpdate();
+  const fr=document.getElementById("feeRow");fr.hidden=!(n&&zona());if(zona())document.getElementById("feeVal").textContent=`${euro(fee())} (${pizzaCount()} ${pizzaCount()===1?"pizza":"pizze"} × ${euro(+zona().costo)})`;
+  obUpdate();syncMenuQty();
   document.getElementById("checkout").hidden=!n;
   document.getElementById("lines").innerHTML=n?cart.map((l,i)=>{const it=ITEMS[l.id];return `<div class="line"><div><h4>${it.name}</h4>${l.imp?`<label for="imp-${i}">Impasto</label><select data-imp="${i}" id="imp-${i}">${CONFIG.impasti.map(o=>`<option ${o===l.imp?"selected":""}>${o}</option>`).join("")}</select>`:""}</div><div class="pr">${euro(it.price*l.q)}</div><div></div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Togli uno">−</button><span>${l.q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Aggiungi uno">+</button></div></div>`}).join(""):`<div class="empty"><b>Ancora vuoto</b>Scegli dal menù e tocca + per aggiungere.</div>`;
   updateWa();
@@ -1077,15 +1100,37 @@ document.getElementById("lines").addEventListener("change",e=>{const s=e.target.
 function setMode(m){mode=m;document.getElementById("m-asporto").setAttribute("aria-pressed",m==="asporto");document.getElementById("m-domicilio").setAttribute("aria-pressed",m==="domicilio");document.getElementById("addrWrap").hidden=m!=="domicilio";document.getElementById("zonaWrap").hidden=!(m==="domicilio"&&ZONE.length);render()}
 document.getElementById("m-asporto").onclick=()=>setMode("asporto");
 document.getElementById("m-domicilio").onclick=()=>setMode("domicilio");
-["f-nome","f-indirizzo","f-ora","f-note","f-consenso"].forEach(id=>document.getElementById(id).addEventListener("input",updateWa));
+["f-nome","f-indirizzo","f-giorno","f-ora","f-note","f-consenso"].forEach(id=>document.getElementById(id).addEventListener("input",updateWa));
 document.getElementById("f-consenso").addEventListener("change",updateWa);
 const val=id=>document.getElementById(id).value.trim();
+
+/* Fasce consegna: giovedì-martedì 19:30-22:30 ogni 15 min, mercoledì chiuso */
+(function(){
+  const g=document.getElementById("f-giorno"),o=document.getElementById("f-ora"),now=new Date();
+  for(let k=0;k<8;k++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);
+    const opt=document.createElement("option");opt.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    opt.textContent=(k===0?"Oggi":k===1?"Domani":GIORNI[d.getDay()])+" "+d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+(d.getDay()===3?" — chiuso (mercoledì)":"");
+    opt.disabled=d.getDay()===3;g.appendChild(opt)}
+  const first=[...g.options].find(x=>!x.disabled);if(first)g.value=first.value;
+  for(let m=19*60+30;m<=22*60+30;m+=15){const t=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+    const opt=document.createElement("option");opt.value=t;opt.textContent=t;if(t==="20:30")opt.selected=true;o.appendChild(opt)}
+  g.addEventListener("change",updateWa);o.addEventListener("change",updateWa);
+})();
+function slotError(){
+  const gv=val("f-giorno"),ov=val("f-ora");if(!gv||!ov)return "Scegli giorno e orario di consegna o ritiro.";
+  const d=new Date(gv+"T"+ov+":00");
+  if(d.getDay()===3)return "Il mercoledì siamo chiusi: scegli un altro giorno (giovedì–martedì).";
+  const mins=d.getHours()*60+d.getMinutes();
+  if(mins<19*60+30||mins>22*60+30)return "Consegniamo solo 19:30–22:30: scegli una fascia in quell'orario.";
+  if(d<=new Date())return "Quell'orario è già passato: scegli una fascia successiva.";
+  return "";
+}
 function message(){
   let m="Ciao Mungibeddu! Vorrei ordinare:\n\n";
   cart.forEach(l=>{const it=ITEMS[l.id];m+=`• ${l.q}× ${it.name}${l.imp?` (impasto ${l.imp})`:""} — ${euro(it.price*l.q)}\n`});
   const z=zona();
-  if(z)m+=`\nConsegna a ${z.paese}: ${fee()?euro(fee()):"gratuita"}`;
-  m+=`\nTotale: ${euro(grand())}\n${mode==="asporto"?"Ritiro in pizzeria":"Consegna a domicilio: "+val("f-indirizzo")+(z?", "+z.paese:"")}\nOrario: ${val("f-ora")}\nNome: ${val("f-nome")}`;
+  if(z)m+=`\nConsegna a ${z.paese}: ${euro(fee())} (${pizzaCount()} pizze × ${euro(+z.costo)} a pizza)`;
+  m+=`\nTotale: ${euro(grand())}\n${mode==="asporto"?"Ritiro in pizzeria":"Consegna a domicilio: "+val("f-indirizzo")+(z?", "+z.paese:"")}\nOrario: ${document.getElementById("f-giorno").selectedOptions[0]?.textContent||""} ore ${val("f-ora")}\nNome: ${val("f-nome")}`;
   if(val("f-note"))m+=`\nNote: ${val("f-note")}`;
   if(document.getElementById("f-consenso").checked)m+=`\n\n✔ Acconsento a ricevere novità e offerte su WhatsApp.`;
   return m;
@@ -1095,18 +1140,21 @@ function updateWa(){
   if(!cart.length)p=" ";
   else if(!val("f-nome"))p="Scrivi il tuo nome per completare l'ordine.";
   else if(mode==="domicilio"&&!val("f-indirizzo"))p="Scrivi l'indirizzo di consegna.";
+  else if(slotError())p=slotError();
   else if(mode==="domicilio"&&CONFIG.minimoDomicilio&&total()<CONFIG.minimoDomicilio)p=`Per il domicilio l'ordine minimo è ${euro(CONFIG.minimoDomicilio)}: mancano ${euro(CONFIG.minimoDomicilio-total())}.`;
   else if(!CONFIG.whatsapp)p="Anteprima: il numero WhatsApp della pizzeria non è ancora configurato.";
+  else if(!CONFIG.apertura||new Date(CONFIG.apertura)>new Date())p="Anteprima pre-apertura: non siamo ancora aperti, l'invio dell'ordine si attiva all'apertura. Totale e consegna qui sopra sono già quelli veri.";
   document.getElementById("err").textContent=p.trim();
   a.setAttribute("aria-disabled",p?"true":"false");
   a.href=p?"#":`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message())}`;
 }
 const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim");
-function openCart(o){drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);drawer.setAttribute("aria-hidden",!o);if(o){setOv(false);document.getElementById("closeCart").focus()}}
+let cartLast=null;function openCart(o){if(o)cartLast=document.activeElement;drawer.inert=!o;drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);drawer.setAttribute("aria-hidden",!o);if(o){setOv(false);document.getElementById("closeCart").focus()}else if(cartLast&&cartLast.focus)cartLast.focus()}
 document.querySelectorAll("[data-open-cart]").forEach(b=>b.addEventListener("click",()=>openCart(true)));
 document.getElementById("closeCart").onclick=()=>openCart(false);scrim.onclick=()=>openCart(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);setOv(false)}});
-render();
+document.getElementById("sendWa").addEventListener("click",e=>{if(e.currentTarget.getAttribute("aria-disabled")==="true")e.preventDefault()});
+setMode("domicilio");render();
 </script>
 </body>
 </html>
