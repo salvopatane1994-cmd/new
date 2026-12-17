@@ -609,7 +609,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     <div class="legend" aria-label="Legenda simboli"><span><i class="tag hot" data-ic="hot"></i>Piccante</span><span><i class="tag veg" data-ic="veg"></i>Senza carne né pesce</span><span>Tocca il nome per i dettagli, + per aggiungere</span></div>
     <div class="cats" id="cats" role="tablist" aria-label="Categorie del menù"></div>
     <div id="menuList"></div>
-    <p class="allergeni">Per informazioni su allergeni e intolleranze chiedi al personale prima di ordinare. Gli impasti contengono glutine.</p>
+    <p class="allergeni">Allergeni: gli impasti contengono glutine, i formaggi latte. Uovo in Capricciosa e Parmigiana, pesce in Ionica e Salatazza, frutta a guscio (pistacchio/nocciole) nelle pizze indicate in scheda, solfiti nelle birre. Tutto è preparato nello stesso laboratorio: possibili tracce di altri allergeni. Per allergie e intolleranze avvisaci prima di ordinare.</p>
   </div>
 </section>
 
@@ -887,7 +887,7 @@ document.getElementById("track").innerHTML=Array(2).fill(["Grano antico Perciasa
 const PICCANTE=["vulcanica","sbampanti"];
 const VEG=["biancaneve","norma","vegetariana","quattro","margherita","giallognola","inversa","provolata"];
 // Allergeni per prodotto (Reg. UE 1169/2011): da compilare con il cliente, es. margherita:["Glutine","Latte"]
-const ALLERGENI={};
+const ALLERGENI={tramonto:["Glutine","Latte","Frutta a guscio (nocciole)"],biancaneve:["Glutine","Latte"],tedesca:["Glutine","Latte"],vulcanica:["Glutine","Latte"],norma:["Glutine","Latte"],ionica:["Glutine","Latte","Pesce"],capricciosa:["Glutine","Latte","Uovo"],parmigiana:["Glutine","Latte","Uovo"],vegetariana:["Glutine","Latte"],quattro:["Glutine","Latte"],parma:["Glutine","Latte"],carrettiera:["Glutine","Latte"],pistacchiosa:["Glutine","Latte","Frutta a guscio (pistacchio)"],versante:["Glutine","Latte","Frutta a guscio (pistacchio)"],margherita:["Glutine","Latte"],giallognola:["Glutine","Latte"],inversa:["Glutine","Latte"],provolata:["Glutine","Latte"],sfiziusa:["Glutine","Latte"],sbampanti:["Glutine","Latte"],curiosa:["Glutine","Latte","Frutta a guscio (pistacchio)"],salatazza:["Glutine","Pesce"],mungibeddu:["Glutine","Latte","Frutta a guscio (nocciole)"],canusciuti:["Glutine","Solfiti"],putenti:["Glutine","Solfiti"],cca:["Glutine","Solfiti"]};
 const TAB_ORDER=["stissi","margheriti","cunsigghiati","spizzicari","biviri"];
 const IC={hot:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3c1 0 1.6.7 1.5 1.6 2.4.6 3.8 2.8 3.4 5.5-.6 4.5-5.4 10.3-12.6 10.9-2.4.2-3.7-1.6-2.2-3 3.6-3.2 5.6-6.4 6.3-10 .3-1.6 1.5-2.6 3-2.6.1-1.2.3-2.4.6-2.4z"/></svg>',
           veg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4c-9 0-15 4-15 11 0 1.6.4 3 1 4l-2 2 1.4 1.4 2-2c1 .6 2.4 1 4 1 7 0 11-6 8.6-17.4zM9 17c2-4 5-7 9-9-3 3-5 6-7 10z"/></svg>'};
