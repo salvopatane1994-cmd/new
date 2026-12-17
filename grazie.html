@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Ordine pagato · Mungibeddu Pizzeria</title>
+<style>body{margin:0;font-family:Georgia,serif;background:#241611;color:#f5ead9;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}
+h1{font-style:italic;font-weight:500;font-size:42px;margin:0 0 12px;color:#e8b34b}
+p{font-family:system-ui,sans-serif;line-height:1.6;max-width:440px}
+a.btn{display:inline-block;margin-top:22px;background:#25d366;color:#10231a;font-family:system-ui,sans-serif;font-weight:700;
+padding:16px 26px;border-radius:999px;text-decoration:none}
+a.home{display:block;margin-top:18px;color:#f5ead9;font-family:system-ui,sans-serif}</style></head>
+<body><main><h1 id="t">Verifica pagamento…</h1><p id="d">Un attimo, stiamo confermando il pagamento con Stripe.</p>
+<a class="btn" id="wa" href="#" hidden>Invia l'ordine pagato su WhatsApp</a>
+<a class="home" href="/">Torna al sito</a></main>
+<script>
+(async()=>{const id=new URLSearchParams(location.search).get("session_id");
+const t=document.getElementById("t"),d=document.getElementById("d"),wa=document.getElementById("wa");
+try{const r=await fetch("/api/verify?session_id="+encodeURIComponent(id||""));
+const s=await r.json();
+if(s.paid){t.textContent="Grazie, ordine pagato! 🍕";
+d.textContent="Pagamento confermato ("+s.amount.toFixed(2).replace(".",",")+" €). Ultimo passo: premi il pulsante qui sotto per inviarci l'ordine su WhatsApp, così lo mettiamo in forno all'orario scelto.";
+const msg=localStorage.getItem("mungibeddu-ordine-pagato")||"Ciao Mungibeddu! Ho appena pagato l'ordine online sul sito.";
+wa.href="https://wa.me/393928825961?text="+encodeURIComponent("✅ ORDINE PAGATO ONLINE\n\n"+msg);
+wa.hidden=false;localStorage.removeItem("mungibeddu-carrello");}
+else{t.textContent="Pagamento non confermato";
+d.textContent="Non risulta un pagamento completato. Puoi riprovare dal sito oppure ordinare su WhatsApp e pagare alla consegna.";}}
+catch(e){t.textContent="Verifica non riuscita";
+d.textContent="Se hai pagato, scrivici su WhatsApp al 392 882 5961 con nome e orario: controlliamo noi.";}})();
+</script></body></html>

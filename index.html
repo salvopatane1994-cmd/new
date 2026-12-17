@@ -760,8 +760,9 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     <div class="fee" id="feeRow" hidden><span>Consegna</span><span id="feeVal"></span></div>
     <div class="tot"><span>Totale</span><b data-total>0€</b></div>
     <p class="err" id="err" role="status"></p>
+    <button class="btn" id="payOnline" type="button" style="width:100%;margin-bottom:10px;background:#635bff;color:#fff" disabled>Paga online con carta</button>
     <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Invia ordine su WhatsApp</a>
-    <p class="note">Ti confermiamo l'orario in chat. Pagamento alla consegna o al ritiro: contanti o carta. Nessun ordine minimo a domicilio.<br>Inviando l'ordine accetti il trattamento dei dati per gestirlo: <a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
+    <p class="note">Ti confermiamo l'orario in chat. Puoi pagare online con carta, oppure alla consegna o al ritiro: contanti o carta. Nessun ordine minimo a domicilio.<br>Inviando l'ordine accetti il trattamento dei dati per gestirlo: <a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
   </div>
 </aside>
 
@@ -1099,6 +1100,17 @@ document.querySelectorAll("[data-open-cart]").forEach(b=>b.addEventListener("cli
 document.getElementById("closeCart").onclick=()=>openCart(false);scrim.onclick=()=>openCart(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);setOv(false)}});
 document.getElementById("sendWa").addEventListener("click",e=>{if(e.currentTarget.getAttribute("aria-disabled")==="true")e.preventDefault()});
+const payBtn=document.getElementById("payOnline");
+setInterval(()=>{payBtn.disabled=document.getElementById("sendWa").getAttribute("aria-disabled")==="true"},400);
+payBtn.addEventListener("click",async()=>{payBtn.disabled=true;payBtn.textContent="Apertura pagamento sicuro…";
+try{localStorage.setItem("mungibeddu-ordine-pagato",message());
+const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({cart,mode,zona:zona()?zona().paese:"",nome:val("f-nome"),indirizzo:val("f-indirizzo"),
+orario:(document.getElementById("f-giorno").selectedOptions[0]?.textContent||"")+" ore "+val("f-ora"),note:val("f-note")})});
+const d=await r.json();if(!r.ok||!d.url)throw new Error(d.error||"Errore");
+location.href=d.url;}
+catch(e){document.getElementById("err").textContent=e.message+" Puoi comunque ordinare su WhatsApp.";
+payBtn.disabled=false;payBtn.textContent="Paga online con carta";}});
 setMode("domicilio");render();
 </script>
 </body>
