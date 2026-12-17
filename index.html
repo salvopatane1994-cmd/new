@@ -618,7 +618,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
       </div>
       <div class="slide" data-slide>
         <div class="inner">
-          <div class="media plate"><img src="assets/slide-zucca.webp" loading="lazy" fetchpriority="low" decoding="async" alt="Zucche di stagione" width="760" height="760"></div>
+          <div class="media plate"><img src="assets/tramonto.webp" loading="lazy" fetchpriority="low" decoding="async" alt="Pizza Tramonto con crema di zucca gialla, salsiccia e granella di nocciole" width="900" height="900"></div>
           <h2>Tramonto, la pizza di stagione</h2>
           <p>Crema di zucca gialla, provola affumicata, fiordilatte, salsiccia e granella di nocciole.</p>
           <button class="btn btn-oro" type="button" data-add="tramonto">Aggiungi all'ordine · 11€</button>
@@ -873,7 +873,7 @@ aggiornaStato();setInterval(aggiornaStato,60000);
 
 /* ===== Menù (dal menù cartaceo) ===== */
 const MENU = [
- {id:"periudu", t:"Di stu periudu", g:"Di stagione", img:"zucca.webp", kind:"pizza", items:[
+ {id:"periudu", t:"Di stu periudu", g:"Di stagione", img:"tramonto.webp", kind:"pizza", items:[
   ["tramonto","Tramonto",11,"Crema di zucca gialla, provola affumicata, fiordilatte, salsiccia, granella di nocciole, olio evo","Etna"]]},
  {id:"spizzicari", t:"Pi spizzicari", g:"Da sgranocchiare", img:"cat-spizzicari.webp", kind:"fritto", items:[
   ["patatine","Patatine fritte",3],["patazest","Patazest",4,"Lime e pepe"],["twister","Patatine twister",4],["anelli","Anelli di cipolla",4],["crocchette","Crocchette di patate",4]]},
@@ -939,7 +939,7 @@ const tagsOf=id=>(PICCANTE.includes(id)?`<i class="tag hot" title="Piccante" ari
 const CAT={};MENU.forEach(c=>c.items.forEach(a=>CAT[a[0]]=c));
 const cats=document.getElementById("cats"),list=document.getElementById("menuList");
 const per=MENU.find(c=>c.id==="periudu"),tabs=TAB_ORDER.map(id=>MENU.find(c=>c.id===id));
-{const it=ITEMS[per.items[0][0]];document.getElementById("menuFeature").innerHTML=`<article class="mgroup feature" id="cat-periudu" data-a="up"><div class="im"><img src="assets/${per.img}" alt="Zucche di stagione" loading="lazy"></div><div class="tx"><span class="lab">${per.t} · la pizza di stagione</span><h3>${it.name}</h3><p>${it.desc}</p>${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}<div class="row"><b>${euro(it.price)}</b><span class="qty-badge" data-qty-badge="${it.id}" hidden></span><button class="btn btn-oro" type="button" data-open="${it.id}">Scegli e aggiungi</button><div class="qty-ctl" data-qty-ctl="${it.id}" role="group" aria-label="Quantità ${it.name} nell'ordine" hidden><button type="button" data-dec="${it.id}" aria-label="Togli una ${it.name}">−</button><span class="q" data-qty="${it.id}">0</span><button type="button" data-add="${it.id}" aria-label="Aggiungi una ${it.name}">+</button></div></div></div></article>`}
+{const it=ITEMS[per.items[0][0]];document.getElementById("menuFeature").innerHTML=`<article class="mgroup feature" id="cat-periudu" data-a="up"><div class="im"><img src="assets/${per.img}" alt="Pizza Tramonto con crema di zucca gialla, salsiccia e granella di nocciole" loading="lazy"></div><div class="tx"><span class="lab">${per.t} · la pizza di stagione</span><h3>${it.name}</h3><p>${it.desc}</p>${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}<div class="row"><b>${euro(it.price)}</b><span class="qty-badge" data-qty-badge="${it.id}" hidden></span><button class="btn btn-oro" type="button" data-open="${it.id}">Scegli e aggiungi</button><div class="qty-ctl" data-qty-ctl="${it.id}" role="group" aria-label="Quantità ${it.name} nell'ordine" hidden><button type="button" data-dec="${it.id}" aria-label="Togli una ${it.name}">−</button><span class="q" data-qty="${it.id}">0</span><button type="button" data-add="${it.id}" aria-label="Aggiungi una ${it.name}">+</button></div></div></div></article>`}
 cats.innerHTML=tabs.map((c,i)=>`<button type="button" role="tab" id="tab-${c.id}" data-cat="${c.id}" aria-controls="cat-${c.id}" aria-selected="${i===0}" tabindex="${i?-1:0}">${c.t}<small>${c.items.length}</small></button>`).join("");
 list.innerHTML=tabs.map((c,i)=>`<div class="mgroup panel" id="cat-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}"${i?" hidden":""}><div class="banner"><img src="assets/${c.img}" alt="" loading="lazy"><h3>${c.t}<small>${c.g}</small></h3></div><div class="mlist">${c.items.map(a=>{const it=ITEMS[a[0]];
   return `<div class="mi" data-mi="${it.id}"><button class="mi-open" type="button" data-open="${it.id}"><span class="mi-name">${it.name}</span><span class="qty-badge" data-qty-badge="${it.id}" hidden></span><span class="tags">${tagsOf(it.id)}</span>${it.desc?`<p>${it.desc}</p>`:""}${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}</button><div class="side"><b>${euro(it.price)}</b><button class="plus" type="button" data-add="${it.id}" aria-label="Aggiungi ${it.name}">+</button><div class="qty-ctl" data-qty-ctl="${it.id}" role="group" aria-label="Quantità ${it.name} nell'ordine" hidden><button type="button" data-dec="${it.id}" aria-label="Togli una ${it.name}">−</button><span class="q" data-qty="${it.id}">0</span><button type="button" data-add="${it.id}" aria-label="Aggiungi una ${it.name}">+</button></div></div></div>`}).join("")}</div></div>`).join("");
