@@ -603,19 +603,29 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   <div class="wrap"><div class="icons" id="icons"></div></div>
 </section>
 
-<section aria-label="Scopri il nostro menù" style="background:#241611;color:#f5ead9;padding:64px 20px;text-align:center">
+<section aria-label="Scopri il nostro menù" style="background:#241611;color:#f5ead9;padding:64px 20px;text-align:center;overflow:hidden">
 <p style="margin:0 0 6px;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;color:#e8b34b;font-weight:700">Pizze, fritti e birre dell'Etna</p>
 <h2 style="font:italic 500 44px/1.1 Georgia,serif;margin:0 0 14px">Scopri il nostro menù</h2>
-<p style="margin:0 auto 26px;max-width:520px;line-height:1.65;color:#e9dcc4">23 pizze, impasti speciali Etna e ai cereali, ingredienti da aggiungere o togliere a piacere. Ordini dal menù e l'ordine ci arriva su WhatsApp già scritto.</p>
-<img src="assets/tramonto.webp" alt="Pizza Tramonto di Mungibeddu" loading="lazy" style="width:min(420px,88vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid rgba(232,179,75,.35);box-shadow:0 24px 50px rgba(0,0,0,.45);margin-bottom:28px">
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:620px;margin:0 auto 30px">
-<span style="border:1px solid rgba(245,234,217,.3);border-radius:999px;padding:9px 16px;font-size:14px">Sempri i stissi</span>
-<span style="border:1px solid rgba(245,234,217,.3);border-radius:999px;padding:9px 16px;font-size:14px">I Margheriti</span>
-<span style="border:1px solid rgba(245,234,217,.3);border-radius:999px;padding:9px 16px;font-size:14px">Sapuri cunsigghiati</span>
-<span style="border:1px solid rgba(245,234,217,.3);border-radius:999px;padding:9px 16px;font-size:14px">Pi spizzicari</span>
-<span style="border:1px solid rgba(245,234,217,.3);border-radius:999px;padding:9px 16px;font-size:14px">Pi bìviri</span></div>
+<p style="margin:0 auto 30px;max-width:540px;line-height:1.65;color:#e9dcc4">Impasto con grano antico siciliano Perciasacchi, cornicione alto e soffice, ingredienti del territorio: pistacchio, nocciole, pomodorino e formaggi dell'Etna. Ogni pizza nasce per raccontare la montagna.</p>
+<div id="bestPizza" style="position:relative;width:min(400px,86vw);margin:0 auto 8px;aspect-ratio:1">
+<img id="bestImg" src="assets/pizze/pistacchiosa.webp" alt="Pizza consigliata Mungibeddu" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid rgba(232,179,75,.35);box-shadow:0 24px 50px rgba(0,0,0,.45);transition:opacity .6s">
+</div>
+<p id="bestName" style="font:italic 500 30px Georgia,serif;margin:10px 0 2px;color:#f5ead9">Pistacchiosa</p>
+<p id="bestDesc" style="margin:0 auto 28px;max-width:440px;color:#cdbd9d;line-height:1.55">Il pistacchio siciliano protagonista, cremosa e profumata.</p>
 <a href="menu.html" style="display:inline-block;background:#e8b34b;color:#241611;font-weight:700;font-size:19px;padding:19px 44px;border-radius:999px;text-decoration:none">Apri il menù e ordina</a>
 <p style="margin:16px 0 0;color:#cdbd9d;font-size:14px">Domicilio e asporto · 19:30–22:30 · mercoledì chiuso · nessun ordine minimo</p>
+<script>
+(function(){var p=[
+["assets/pizze/pistacchiosa.webp","Pistacchiosa","Il pistacchio siciliano protagonista, cremosa e profumata."],
+["assets/pizze/mungibeddu.webp","Mungibeddu","La pizza della casa, con il nome della montagna: ricca e generosa."],
+["assets/tramonto.webp","Tramonto","La pizza di stagione: crema di zucca, salsiccia e granella di nocciole."],
+["assets/pizze/vulcanica.webp","Vulcanica","Carattere deciso e piccante, come il vulcano che ci guarda."],
+["assets/pizze/norma.webp","Norma","Melanzane, pomodoro e ricotta salata: la Sicilia in una pizza."]];
+var i=0,img=document.getElementById("bestImg"),n=document.getElementById("bestName"),d=document.getElementById("bestDesc");
+p.forEach(function(x){var im=new Image();im.src=x[0]});
+setInterval(function(){i=(i+1)%p.length;img.style.opacity=0;
+setTimeout(function(){img.src=p[i][0];n.textContent=p[i][1];d.textContent=p[i][2];img.style.opacity=1},600)},3400);})();
+</script>
 </section>
 
 <!-- MENU (subito dopo la prima schermata) -->
