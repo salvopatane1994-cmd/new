@@ -762,6 +762,14 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   <header><h2>U to ordini<span class="tr" style="font-size:11px;margin-top:6px">Il tuo ordine</span></h2><button class="x" type="button" id="closeCart" aria-label="Chiudi">×</button></header>
   <div class="dbody">
     <div id="lines"></div>
+    <div id="suggestWrap" style="margin:22px 0 6px">
+<button type="button" id="dimenticato" style="width:100%;background:none;border:1.5px dashed rgba(91,31,36,.45);color:#5b1f24;font-weight:700;font-size:16px;padding:15px;border-radius:16px;cursor:pointer">Hai dimenticato qualcosa? Clicca qui</button>
+<div id="suggestBox">
+<h3 style="font:italic 500 24px Georgia,serif;color:#5b1f24;margin:22px 0 4px">I clienti ordinano spesso insieme</h3>
+<p style="margin:0 0 14px;color:#6b5540;font-size:14px">Un fritto e una bibita fredda completano la pizza.</p>
+<div id="suggestGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div></div>
+<button type="button" id="prosegui" style="width:100%;margin-top:20px;background:#5b1f24;color:#f5ead9;border:0;font-weight:700;font-size:18px;padding:18px;border-radius:999px;cursor:pointer">Prosegui con l'ordinazione</button>
+</div>
     <div id="checkout">
       <div class="seg" role="group" aria-label="Modalità">
         <button type="button" id="m-asporto" aria-pressed="false">Ritiro / Asporto</button>
@@ -1068,7 +1076,7 @@ function render(){
   const fr=document.getElementById("feeRow");fr.hidden=!(n&&zona());if(zona())document.getElementById("feeVal").textContent=`${euro(fee())} (${pizzaCount()} ${pizzaCount()===1?"pizza":"pizze"} × ${euro(+zona().costo)})`;
   obUpdate();syncMenuQty();
   document.getElementById("checkout").hidden=!n;
-  document.getElementById("lines").innerHTML=n?cart.map((l,i)=>{const it=ITEMS[l.id];return `<div class="line"><div><h4>${it.name}</h4>${modsTxt(l)?`<p class="mods">${modsTxt(l)}</p>`:""}${l.imp?`<label for="imp-${i}">Impasto</label><select data-imp="${i}" id="imp-${i}">${CONFIG.impasti.map(o=>`<option value="${o}" ${o===l.imp?"selected":""}>${o}${impSup(o)?" +"+euro(impSup(o)):""}</option>`).join("")}</select>`:""}</div><div class="pr">${euro(linePrice(l))}</div><div></div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Togli uno">−</button><span>${l.q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Aggiungi uno">+</button></div></div>`}).join(""):`<div class="empty"><b>Ancora vuoto</b>Scegli dal menù e tocca + per aggiungere.</div>`;
+  document.getElementById("lines").innerHTML=n?cart.map((l,i)=>{const it=ITEMS[l.id];return `<div class="line"><div><h4>${it.name}</h4>${modsTxt(l)?`<p class="mods">${modsTxt(l)}</p>`:""}${l.imp?`<label for="imp-${i}">Impasto</label><select data-imp="${i}" id="imp-${i}">${CONFIG.impasti.map(o=>`<option value="${o}" ${o===l.imp?"selected":""}>${o}${impSup(o)?" +"+euro(impSup(o)):""}</option>`).join("")}</select><button type="button" data-edit-line="${l.id}" style="display:block;margin-top:8px;background:none;border:0;color:#5b1f24;font-weight:700;font-size:14px;padding:0;cursor:pointer;text-decoration:underline">Vuoi aggiungere ingredienti?</button>`:""}</div><div class="pr">${euro(linePrice(l))}</div><div></div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Togli uno">−</button><span>${l.q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Aggiungi uno">+</button></div></div>`}).join(""):`<div class="empty"><b>Ancora vuoto</b>Scegli dal menù e tocca + per aggiungere.</div>`;
   updateWa();
 }
 document.getElementById("lines").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const l=cart[+b.dataset.q];l.q+=+b.dataset.d;if(l.q<1)cart.splice(+b.dataset.q,1);save();render()});
@@ -1144,6 +1152,22 @@ resto.forEach(function(el){el.style.display="none"});
 document.getElementById("introContinua").addEventListener("click",function(){
 localStorage.setItem("mungibeddu-intro-vista","1");mostraMenu();scrollTo({top:0,behavior:"smooth"});});
 }catch(e){}})();
+</script>
+<script>
+/* Suggerimenti carrello + prosegui */
+(function(){
+var sugg=["patatine","arancino","coca","birra"];
+function renderSugg(){var g=document.getElementById("suggestGrid");if(!g)return;
+var items=Object.values(ITEMS).filter(function(it){return it.kind!=="pizza"}).slice(0,4);
+g.innerHTML=items.map(function(it){return '<div style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);border-radius:16px;padding:14px"><b style="display:block;font-size:15px">'+it.name+'</b><span style="color:#6b5540;font-size:13.5px">'+euro(it.price)+'</span><button type="button" data-sugg="'+it.id+'" style="display:block;width:100%;margin-top:10px;background:#e8b34b;border:0;border-radius:999px;padding:10px;font-weight:700;cursor:pointer">Aggiungi +</button></div>'}).join("");
+g.querySelectorAll("[data-sugg]").forEach(function(b){b.addEventListener("click",function(){addToCart(b.dataset.sugg);renderSugg()})});}
+document.addEventListener("click",function(e){
+if(e.target.id==="dimenticato")document.getElementById("suggestBox").scrollIntoView({behavior:"smooth"});
+if(e.target.id==="prosegui"){document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
+var a=e.target.closest("[data-edit-line]");if(a){openCart(false);openSheet(a.dataset.editLine)}
+});
+setInterval(renderSugg,4000);renderSugg();
+})();
 </script>
 </body>
 </html>
