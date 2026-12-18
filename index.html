@@ -553,9 +553,9 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   // Preloader solo alla prima visita della giornata: chi torna a ordinare non lo rivede.
   // Per riattivarlo mettere SOLO_PRIMA_VISITA=true.
   var SOLO_PRIMA_VISITA=true;
-  if(SOLO_PRIMA_VISITA){var oggi=new Date().toDateString(),visto=null;try{visto=localStorage.getItem("mb-pre")}catch(e){}
-    if(visto===oggi&&location.hash!=="#intro"&&!/[?&]intro\b/.test(location.search)){pre.remove();return}
-    try{localStorage.setItem("mb-pre",oggi)}catch(e){}}
+  if(SOLO_PRIMA_VISITA){var visto=0;try{visto=+localStorage.getItem("mb-pre-ts")||0}catch(e){}
+    if(Date.now()-visto<3600000&&location.hash!=="#intro"&&!/[?&]intro\b/.test(location.search)){pre.remove();return}
+    try{localStorage.setItem("mb-pre-ts",Date.now())}catch(e){}}
   root.classList.add("loading","intro");pre.style.setProperty("--pre-dur",PRE_SEC+"s");
   setTimeout(function(){t.textContent="La pizza è pronta"},PRE_SEC*700);
   var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -1054,7 +1054,12 @@ burger.onclick=()=>setOv(!ov.classList.contains("open"));ov.addEventListener("cl
 /* ===== Carrello ===== */
 let cart=[],mode="domicilio"; // domicilio o ritiro/asporto, stessi orari
 try{cart=JSON.parse(localStorage.getItem("mb-cart")||"[]").filter(l=>ITEMS[l.id])}catch(e){}
-const save=()=>{try{localStorage.setItem("mb-cart",JSON.stringify(cart))}catch(e){}};
+const CART_TTL=40*60*1000;let cartTs=0;try{cartTs=+localStorage.getItem("mb-cart-ts")||0}catch(e){}
+if(cart.length&&cartTs&&Date.now()-cartTs>CART_TTL){cart=[];try{localStorage.removeItem("mb-cart");localStorage.removeItem("mb-cart-ts")}catch(e){}}
+if(cart.length&&!cartTs){cartTs=Date.now();try{localStorage.setItem("mb-cart-ts",cartTs)}catch(e){}}
+const save=()=>{try{localStorage.setItem("mb-cart",JSON.stringify(cart));if(cart.length){cartTs=Date.now();localStorage.setItem("mb-cart-ts",cartTs)}else{cartTs=0;localStorage.removeItem("mb-cart-ts")}}catch(e){}};
+setInterval(()=>{if(cart.length&&cartTs&&Date.now()-cartTs>CART_TTL){cart=[];save();render()}},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&cart.length&&cartTs&&Date.now()-cartTs>CART_TTL){cart=[];save();render()}});
 const defImp=it=>it.kind==="pizza"?"Classico":null; // impasto speciale solo su scelta esplicita, mai di default col supplemento
 const impSup=imp=>(CONFIG.impastiSupplemento&&CONFIG.impastiSupplemento[imp])||0;
 const EXTRA=[["Cipolla",1],["Cipolletta",1],["Olive nere",1],["Funghi champignon",1],["Melanzane",1],["Zucchine",1],["Peperoni",1],["Patate al forno",1],["Rucola",1],["Pomodoro ciliegino",1],["Friarielli",1],["Radicchio",1],["Uovo",1],["Mozzarella fiordilatte extra",2],["Provola affumicata",1.5],["Grana padano DOP",1.5],["Gorgonzola",1.5],["Ricotta salata",1.5],["Prosciutto cotto",1.5],["Salame piccante",1.5],["Salsiccia",1.5],["Tonno",1.5],["Acciughe",1.5],["Würstel",1.5],["Bufala DOP",2.5],["Crudo di Parma",2],["Guanciale croccante",1.5],["Funghi porcini",2],["Pistacchio",1],["Granella di nocciole",1]];
