@@ -850,6 +850,7 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
     </div>
   </div>
   <div class="dfoot">
+    <div id="riepilogo3" style="margin-bottom:10px"></div>
     <button type="button" id="indietro3" style="background:none;border:1.5px solid rgba(91,31,36,.4);color:#5b1f24;font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;cursor:pointer;margin-bottom:12px">← Indietro</button>
     <span class="st" data-status hidden></span>
     <div class="fee" id="feeRow" hidden><span>Consegna</span><span id="feeVal"></span></div>
@@ -1127,7 +1128,7 @@ const pizzaCount=()=>cart.reduce((s,l)=>s+(ITEMS[l.id].kind==="pizza"?l.q:0),0);
 const fee=()=>zona()?(+zona().costo||0)*pizzaCount():0; // consegna A PIZZA
 const grand=()=>total()+(cart.length?fee():0);
 document.getElementById("f-zona").innerHTML=ZONE.map((z,i)=>`<option value="${i}">${z.paese} — consegna ${euro(+z.costo)} a pizza</option>`).join("");
-document.getElementById("f-zona").addEventListener("change",()=>{render()});
+document.getElementById("f-zona").addEventListener("change",e=>{localStorage.setItem("mungibeddu-zona",e.target.value);render()});var zSalv=localStorage.getItem("mungibeddu-zona");if(zSalv!==null)document.getElementById("f-zona").value=zSalv;
 // barra "Ordina" fissa su telefono: compare dopo la prima schermata, o subito se c'è qualcosa nel carrello
 const obBar=document.getElementById("orderbar"),obBtn=document.getElementById("obBtn"),heroEl=document.querySelector(".hero");
 function obUpdate(){const n=cart.reduce((s,l)=>s+l.q,0);obBar.classList.toggle("show",n>0||scrollY>heroEl.offsetHeight*.6);
@@ -1159,7 +1160,7 @@ const val=id=>document.getElementById(id).value.trim();
   for(let k=0;k<8;k++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);
     const opt=document.createElement("option");opt.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
     opt.textContent=(k===0?"Oggi":k===1?"Domani":GIORNI[d.getDay()])+" "+d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+(d.getDay()===3?" — chiuso (mercoledì)":"");
-    opt.disabled=d.getDay()===3;g.appendChild(opt)}
+    opt.disabled=d.getDay()===3||d<new Date(2026,11,20);if(d<new Date(2026,11,20))opt.textContent+=" — apriamo il 20 dicembre";g.appendChild(opt)}
   const first=[...g.options].find(x=>!x.disabled);if(first)g.value=first.value;
   for(let m=19*60+30;m<=22*60+30;m+=15){const t=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
     const opt=document.createElement("option");opt.value=t;opt.textContent=t;if(t==="20:30")opt.selected=true;o.appendChild(opt)}
@@ -1227,7 +1228,7 @@ var a=e.target.closest("[data-edit-line]");if(a){openCart(false);openSheet(a.dat
 });
 document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";window.aggiornaPassi=function(n){var p=document.querySelectorAll("#passiOrdine span");p.forEach(function(el,i){el.style.background=i<n?"#5b1f24":"rgba(59,35,24,.1)";el.style.color=i<n?"#f5ead9":"#6b5540"})};document.addEventListener("click",function(e){if(e.target.id==="indietro2"||e.target.id==="passo1"){document.getElementById("checkout").style.display="none";document.getElementById("lines").style.display="";document.getElementById("suggestWrap").style.display="";document.getElementById("prosegui").style.display="";aggiornaPassi(1);document.querySelector(".dbody").style.overflow="";document.querySelector(".dbody").scrollTop=0}
 if(e.target.id==="indietro3"){document.querySelector(".dfoot").style.display="none";document.getElementById("checkout").style.display="";aggiornaPassi(2);document.querySelector(".dbody").scrollTop=0}
-if(e.target.id==="fase3Btn"){document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="";aggiornaPassi(3);document.querySelector(".dbody").style.overflow="";document.querySelector(".dbody").scrollTop=0;document.querySelector(".dfoot").scrollIntoView({behavior:"smooth"})}});setInterval(renderSugg,4000);renderSugg();
+if(e.target.id==="fase3Btn"){var nome=document.getElementById("f-nome").value.trim();var ind=document.getElementById("f-indirizzo").value.trim();var dom=document.getElementById("m-domicilio").getAttribute("aria-pressed")==="true";if(!nome||(dom&&!ind)){alert(!nome?"Scrivi il tuo nome per continuare.":"Scrivi l'indirizzo di consegna per continuare.");return}var ri=document.getElementById("riepilogo3");if(ri)ri.innerHTML=cart.map(function(l){return "<div style=\"display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(59,35,24,.1)\"><span>"+l.q+"× "+ITEMS[l.id].name+"</span><b>"+euro(linePrice(l))+"</b></div>"}).join("");document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="";aggiornaPassi(3);document.querySelector(".dbody").style.overflow="";document.querySelector(".dbody").scrollTop=0;document.querySelector(".dfoot").scrollIntoView({behavior:"smooth"})}});setInterval(renderSugg,4000);renderSugg();
 })();
 </script>
 </body>
