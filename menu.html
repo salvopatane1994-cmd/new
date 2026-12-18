@@ -1199,10 +1199,10 @@ setMode("domicilio");render();
 var intro=document.getElementById("introOrdina");
 var resto=document.querySelectorAll(".menu-sec .head,.menu-sec .legend,#menuFeature,#cats,#menuList,.allergeni,.orderbar");
 function mostraMenu(){resto.forEach(function(el){el.style.display=""});intro.style.display="none"}
-if(localStorage.getItem("mungibeddu-intro-vista")){mostraMenu();return}
+if(localStorage.getItem("mungibeddu-intro-vista")&&location.hash!=="#intro"){mostraMenu();return}
 resto.forEach(function(el){el.style.display="none"});
 document.getElementById("introContinua").addEventListener("click",function(){
-localStorage.setItem("mungibeddu-intro-vista","1");mostraMenu();scrollTo({top:0,behavior:"smooth"});});
+localStorage.setItem("mungibeddu-intro-vista","1");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}mostraMenu();scrollTo({top:0,behavior:"smooth"});});
 }catch(e){}})();
 </script>
 <script>

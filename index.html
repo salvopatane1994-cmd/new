@@ -611,7 +611,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     <nav class="nav" aria-label="Sezioni">
       <a href="menu.html">Menù</a>
       <a href="#impasto">L'impasto</a>
-      <a href="menu.html">Ordina</a>
+      <a href="menu.html#intro">Ordina</a>
       <a href="#contatti">Dove siamo</a>
     </nav>
     <span class="st" data-status hidden></span>
@@ -636,7 +636,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
       <span class="when" data-when></span>
       <div class="cd" data-cd hidden><div><b data-u="d">0</b><small>Giorni</small></div><div><b data-u="h">0</b><small>Ore</small></div><div><b data-u="m">0</b><small>Min</small></div><div><b data-u="s">0</b><small>Sec</small></div></div>
     </div>
-    <div class="launch-row"><a class="btn btn-oro" href="menu.html">Scopri il menù</a><a class="btn btn-line" href="#" data-notify data-launch hidden>Avvisami all'apertura</a></div>
+    <div class="launch-row"><a class="btn btn-oro" href="menu.html#intro">Scopri il menù</a><a class="btn btn-line" href="#" data-notify data-launch hidden>Avvisami all'apertura</a></div>
   </div>
   <span class="scroll-hint">Scorri</span>
 </section>
@@ -655,7 +655,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 </div>
 <p id="bestName" style="font:italic 500 25px Georgia,serif;margin:6px 0 1px;color:#f5ead9">Pistacchiosa</p>
 <p id="bestDesc" style="margin:0 auto 14px;max-width:440px;font-size:14px;color:#cdbd9d;line-height:1.55">Il pistacchio siciliano protagonista, cremosa e profumata.</p>
-<a href="menu.html" style="display:inline-block;background:#e8b34b;color:#241611;font-weight:700;font-size:17px;padding:14px 34px;border-radius:999px;text-decoration:none">Apri il menù e ordina</a>
+<a href="menu.html#intro" style="display:inline-block;background:#e8b34b;color:#241611;font-weight:700;font-size:17px;padding:14px 34px;border-radius:999px;text-decoration:none">Apri il menù e ordina</a>
 
 <script>
 (function(){var p=[
@@ -1141,7 +1141,7 @@ document.getElementById("f-zona").addEventListener("change",e=>{localStorage.set
 const obBar=document.getElementById("orderbar"),obBtn=document.getElementById("obBtn"),heroEl=document.querySelector(".hero");
 function obUpdate(){const n=cart.reduce((s,l)=>s+l.q,0);obBar.classList.toggle("show",n>0||scrollY>heroEl.offsetHeight*.6);
   obBtn.textContent=n?`Vedi ordine · ${euro(grand())}`:"Ordina ora"}
-obBtn.addEventListener("click",()=>{if(cart.length)openCart(true);else location.href="menu.html"});
+obBtn.addEventListener("click",()=>{if(cart.length)openCart(true);else location.href="menu.html#intro"});
 addEventListener("scroll",obUpdate,{passive:true});
 function render(){
   const n=cart.reduce((s,l)=>s+l.q,0);
