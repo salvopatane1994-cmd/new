@@ -793,6 +793,7 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
 <button type="button" id="prosegui" style="width:100%;margin-top:20px;background:#5b1f24;color:#f5ead9;border:0;font-weight:700;font-size:18px;padding:18px;border-radius:999px;cursor:pointer">Prosegui con l'ordinazione</button>
 </div>
     <div id="checkout">
+      <button type="button" id="indietro2" style="background:none;border:0;color:#5b1f24;font-weight:700;font-size:16px;padding:6px 0 14px;cursor:pointer">← Torna al carrello</button>
       <div class="seg" role="group" aria-label="Modalità">
         <button type="button" id="m-asporto" aria-pressed="false">Ritiro / Asporto</button>
         <button type="button" id="m-domicilio" aria-pressed="true">Domicilio</button>
@@ -809,6 +810,7 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
     </div>
   </div>
   <div class="dfoot">
+    <button type="button" id="indietro3" style="background:none;border:0;color:#5b1f24;font-weight:700;font-size:16px;padding:6px 0 12px;cursor:pointer">← Torna ai dati</button>
     <span class="st" data-status hidden></span>
     <div class="fee" id="feeRow" hidden><span>Consegna</span><span id="feeVal"></span></div>
     <div class="tot"><span>Totale</span><b data-total>0€</b></div>
@@ -1183,7 +1185,9 @@ if(e.target.id==="dimenticato"){openCart(false);var m=document.getElementById("c
 if(e.target.id==="prosegui"){document.getElementById("lines").style.display="none";document.getElementById("suggestWrap").style.display="none";document.getElementById("checkout").style.display="";aggiornaPassi(2);document.querySelector(".dbody").scrollTop=0;document.getElementById("prosegui").style.display="none";document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
 var a=e.target.closest("[data-edit-line]");if(a){openCart(false);openSheet(a.dataset.editLine)}
 });
-document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";window.aggiornaPassi=function(n){var p=document.querySelectorAll("#passiOrdine span");p.forEach(function(el,i){el.style.background=i<n?"#5b1f24":"rgba(59,35,24,.1)";el.style.color=i<n?"#f5ead9":"#6b5540"})};document.addEventListener("click",function(e){if(e.target.id==="fase3Btn"){document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="";aggiornaPassi(3);document.querySelector(".dbody").scrollTop=0;document.querySelector(".dfoot").scrollIntoView({behavior:"smooth"})}});setInterval(renderSugg,4000);renderSugg();
+document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";window.aggiornaPassi=function(n){var p=document.querySelectorAll("#passiOrdine span");p.forEach(function(el,i){el.style.background=i<n?"#5b1f24":"rgba(59,35,24,.1)";el.style.color=i<n?"#f5ead9":"#6b5540"})};document.addEventListener("click",function(e){if(e.target.id==="indietro2"){document.getElementById("checkout").style.display="none";document.getElementById("lines").style.display="";document.getElementById("suggestWrap").style.display="";document.getElementById("prosegui").style.display="";aggiornaPassi(1);document.querySelector(".dbody").scrollTop=0}
+if(e.target.id==="indietro3"){document.querySelector(".dfoot").style.display="none";document.getElementById("checkout").style.display="";aggiornaPassi(2);document.querySelector(".dbody").scrollTop=0}
+if(e.target.id==="fase3Btn"){document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="";aggiornaPassi(3);document.querySelector(".dbody").scrollTop=0;document.querySelector(".dfoot").scrollIntoView({behavior:"smooth"})}});setInterval(renderSugg,4000);renderSugg();
 })();
 </script>
 </body>
