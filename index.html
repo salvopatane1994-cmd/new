@@ -70,6 +70,7 @@
 .consent{margin-top:6px}
 #indietro2,#fase3Btn{padding:12px!important}
 }
+@media (max-width:760px){.hero-inner{padding-bottom:150px}}
 </style>
 <style>
 /* Layout: notte lavica con trama di curve di livello (le colate del soffitto del locale), sezioni chiare color intonaco, bordeaux e oro dei LED come accenti. */
@@ -1230,6 +1231,11 @@ document.getElementById("checkout").style.display="none";document.querySelector(
 if(e.target.id==="indietro3"){document.querySelector(".dfoot").style.display="none";document.getElementById("checkout").style.display="";aggiornaPassi(2);document.querySelector(".dbody").scrollTop=0}
 if(e.target.id==="fase3Btn"){var nome=document.getElementById("f-nome").value.trim();var ind=document.getElementById("f-indirizzo").value.trim();var dom=document.getElementById("m-domicilio").getAttribute("aria-pressed")==="true";if(!nome||(dom&&!ind)){alert(!nome?"Scrivi il tuo nome per continuare.":"Scrivi l'indirizzo di consegna per continuare.");return}var ri=document.getElementById("riepilogo3");if(ri)ri.innerHTML=cart.map(function(l){return "<div style=\"display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(59,35,24,.1)\"><span>"+l.q+"× "+ITEMS[l.id].name+"</span><b>"+euro(linePrice(l))+"</b></div>"}).join("");document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="";aggiornaPassi(3);document.querySelector(".dbody").style.overflow="";document.querySelector(".dbody").scrollTop=0;document.querySelector(".dfoot").scrollIntoView({behavior:"smooth"})}});setInterval(renderSugg,4000);renderSugg();
 })();
+</script>
+<script>
+(function(){var ob=document.getElementById("orderbar"),hero=document.querySelector(".hero");
+if(!ob||!hero)return;
+new IntersectionObserver(function(e){ob.style.visibility=e[0].isIntersecting?"hidden":""},{threshold:.55}).observe(hero);})();
 </script>
 </body>
 </html>
