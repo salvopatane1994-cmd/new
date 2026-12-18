@@ -616,7 +616,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 <p style="margin:0;background:rgba(245,234,217,.07);border:1px solid rgba(245,234,217,.14);border-radius:16px;padding:14px 16px;line-height:1.5"><b style="color:#e8b34b">1 · Scegli dal menù</b><br>Aggiungi pizze, fritti e bibite con il +. Per ogni pizza puoi cambiare impasto, togliere e aggiungere ingredienti.</p>
 <p style="margin:0;background:rgba(245,234,217,.07);border:1px solid rgba(245,234,217,.14);border-radius:16px;padding:14px 16px;line-height:1.5"><b style="color:#e8b34b">2 · Invia su WhatsApp</b><br>Scegli domicilio o ritiro e l'orario, 19:30–22:30, mercoledì chiuso. Premi invia: ti confermiamo in chat.</p>
 <p style="margin:0;background:rgba(245,234,217,.07);border:1px solid rgba(245,234,217,.14);border-radius:16px;padding:14px 16px;line-height:1.5"><b style="color:#e8b34b">3 · Paghi alla consegna</b><br>Contanti o carta, al domicilio o al ritiro in Via Etnea 37. Nessun ordine minimo.</p></div>
-<a href="#cats" style="display:block;max-width:520px;margin:0 auto;background:#e8b34b;color:#241611;font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none">Continua al menù ↓</a>
+<a href="#cats" id="introContinua" style="display:block;max-width:520px;margin:0 auto;background:#e8b34b;color:#241611;font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none">Continua al menù ↓</a>
 </section>
     <div class="head"><span class="caps" style="color:var(--bordeaux)" data-a="up">Pizze, fritti e birre dell'Etna</span><h2 class="t-title" id="menu-t" data-a="up" style="--d:.1s">U Menù<span class="tr">Il menù</span></h2></div>
     
@@ -1125,6 +1125,15 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);setOv(false)
 document.getElementById("sendWa").addEventListener("click",e=>{if(e.currentTarget.getAttribute("aria-disabled")==="true")e.preventDefault()});
 
 setMode("domicilio");render();
+</script>
+<script>
+/* Intro "come ordinare": si vede una volta sola, poi dritti al menù */
+(function(){try{
+var intro=document.getElementById("introOrdina");
+if(localStorage.getItem("mungibeddu-intro-vista")){intro.style.display="none";return}
+document.getElementById("introContinua").addEventListener("click",function(){
+localStorage.setItem("mungibeddu-intro-vista","1");});
+}catch(e){}})();
 </script>
 </body>
 </html>
