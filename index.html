@@ -782,6 +782,7 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
 <aside class="drawer" id="drawer" aria-label="Il tuo ordine" aria-hidden="true" inert>
   <header><h2>U to ordini<span class="tr" style="font-size:11px;margin-top:6px">Il tuo ordine</span></h2><button class="x" type="button" id="closeCart" aria-label="Chiudi">×</button></header>
   <div class="dbody">
+    <div id="passiOrdine" style="display:flex;gap:6px;margin:4px 0 18px;text-align:center;font-size:12.5px;font-weight:700"><span style="flex:1;background:#5b1f24;color:#f5ead9;border-radius:999px;padding:9px 4px">1 · Carrello</span><span style="flex:1;background:rgba(59,35,24,.1);color:#6b5540;border-radius:999px;padding:9px 4px">2 · I tuoi dati</span><span style="flex:1;background:rgba(59,35,24,.1);color:#6b5540;border-radius:999px;padding:9px 4px">3 · WhatsApp</span></div>
     <div id="lines"></div>
     <div id="suggestWrap" style="margin:22px 0 6px">
 <button type="button" id="dimenticato" style="width:100%;background:none;border:1.5px dashed rgba(91,31,36,.45);color:#5b1f24;font-weight:700;font-size:16px;padding:15px;border-radius:16px;cursor:pointer">Hai dimenticato qualcosa? Clicca qui</button>
@@ -1167,11 +1168,11 @@ setMode("domicilio");render();
 (function(){
 var sugg=["patatine","arancino","coca","birra"];
 function renderSugg(){var g=document.getElementById("suggestGrid");if(!g)return;
-var items=Object.values(ITEMS).filter(function(it){return it.kind!=="pizza"}).slice(0,4);
-g.innerHTML=items.map(function(it){return '<div style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);border-radius:16px;padding:14px"><b style="display:block;font-size:15px">'+it.name+'</b><span style="color:#6b5540;font-size:13.5px">'+euro(it.price)+'</span><button type="button" data-sugg="'+it.id+'" style="display:block;width:100%;margin-top:10px;background:#e8b34b;border:0;border-radius:999px;padding:10px;font-weight:700;cursor:pointer">Aggiungi +</button></div>'}).join("");
+var inCart=cart.map(function(l){return l.id});var items=["pistacchiosa","norma","vulcanica","mungibeddu"].filter(function(id){return inCart.indexOf(id)<0}).map(function(id){return ITEMS[id]}).filter(Boolean).slice(0,4);
+g.innerHTML=items.map(function(it){return '<div style="background:#fffaf0;overflow:hidden;padding:0"><img src="assets/pizze/'+it.id+'.webp" alt="'+it.name+'" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><div style="padding:12px">'+'<div style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);border-radius:16px;padding:14px"><b style="display:block;font-size:15px">'+it.name+'</b><span style="color:#6b5540;font-size:13.5px">'+euro(it.price)+'</span><button type="button" data-sugg="'+it.id+'" style="display:block;width:100%;margin-top:10px;background:#e8b34b;border:0;border-radius:999px;padding:10px;font-weight:700;cursor:pointer">Aggiungi +</button></div></div>'}).join("");
 g.querySelectorAll("[data-sugg]").forEach(function(b){b.addEventListener("click",function(){add(b.dataset.sugg);renderSugg()})});}
 document.addEventListener("click",function(e){
-if(e.target.id==="dimenticato")document.getElementById("suggestBox").scrollIntoView({behavior:"smooth"});
+if(e.target.id==="dimenticato"){openCart(false);var m=document.getElementById("cats");if(m)m.scrollIntoView({behavior:"smooth"});else location.href="menu.html"}
 if(e.target.id==="prosegui"){document.getElementById("checkout").style.display="";document.querySelector(".dfoot").style.display="";document.getElementById("prosegui").style.display="none";document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
 var a=e.target.closest("[data-edit-line]");if(a){openCart(false);openSheet(a.dataset.editLine)}
 });
