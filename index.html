@@ -906,6 +906,17 @@ function showTab(id,focus){
   const el=document.getElementById("cat-"+id);if(el)scrollTo({top:scrollY+el.getBoundingClientRect().top-190,behavior:"smooth"});
 }
 cats.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b)showTab(b.dataset.cat)});
+/* scrollspy: la barra evidenzia la categoria in cui ci si trova scorrendo */
+(function(){let cur="";
+function spy(){let best=null,bd=1e9;
+tabs.forEach(c=>{const el=document.getElementById("cat-"+c.id);if(!el)return;
+const d=Math.abs(el.getBoundingClientRect().top-200);if(el.getBoundingClientRect().top<=260&&d<bd){bd=d;best=c.id}});
+if(!best)best=tabs[0].id;
+if(best!==cur){cur=best;
+cats.querySelectorAll("[data-cat]").forEach(b=>{const on=b.dataset.cat===cur;
+b.setAttribute("aria-selected",on);
+if(on)cats.scrollTo({left:b.offsetLeft-cats.clientWidth/2+b.clientWidth/2,behavior:"smooth"})});}}
+addEventListener("scroll",()=>requestAnimationFrame(spy),{passive:true});spy();})();
 cats.addEventListener("keydown",e=>{const bs=[...cats.querySelectorAll("[role=tab]")],k=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=bs[(k+(e.key==="ArrowRight"?1:-1)+bs.length)%bs.length];showTab(n.dataset.cat,true)}});
 // i link "#cat-..." (es. dalla prima schermata) aprono la scheda giusta
