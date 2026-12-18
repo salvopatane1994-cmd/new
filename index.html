@@ -233,11 +233,10 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 .menu-sec .head h2{color:var(--inchiostro)}
 .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:-18px 0 26px;font-size:13px;color:var(--muted-l)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.cats{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:20;background:var(--pietra);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;margin-bottom:26px;border-bottom:1px solid rgba(59,35,24,.12)}
+.cats{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:20;background:var(--pietra);display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:26px;border-bottom:1px solid rgba(59,35,24,.12);scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cats button{min-height:54px;border:1.5px solid rgba(59,35,24,.35);background:transparent;color:var(--inchiostro);border-radius:16px;padding:12px 10px;font:600 14.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;transition:background .3s,color .3s}
-.cats button:last-child{grid-column:1/-1}
-@media (min-width:761px){.cats{display:flex;flex-wrap:wrap;justify-content:center}.cats button{flex:1 1 auto;border-radius:999px;padding:12px 22px}}
+.cats button{flex:none;min-height:48px;border:1.5px solid rgba(59,35,24,.35);background:transparent;color:var(--inchiostro);border-radius:999px;padding:11px 18px;font:600 13.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;transition:background .3s,color .3s}
+.mgroup{scroll-margin-top:190px}
 .cats button[aria-selected="true"]{background:var(--inchiostro);border-color:var(--inchiostro);color:var(--crema)}
 .cats button small{font-size:10.5px;letter-spacing:.1em;opacity:.65;margin-left:6px}
 .mgroup{scroll-margin-top:150px}
@@ -900,13 +899,11 @@ const cats=document.getElementById("cats"),list=document.getElementById("menuLis
 const per=MENU.find(c=>c.id==="periudu"),tabs=TAB_ORDER.map(id=>MENU.find(c=>c.id===id));
 {const it=ITEMS[per.items[0][0]];document.getElementById("menuFeature").innerHTML=`<article class="mgroup feature" id="cat-periudu" data-a="up"><div class="im"><img src="assets/${per.img}" alt="Pizza Tramonto con crema di zucca gialla, salsiccia e granella di nocciole" loading="lazy"></div><div class="tx"><span class="lab">${per.t} · la pizza di stagione</span><h3>${it.name}</h3><p>${it.desc}</p>${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}<div class="row"><b>${euro(it.price)}</b><span class="qty-badge" data-qty-badge="${it.id}" hidden></span><button class="btn btn-oro" type="button" data-open="${it.id}">Scegli e aggiungi</button><div class="qty-ctl" data-qty-ctl="${it.id}" role="group" aria-label="Quantità ${it.name} nell'ordine" hidden><button type="button" data-dec="${it.id}" aria-label="Togli una ${it.name}">−</button><span class="q" data-qty="${it.id}">0</span><button type="button" data-add="${it.id}" aria-label="Aggiungi una ${it.name}">+</button></div></div></div></article>`}
 cats.innerHTML=tabs.map((c,i)=>`<button type="button" role="tab" id="tab-${c.id}" data-cat="${c.id}" aria-controls="cat-${c.id}" aria-selected="${i===0}" tabindex="${i?-1:0}">${c.t}<small>${c.items.length}</small></button>`).join("");
-list.innerHTML=tabs.map((c,i)=>`<div class="mgroup panel" id="cat-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}"${i?" hidden":""}><div class="banner"><img src="assets/${c.img}" alt="" loading="lazy"><h3>${c.t}<small>${c.g}</small></h3></div><div class="mlist">${c.items.map(a=>{const it=ITEMS[a[0]];
+list.innerHTML=tabs.map((c,i)=>`<div class="mgroup panel" id="cat-${c.id}" aria-label="${c.t}"><div class="banner"><img src="assets/${c.img}" alt="" loading="lazy"><h3>${c.t}<small>${c.g}</small></h3></div><div class="mlist">${c.items.map(a=>{const it=ITEMS[a[0]];
   return `<div class="mi${it.img?" has-thumb":""}" data-mi="${it.id}">${it.img?`<button class="mi-thumb" type="button" data-open="${it.id}" aria-label="Apri ${it.name}"><img src="assets/${it.img}" alt="Pizza ${it.name}" width="800" height="800" loading="lazy" decoding="async"></button>`:""}<button class="mi-open" type="button" data-open="${it.id}"><span class="mi-name">${it.name}</span><span class="qty-badge" data-qty-badge="${it.id}" hidden></span><span class="tags">${tagsOf(it.id)}</span>${it.desc?`<p>${it.desc}</p>`:""}${it.tip?`<span class="tip">Provala con impasto ${it.tip}</span>`:""}</button><div class="side"><b>${euro(it.price)}</b><button class="plus" type="button" data-add="${it.id}" aria-label="Aggiungi ${it.name}">+</button><div class="qty-ctl" data-qty-ctl="${it.id}" role="group" aria-label="Quantità ${it.name} nell'ordine" hidden><button type="button" data-dec="${it.id}" aria-label="Togli una ${it.name}">−</button><span class="q" data-qty="${it.id}">0</span><button type="button" data-add="${it.id}" aria-label="Aggiungi una ${it.name}">+</button></div></div></div>`}).join("")}</div></div>`).join("");
 function showTab(id,focus){
-  cats.querySelectorAll("[role=tab]").forEach(b=>{const on=b.dataset.cat===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
-  list.querySelectorAll("[role=tabpanel]").forEach(p=>{const on=p.id==="cat-"+id;if(on&&p.hidden){p.hidden=false;p.classList.remove("panel");void p.offsetWidth;p.classList.add("panel")}else if(!on)p.hidden=true});
-  const top=list.getBoundingClientRect().top;if(top<120)scrollTo({top:scrollY+top-150,behavior:"smooth"});
-  requestAnimationFrame(onScroll);
+  cats.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-selected",b.dataset.cat===id));
+  const el=document.getElementById("cat-"+id);if(el)scrollTo({top:scrollY+el.getBoundingClientRect().top-190,behavior:"smooth"});
 }
 cats.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b)showTab(b.dataset.cat)});
 cats.addEventListener("keydown",e=>{const bs=[...cats.querySelectorAll("[role=tab]")],k=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");
