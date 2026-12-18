@@ -805,6 +805,7 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
       <div class="fld"><label for="f-ora">Orario di consegna / ritiro (19:30–22:30)</label><select id="f-ora"></select></div>
       <div class="fld"><label for="f-note">Note</label><textarea id="f-note" placeholder="Citofono, allergie, pizza tagliata…"></textarea></div>
       <label class="consent" for="f-consenso"><input type="checkbox" id="f-consenso"> <span>Voglio ricevere su WhatsApp le novità e le offerte di Mungibeddu. Posso annullare quando voglio scrivendo "STOP". <a href="privacy.html" target="_blank" rel="noopener">Informativa</a></span></label>
+    <button type="button" id="fase3Btn" style="width:100%;margin-top:18px;background:#5b1f24;color:#f5ead9;border:0;font-weight:700;font-size:18px;padding:18px;border-radius:999px;cursor:pointer">Continua: totale e invio</button>
     </div>
   </div>
   <div class="dfoot">
@@ -1179,10 +1180,10 @@ return '<article style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);b
 g.querySelectorAll("[data-sugg]").forEach(function(b){b.addEventListener("click",function(){add(b.dataset.sugg);renderSugg()})});}
 document.addEventListener("click",function(e){
 if(e.target.id==="dimenticato"){openCart(false);var m=document.getElementById("cats");if(m)m.scrollIntoView({behavior:"smooth"});else location.href="menu.html"}
-if(e.target.id==="prosegui"){document.getElementById("checkout").style.display="";document.querySelector(".dfoot").style.display="";document.getElementById("prosegui").style.display="none";document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
+if(e.target.id==="prosegui"){document.getElementById("checkout").style.display="";aggiornaPassi(2);document.getElementById("prosegui").style.display="none";document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
 var a=e.target.closest("[data-edit-line]");if(a){openCart(false);openSheet(a.dataset.editLine)}
 });
-document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";setInterval(renderSugg,4000);renderSugg();
+document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";window.aggiornaPassi=function(n){var p=document.querySelectorAll("#passiOrdine span");p.forEach(function(el,i){el.style.background=i<n?"#5b1f24":"rgba(59,35,24,.1)";el.style.color=i<n?"#f5ead9":"#6b5540"})};document.addEventListener("click",function(e){if(e.target.id==="fase3Btn"){document.querySelector(".dfoot").style.display="";e.target.style.display="none";aggiornaPassi(3);document.querySelector(".dfoot").scrollIntoView({behavior:"smooth"})}});setInterval(renderSugg,4000);renderSugg();
 })();
 </script>
 </body>
