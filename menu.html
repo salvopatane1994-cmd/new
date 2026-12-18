@@ -1044,7 +1044,7 @@ function add(id,imp,q=1,senza=[],extra={}){const it=ITEMS[id];if(imp===undefined
   ex?ex.q+=q:cart.push({id,q,imp,senza,extra});save();render();
   document.querySelectorAll(".cart-btn").forEach(b=>{b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;
-  if(ITEMS[b.dataset.add].kind==="pizza"){openSheet(b.dataset.add,b);return}
+  if(ITEMS[b.dataset.add].kind==="pizza"||["lanna","canusciuti","putenti"].includes(b.dataset.add)){openSheet(b.dataset.add,b);return}
   add(b.dataset.add);
   if(b.classList.contains("plus")){b.classList.add("done");b.textContent="✓";setTimeout(()=>{b.classList.remove("done");b.textContent="+"},1100)}
   else if(!b.closest(".qty-ctl")){const o=b.textContent;b.textContent="Aggiunta ✓";setTimeout(()=>b.textContent=o,1200)}});
