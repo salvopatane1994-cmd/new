@@ -164,7 +164,7 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 .strip .icon svg{width:46px;height:46px;flex:none}
 .strip .icon h3{font-size:20px}
 .strip .icon p{font-size:13px;margin-top:2px}
-@media (max-width:760px){.strip{padding-block:26px}.strip .icons{grid-template-columns:repeat(3,1fr);gap:10px}.strip .icon{flex-direction:column;text-align:center;gap:8px}.strip .icon svg{width:38px;height:38px}.strip .icon h3{font-size:17px}.strip .icon p{display:none}.strip .icon:last-child{grid-column:auto}}
+@media (max-width:760px){.strip{padding-block:26px}.strip .icons{grid-template-columns:repeat(3,1fr);gap:10px}.strip .icon{flex-direction:column;text-align:center;gap:8px}.strip .icon svg{width:32px;height:32px}.strip .icon h3{font-size:17px}.strip .icon p{display:none}.strip .icon:last-child{grid-column:auto}}
 
 /* ---------- Tramonto in evidenza in cima al menù ---------- */
 .feature{display:grid;grid-template-columns:.95fr 1.05fr;align-items:stretch;background:var(--inchiostro);color:var(--crema);border-radius:26px;overflow:hidden;margin-bottom:60px;scroll-margin-top:150px}
@@ -282,7 +282,7 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 .mi.in-cart .plus{display:none}
 .qty-ctl{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--bordeaux);border-radius:999px;padding:3px;background:rgba(122,30,43,.06)}
 .qty-ctl[hidden]{display:none}
-.qty-ctl button{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--bordeaux);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .25s,color .25s}
+.qty-ctl button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--bordeaux);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .25s,color .25s}
 .qty-ctl button:hover,.qty-ctl button:active{background:var(--bordeaux);color:var(--crema)}
 .qty-ctl .q{min-width:26px;text-align:center;font:600 16px var(--f-body);color:var(--inchiostro)}
 .allergeni{font-size:14px;color:var(--muted-l);border-top:1px solid rgba(59,35,24,.15);padding-top:18px}
@@ -330,7 +330,7 @@ a:hover > .go,.go:hover{transform:translateX(6px)}
 .line .mods{font-size:13px;color:var(--muted-l);line-height:1.5;margin-top:2px}
 .sh-foot{display:flex;align-items:center;gap:14px;padding:14px 22px 18px;border-top:1px solid rgba(59,35,24,.12)}
 .sh-foot .qty{gap:12px}
-.sh-foot .qty button{width:38px;height:38px;font-size:18px}
+.sh-foot .qty button{width:32px;height:32px;font-size:18px}
 .sh-foot .qty span{font-size:18px;min-width:20px}
 .sh-foot .btn{flex:1;justify-content:center}
 
@@ -608,16 +608,16 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 <!-- MENU (subito dopo la prima schermata) -->
 <section class="light menu-sec" id="menu" aria-labelledby="menu-t">
   <div class="wrap">
-    <section id="introOrdina" style="background:linear-gradient(180deg,#f7efe0,#efe3cb);color:#3b2318;border:1px solid rgba(59,35,24,.14);border-radius:28px;padding:38px 24px 30px;margin:6px 0 30px;text-align:center;box-shadow:0 18px 40px rgba(59,35,24,.12)">
-<img src="assets/logo-light-sm.png" alt="Mungibeddu Pizzeria" width="480" height="351" style="width:150px;height:auto;filter:invert(1) sepia(1) saturate(2) hue-rotate(-15deg);opacity:.9">
-<p style="margin:14px 0 4px;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;color:#8a5a2b;font-weight:700">Come ordinare</p>
-<h2 style="font:italic 500 42px/1.1 Georgia,serif;margin:0 0 12px;color:#5b1f24">Comu s'ordina</h2>
-<p style="margin:0 auto 26px;max-width:440px;line-height:1.6;color:#5c4633">Senza app e senza commissioni. Ordini dal menù, l'ordine ci arriva su WhatsApp già scritto, paghi alla consegna o al ritiro.</p>
-<div style="display:grid;gap:12px;max-width:520px;margin:0 auto 28px;text-align:left">
-<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:18px;padding:16px;line-height:1.55"><span style="flex:none;width:38px;height:38px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 19px Georgia,serif">1</span><span><b>Scegli dal menù</b><br>Aggiungi pizze, fritti e bibite con il +. Impasto, ingredienti da togliere o aggiungere: decidi tu.</span></p>
-<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:18px;padding:16px;line-height:1.55"><span style="flex:none;width:38px;height:38px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 19px Georgia,serif">2</span><span><b>Invia su WhatsApp</b><br>Domicilio o ritiro, orario 19:30–22:30, mercoledì chiuso. Premi invia: ti confermiamo in chat.</span></p>
-<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:18px;padding:16px;line-height:1.55"><span style="flex:none;width:38px;height:38px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 19px Georgia,serif">3</span><span><b>Paghi alla consegna</b><br>Contanti o carta, a domicilio o al ritiro in Via Etnea 37. Nessun ordine minimo.</span></p></div>
-<button type="button" id="introContinua" style="display:block;width:100%;max-width:520px;margin:0 auto;background:#5b1f24;color:#f5ead9;border:0;font:700 19px system-ui,sans-serif;padding:20px;border-radius:999px;cursor:pointer">Clicca qui per continuare</button>
+    <section id="introOrdina" style="background:linear-gradient(180deg,#f7efe0,#efe3cb);color:#3b2318;border:1px solid rgba(59,35,24,.14);border-radius:28px;padding:20px 18px 18px;margin:2px 0 20px;text-align:center;box-shadow:0 18px 40px rgba(59,35,24,.12)">
+<img src="assets/logo-light-sm.png" alt="Mungibeddu Pizzeria" width="480" height="351" style="width:92px;height:auto;filter:invert(1) sepia(1) saturate(2) hue-rotate(-15deg);opacity:.9">
+<p style="margin:8px 0 2px;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;color:#8a5a2b;font-weight:700">Come ordinare</p>
+<h2 style="font:italic 500 34px/1.1 Georgia,serif;margin:0 0 8px;color:#5b1f24">Comu s'ordina</h2>
+<p style="margin:0 auto 16px;max-width:440px;line-height:1.45;font-size:15px;color:#5c4633">Senza app e senza commissioni. Ordini dal menù, l'ordine ci arriva su WhatsApp già scritto, paghi alla consegna o al ritiro.</p>
+<div style="display:grid;gap:8px;max-width:520px;margin:0 auto 16px;text-align:left">
+<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:16px;padding:11px 13px;line-height:1.4;font-size:14.5px"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 19px Georgia,serif">1</span><span><b>Scegli dal menù</b><br>Aggiungi pizze, fritti e bibite con il +. Impasto, ingredienti da togliere o aggiungere: decidi tu.</span></p>
+<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:16px;padding:11px 13px;line-height:1.4;font-size:14.5px"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 19px Georgia,serif">2</span><span><b>Invia su WhatsApp</b><br>Domicilio o ritiro, orario 19:30–22:30, mercoledì chiuso. Premi invia: ti confermiamo in chat.</span></p>
+<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:16px;padding:11px 13px;line-height:1.4;font-size:14.5px"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 19px Georgia,serif">3</span><span><b>Paghi alla consegna</b><br>Contanti o carta, a domicilio o al ritiro in Via Etnea 37. Nessun ordine minimo.</span></p></div>
+<button type="button" id="introContinua" style="display:block;width:100%;max-width:520px;margin:0 auto;background:#5b1f24;color:#f5ead9;border:0;font:700 18px system-ui,sans-serif;padding:16px;border-radius:999px;cursor:pointer">Clicca qui per continuare</button>
 </section>
     <div class="head"><span class="caps" style="color:var(--bordeaux)" data-a="up">Pizze, fritti e birre dell'Etna</span><h2 class="t-title" id="menu-t" data-a="up" style="--d:.1s">U Menù<span class="tr">Il menù</span></h2></div>
     
