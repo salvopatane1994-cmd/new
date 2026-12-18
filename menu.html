@@ -1163,10 +1163,10 @@ g.innerHTML=items.map(function(it){return '<div style="background:#fffaf0;border
 g.querySelectorAll("[data-sugg]").forEach(function(b){b.addEventListener("click",function(){add(b.dataset.sugg);renderSugg()})});}
 document.addEventListener("click",function(e){
 if(e.target.id==="dimenticato")document.getElementById("suggestBox").scrollIntoView({behavior:"smooth"});
-if(e.target.id==="prosegui"){document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
+if(e.target.id==="prosegui"){document.getElementById("checkout").style.display="";document.querySelector(".dfoot").style.display="";document.getElementById("prosegui").style.display="none";document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
 var a=e.target.closest("[data-edit-line]");if(a){openCart(false);openSheet(a.dataset.editLine)}
 });
-setInterval(renderSugg,4000);renderSugg();
+document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";setInterval(renderSugg,4000);renderSugg();
 })();
 </script>
 </body>
