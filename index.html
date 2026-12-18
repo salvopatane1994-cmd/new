@@ -1169,7 +1169,7 @@ var sugg=["patatine","arancino","coca","birra"];
 function renderSugg(){var g=document.getElementById("suggestGrid");if(!g)return;
 var items=Object.values(ITEMS).filter(function(it){return it.kind!=="pizza"}).slice(0,4);
 g.innerHTML=items.map(function(it){return '<div style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);border-radius:16px;padding:14px"><b style="display:block;font-size:15px">'+it.name+'</b><span style="color:#6b5540;font-size:13.5px">'+euro(it.price)+'</span><button type="button" data-sugg="'+it.id+'" style="display:block;width:100%;margin-top:10px;background:#e8b34b;border:0;border-radius:999px;padding:10px;font-weight:700;cursor:pointer">Aggiungi +</button></div>'}).join("");
-g.querySelectorAll("[data-sugg]").forEach(function(b){b.addEventListener("click",function(){addToCart(b.dataset.sugg);renderSugg()})});}
+g.querySelectorAll("[data-sugg]").forEach(function(b){b.addEventListener("click",function(){add(b.dataset.sugg);renderSugg()})});}
 document.addEventListener("click",function(e){
 if(e.target.id==="dimenticato")document.getElementById("suggestBox").scrollIntoView({behavior:"smooth"});
 if(e.target.id==="prosegui"){document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
