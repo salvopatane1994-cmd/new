@@ -1068,7 +1068,7 @@ document.getElementById("shX").onclick=closeSheet;shScrim.onclick=closeSheet;
 document.getElementById("shMinus").onclick=()=>{if(shQ>1){shQ--;shPrice()}};
 document.getElementById("shPlus").onclick=()=>{if(shQ<20){shQ++;shPrice()}};
 document.getElementById("shAdd").onclick=()=>{const r=sheet.querySelector('input[name=shimp]:checked');add(shId,ITEMS[shId].kind==="pizza"?(r?r.value:"Classico"):null,shQ,[...shSenza],{...shExtra});
-  const b=document.getElementById("shAdd");b.textContent="Aggiunta ✓";setTimeout(closeSheet,550)};
+  const b=document.getElementById("shAdd");b.textContent="Aggiunta ✓";setTimeout(function(){closeSheet();var m=document.getElementById("cats");if(m&&location.pathname.indexOf("menu")>-1)m.scrollIntoView({behavior:"smooth"})},550)};
 addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();
   if(e.key==="Tab"&&sheet.classList.contains("open")){const f=[...sheet.querySelectorAll("button,input")].filter(x=>!x.closest("[hidden]"));const a=f[0],z=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
