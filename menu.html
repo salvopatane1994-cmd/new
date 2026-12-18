@@ -1177,7 +1177,7 @@ function updateWa(){
   a.href=p?"#":`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message())}`;
 }
 const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim");
-let cartLast=null;function openCart(o){if(o)cartLast=document.activeElement;drawer.inert=!o;drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);drawer.setAttribute("aria-hidden",!o);if(o){setOv(false);document.getElementById("closeCart").focus()}else if(cartLast&&cartLast.focus)cartLast.focus()}
+let cartLast=null;function openCart(o){var ob=document.getElementById("orderbar");if(ob)ob.style.visibility=o?"hidden":"";if(o)cartLast=document.activeElement;drawer.inert=!o;drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);drawer.setAttribute("aria-hidden",!o);if(o){setOv(false);document.getElementById("closeCart").focus()}else if(cartLast&&cartLast.focus)cartLast.focus()}
 document.querySelectorAll("[data-open-cart]").forEach(b=>b.addEventListener("click",()=>openCart(true)));
 document.getElementById("closeCart").onclick=()=>openCart(false);scrim.onclick=()=>openCart(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);setOv(false)}});
