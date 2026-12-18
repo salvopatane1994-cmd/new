@@ -1168,8 +1168,14 @@ setMode("domicilio");render();
 (function(){
 var sugg=["patatine","arancino","coca","birra"];
 function renderSugg(){var g=document.getElementById("suggestGrid");if(!g)return;
-var inCart=cart.map(function(l){return l.id});var items=["pistacchiosa","norma","vulcanica","mungibeddu"].filter(function(id){return inCart.indexOf(id)<0}).map(function(id){return ITEMS[id]}).filter(Boolean).slice(0,4);
-g.innerHTML=items.map(function(it){return '<div style="background:#fffaf0;overflow:hidden;padding:0"><img src="assets/pizze/'+it.id+'.webp" alt="'+it.name+'" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><div style="padding:12px">'+'<div style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);border-radius:16px;padding:14px"><b style="display:block;font-size:15px">'+it.name+'</b><span style="color:#6b5540;font-size:13.5px">'+euro(it.price)+'</span><button type="button" data-sugg="'+it.id+'" style="display:block;width:100%;margin-top:10px;background:#e8b34b;border:0;border-radius:999px;padding:10px;font-weight:700;cursor:pointer">Aggiungi +</button></div></div>'}).join("");
+var kinds=cart.map(function(l){return ITEMS[l.id].kind});var pool;
+if(kinds.indexOf("drink")<0)pool=["lanna","cca","buttigghia","canusciuti"];
+else if(kinds.indexOf("fritto")<0)pool=["patatine","anelli","crocchette","twister"];
+else pool=["pistacchiosa","norma","vulcanica","mungibeddu"];
+var inCart=cart.map(function(l){return l.id});
+var items=pool.filter(function(id){return inCart.indexOf(id)<0}).map(function(id){return ITEMS[id]}).filter(Boolean).slice(0,4);
+g.innerHTML=items.map(function(it){var src=it.img?("assets/"+it.img):("assets/pizze/"+it.id+".webp");
+return '<article style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);border-radius:18px;overflow:hidden;display:flex;flex-direction:column"><img src="'+src+'" alt="'+it.name+'" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:12px;display:flex;flex-direction:column;gap:4px;flex:1"><b style="font-size:15px;line-height:1.25">'+it.name+'</b><span style="color:#6b5540;font-size:14px">'+euro(it.price)+'</span><button type="button" data-sugg="'+it.id+'" style="margin-top:auto;background:#e8b34b;border:0;border-radius:999px;padding:11px;font-weight:700;cursor:pointer">Aggiungi +</button></div></article>'}).join("");
 g.querySelectorAll("[data-sugg]").forEach(function(b){b.addEventListener("click",function(){add(b.dataset.sugg);renderSugg()})});}
 document.addEventListener("click",function(e){
 if(e.target.id==="dimenticato"){openCart(false);var m=document.getElementById("cats");if(m)m.scrollIntoView({behavior:"smooth"});else location.href="menu.html"}
