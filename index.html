@@ -19,7 +19,7 @@
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Mungibeddu Pizzeria","slogan":"La nostra terra, i nostri sapori.","servesCuisine":["Pizza","Italiana","Siciliana"],"priceRange":"€","image":"assets/og.jpg","logo":"assets/icon-512.png","hasMenu":"#menu","acceptsReservations":false,"url":"https://mungibeddupizzeria.it/","currenciesAccepted":"EUR","paymentAccepted":"Contanti, Carta di credito","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday","Sunday","Monday","Tuesday"],"opens":"19:30","closes":"22:30"},"telephone":"+393928825961","address":{"@type":"PostalAddress","streetAddress":"Via Etnea 37","addressLocality":"Milo","addressRegion":"CT","postalCode":"95010","addressCountry":"IT"},"areaServed":["Milo","Sant'Alfio","Zafferana Etnea"],"potentialAction":{"@type":"OrderAction","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet","http://purl.org/goodrelations/v1#DeliveryModePickUp"]}}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Mungibeddu Pizzeria","slogan":"La nostra terra, i nostri sapori.","servesCuisine":["Pizza","Italiana","Siciliana"],"priceRange":"€","image":"assets/og.jpg","logo":"assets/icon-512.png","hasMenu":"https://mungibeddupizzeria.it/menu.html","acceptsReservations":false,"url":"https://mungibeddupizzeria.it/","currenciesAccepted":"EUR","paymentAccepted":"Contanti, Carta di credito","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday","Sunday","Monday","Tuesday"],"opens":"19:30","closes":"22:30"},"telephone":"+393928825961","address":{"@type":"PostalAddress","streetAddress":"Via Etnea 37","addressLocality":"Milo","addressRegion":"CT","postalCode":"95010","addressCountry":"IT"},"areaServed":["Milo","Sant'Alfio","Zafferana Etnea"],"potentialAction":{"@type":"OrderAction","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet","http://purl.org/goodrelations/v1#DeliveryModePickUp"]}}
 </script>
 <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
 <!-- Caratteri ospitati sul sito (nessuna richiesta a Google: vedi privacy e cookie) -->
@@ -28,6 +28,7 @@
 <style>
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500 600;font-display:swap;src:url("assets/fonts/cormorant-garamond-italic.woff2") format("woff2")}
 @font-face{font-family:"Jost";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/jost.woff2") format("woff2")}
+.menu-sec{display:none!important}
 </style>
 <style>
 /* Layout: notte lavica con trama di curve di livello (le colate del soffitto del locale), sezioni chiare color intonaco, bordeaux e oro dei LED come accenti. */
@@ -565,7 +566,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Mungibeddu, torna su"><img src="assets/logo-light-sm.png" alt="Mungibeddu Pizzeria" width="480" height="351"></a>
     <nav class="nav" aria-label="Sezioni">
-      <a href="#menu">Menù</a>
+      <a href="menu.html">Menù</a>
       <a href="#impasto">L'impasto</a>
       <a href="#ordina">Ordina</a>
       <a href="#contatti">Dove siamo</a>
@@ -576,7 +577,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   </div>
 </header>
 <nav class="menu-ov" id="menuOv" aria-label="Navigazione" inert>
-  <a href="#menu">Menù</a><a href="#impasto">L'impasto</a><a href="#ordina">Come ordinare</a><a href="#contatti">Dove siamo</a>
+  <a href="menu.html">Menù</a><a href="#impasto">L'impasto</a><a href="#ordina">Come ordinare</a><a href="#contatti">Dove siamo</a>
 </nav>
 
 <main id="top">
@@ -592,7 +593,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
       <span class="when" data-when></span>
       <div class="cd" data-cd hidden><div><b data-u="d">0</b><small>Giorni</small></div><div><b data-u="h">0</b><small>Ore</small></div><div><b data-u="m">0</b><small>Min</small></div><div><b data-u="s">0</b><small>Sec</small></div></div>
     </div>
-    <div class="launch-row"><a class="btn btn-oro" href="#menu">Scopri il menù</a><a class="btn btn-line" href="#" data-notify data-launch hidden>Avvisami all'apertura</a></div>
+    <div class="launch-row"><a class="btn btn-oro" href="menu.html">Scopri il menù</a><a class="btn btn-line" href="#" data-notify data-launch hidden>Avvisami all'apertura</a></div>
   </div>
   <span class="scroll-hint">Scorri</span>
 </section>
@@ -699,8 +700,8 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     <img class="logo" src="assets/logo-light-sm.png" alt="Mungibeddu Pizzeria" width="480" height="351" loading="lazy" data-a="up">
     <p class="phil" data-a="up">Alle pendici dell'Etna trasformiamo la passione per la pizza in un'esperienza che valorizza le nostre radici siciliane, senza rinunciare all'innovazione.</p>
     <div class="fcols" data-a="up">
-      <div><h4>Link rapidi</h4><ul><li><a href="#impasto">L'impasto</a></li><li><a href="#menu">Menù</a></li><li><a href="#ordina">Come ordinare</a></li><li><a href="#contatti">Contatti</a></li></ul></div>
-      <div><h4>Link utili</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="cookie.html">Cookie</a></li><li><a href="#menu">Informativa allergeni</a></li></ul></div>
+      <div><h4>Link rapidi</h4><ul><li><a href="#impasto">L'impasto</a></li><li><a href="menu.html">Menù</a></li><li><a href="#ordina">Come ordinare</a></li><li><a href="#contatti">Contatti</a></li></ul></div>
+      <div><h4>Link utili</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="cookie.html">Cookie</a></li><li><a href="menu.html">Informativa allergeni</a></li></ul></div>
     </div>
     <div class="social" data-a="up">
       <a href="#contatti" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.3 4.2 4.5 4.8l1.2-1.2 1.8.8c-.3 1.2-1.3 1.8-2.3 1.6-3.3-.6-5.8-3.2-6.3-6.3-.2-1 .5-2 1.6-2.3l.8 1.8z"/></svg></a>
@@ -1038,7 +1039,7 @@ document.getElementById("f-zona").addEventListener("change",()=>{render()});
 const obBar=document.getElementById("orderbar"),obBtn=document.getElementById("obBtn"),heroEl=document.querySelector(".hero");
 function obUpdate(){const n=cart.reduce((s,l)=>s+l.q,0);obBar.classList.toggle("show",n>0||scrollY>heroEl.offsetHeight*.6);
   obBtn.textContent=n?`Vedi ordine · ${euro(grand())}`:"Ordina ora"}
-obBtn.addEventListener("click",()=>{if(cart.length)openCart(true);else document.getElementById("menu").scrollIntoView({behavior:"smooth"})});
+obBtn.addEventListener("click",()=>{if(cart.length)openCart(true);else location.href="menu.html"});
 addEventListener("scroll",obUpdate,{passive:true});
 function render(){
   const n=cart.reduce((s,l)=>s+l.q,0);
