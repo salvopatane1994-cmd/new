@@ -761,7 +761,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 <aside class="drawer" id="drawer" aria-label="Il tuo ordine" aria-hidden="true" inert>
   <header><h2>U to ordini<span class="tr" style="font-size:11px;margin-top:6px">Il tuo ordine</span></h2><button class="x" type="button" id="closeCart" aria-label="Chiudi">×</button></header>
   <div class="dbody">
-    <div id="passiOrdine" style="display:flex;gap:6px;margin:4px 0 18px;text-align:center;font-size:12.5px;font-weight:700"><span style="flex:1;background:#5b1f24;color:#f5ead9;border-radius:999px;padding:9px 4px">1 · Carrello</span><span style="flex:1;background:rgba(59,35,24,.1);color:#6b5540;border-radius:999px;padding:9px 4px">2 · I tuoi dati</span><span style="flex:1;background:rgba(59,35,24,.1);color:#6b5540;border-radius:999px;padding:9px 4px">3 · WhatsApp</span></div>
+    <div id="passiOrdine" style="display:flex;gap:6px;margin:4px 0 18px;text-align:center;font-size:12.5px;font-weight:700"><span id="passo1" role="button" tabindex="0" style="flex:1;background:#5b1f24;color:#f5ead9;border-radius:999px;padding:9px 4px;cursor:pointer">1 · Carrello</span><span style="flex:1;background:rgba(59,35,24,.1);color:#6b5540;border-radius:999px;padding:9px 4px">2 · I tuoi dati</span><span style="flex:1;background:rgba(59,35,24,.1);color:#6b5540;border-radius:999px;padding:9px 4px">3 · WhatsApp</span></div>
     <div id="lines"></div>
     <div id="suggestWrap" style="margin:22px 0 6px">
 <button type="button" id="dimenticato" style="width:100%;background:none;border:1.5px dashed rgba(91,31,36,.45);color:#5b1f24;font-weight:700;font-size:16px;padding:15px;border-radius:16px;cursor:pointer">Hai dimenticato qualcosa? Clicca qui</button>
@@ -772,7 +772,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 <button type="button" id="prosegui" style="width:100%;margin-top:20px;background:#5b1f24;color:#f5ead9;border:0;font-weight:700;font-size:18px;padding:18px;border-radius:999px;cursor:pointer">Prosegui con l'ordinazione</button>
 </div>
     <div id="checkout">
-      <button type="button" id="indietro2" style="background:none;border:0;color:#5b1f24;font-weight:700;font-size:16px;padding:6px 0 14px;cursor:pointer">← Torna al carrello</button>
+      
       <div class="seg" role="group" aria-label="Modalità">
         <button type="button" id="m-asporto" aria-pressed="false">Ritiro / Asporto</button>
         <button type="button" id="m-domicilio" aria-pressed="true">Domicilio</button>
@@ -785,11 +785,11 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
       <div class="fld"><label for="f-ora">Orario di consegna / ritiro (19:30–22:30)</label><select id="f-ora"></select></div>
       <div class="fld"><label for="f-note">Note</label><textarea id="f-note" placeholder="Citofono, allergie, pizza tagliata…"></textarea></div>
       <label class="consent" for="f-consenso"><input type="checkbox" id="f-consenso"> <span>Voglio ricevere su WhatsApp le novità e le offerte di Mungibeddu. Posso annullare quando voglio scrivendo "STOP". <a href="privacy.html" target="_blank" rel="noopener">Informativa</a></span></label>
-    <button type="button" id="fase3Btn" style="width:100%;margin-top:18px;background:#5b1f24;color:#f5ead9;border:0;font-weight:700;font-size:18px;padding:18px;border-radius:999px;cursor:pointer">Continua: totale e invio</button>
+    <div style="display:flex;gap:10px;margin-top:18px"><button type="button" id="indietro2" style="flex:1;background:none;border:1.5px solid rgba(91,31,36,.4);color:#5b1f24;font-weight:700;font-size:16px;padding:16px;border-radius:999px;cursor:pointer">← Indietro</button><button type="button" id="fase3Btn" style="flex:2;background:#5b1f24;color:#f5ead9;border:0;font-weight:700;font-size:17px;padding:16px;border-radius:999px;cursor:pointer">Continua →</button></div>
     </div>
   </div>
   <div class="dfoot">
-    <button type="button" id="indietro3" style="background:none;border:0;color:#5b1f24;font-weight:700;font-size:16px;padding:6px 0 12px;cursor:pointer">← Torna ai dati</button>
+    <button type="button" id="indietro3" style="background:none;border:1.5px solid rgba(91,31,36,.4);color:#5b1f24;font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;cursor:pointer;margin-bottom:12px">← Indietro</button>
     <span class="st" data-status hidden></span>
     <div class="fee" id="feeRow" hidden><span>Consegna</span><span id="feeVal"></span></div>
     <div class="tot"><span>Totale</span><b data-total>0€</b></div>
@@ -1176,7 +1176,7 @@ if(e.target.id==="dimenticato"){openCart(false);var m=document.getElementById("c
 if(e.target.id==="prosegui"){document.getElementById("lines").style.display="none";document.getElementById("suggestWrap").style.display="none";document.getElementById("checkout").style.display="";aggiornaPassi(2);document.querySelector(".dbody").scrollTop=0;document.getElementById("prosegui").style.display="none";document.getElementById("checkout").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("f-nome").focus({preventScroll:true})},600)}
 var a=e.target.closest("[data-edit-line]");if(a){openCart(false);openSheet(a.dataset.editLine)}
 });
-document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";window.aggiornaPassi=function(n){var p=document.querySelectorAll("#passiOrdine span");p.forEach(function(el,i){el.style.background=i<n?"#5b1f24":"rgba(59,35,24,.1)";el.style.color=i<n?"#f5ead9":"#6b5540"})};document.addEventListener("click",function(e){if(e.target.id==="indietro2"){document.getElementById("checkout").style.display="none";document.getElementById("lines").style.display="";document.getElementById("suggestWrap").style.display="";document.getElementById("prosegui").style.display="";aggiornaPassi(1);document.querySelector(".dbody").scrollTop=0}
+document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";window.aggiornaPassi=function(n){var p=document.querySelectorAll("#passiOrdine span");p.forEach(function(el,i){el.style.background=i<n?"#5b1f24":"rgba(59,35,24,.1)";el.style.color=i<n?"#f5ead9":"#6b5540"})};document.addEventListener("click",function(e){if(e.target.id==="indietro2"||e.target.id==="passo1"){document.getElementById("checkout").style.display="none";document.getElementById("lines").style.display="";document.getElementById("suggestWrap").style.display="";document.getElementById("prosegui").style.display="";aggiornaPassi(1);document.querySelector(".dbody").scrollTop=0}
 if(e.target.id==="indietro3"){document.querySelector(".dfoot").style.display="none";document.getElementById("checkout").style.display="";aggiornaPassi(2);document.querySelector(".dbody").scrollTop=0}
 if(e.target.id==="fase3Btn"){document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="";aggiornaPassi(3);document.querySelector(".dbody").scrollTop=0;document.querySelector(".dfoot").scrollIntoView({behavior:"smooth"})}});setInterval(renderSugg,4000);renderSugg();
 })();
