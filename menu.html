@@ -1061,6 +1061,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-dec]");if(
 /* ===== Scheda prodotto ===== */
 const sheet=document.getElementById("sheet"),shScrim=document.getElementById("shScrim");let shId=null,shQ=1,shLast=null,shSenza=new Set(),shExtra={};
 function shPrice(){const it=ITEMS[shId];const r=sheet.querySelector('input[name=shimp]:checked');const sup=it.kind==="pizza"&&r?impSup(r.value):0;document.getElementById("shQ").textContent=shQ;document.getElementById("shAdd").textContent=`Aggiungi · ${euro((it.price+sup+extraPrice(shExtra))*shQ)}`}
+const VARIANTI={lanna:["Coca-Cola","Fanta","Sprite","Chinotto"],canusciuti:["Moretti","Heineken"],putenti:["Tennent's","Ceres"]};
 function openSheet(id,from){const it=ITEMS[id],c=CAT[id];shId=id;shQ=1;shSenza=new Set();shExtra={};shLast=from||document.activeElement;
   document.getElementById("shImg").src="assets/"+(it.img||c.img);document.getElementById("shImg").alt=it.img?it.name:"Foto indicativa della categoria "+c.t;
   document.getElementById("shCat").textContent=c.t+" · "+c.g;document.getElementById("shT").textContent=it.name;
@@ -1070,7 +1071,7 @@ function openSheet(id,from){const it=ITEMS[id],c=CAT[id];shId=id;shQ=1;shSenza=n
   const w=document.getElementById("shImpWrap");w.hidden=it.kind!=="pizza";
   if(it.kind==="pizza"){const d=defImp(it);const cons=it.tip==="Etna"?"Etna":it.tip==="cereali"?"Ai cereali":null;document.getElementById("shImp").innerHTML=CONFIG.impasti.map((o,k)=>`<label><input type="radio" name="shimp" id="shimp-${k}" value="${o}"${o===d?" checked":""}><span>${o}${impSup(o)?" +"+euro(impSup(o)):""}${o===cons?" <em>consigliato</em>":""}</span></label>`).join("");document.getElementById("shImp").querySelectorAll("input").forEach(r=>r.addEventListener("change",shPrice))}
   const isPizza=it.kind==="pizza";
-  document.getElementById("shSenzaWrap").hidden=!isPizza;
+  document.getElementById("shSenzaWrap").hidden=!isPizza&&!VARIANTI[id];if(VARIANTI[id]){document.querySelector("#shSenzaWrap h4, #shSenzaWrap .lab")&&(document.querySelector("#shSenzaWrap h4, #shSenzaWrap .lab").textContent="Scegli il gusto");document.getElementById("shSenza").innerHTML=VARIANTI[id].map((n,k)=>`<label class="senza"><input type="radio" name="shgusto" value="${n}"${k===0?" checked":""}><span>${n}</span></label>`).join("")}
   document.getElementById("shExtraWrap").hidden=!isPizza;
   if(isPizza){
     const ings=(it.desc||"").split(",").map(x=>x.trim()).filter(Boolean);
@@ -1090,7 +1091,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if
 document.getElementById("shX").onclick=closeSheet;shScrim.onclick=closeSheet;
 document.getElementById("shMinus").onclick=()=>{if(shQ>1){shQ--;shPrice()}};
 document.getElementById("shPlus").onclick=()=>{if(shQ<20){shQ++;shPrice()}};
-document.getElementById("shAdd").onclick=()=>{const r=sheet.querySelector('input[name=shimp]:checked');add(shId,ITEMS[shId].kind==="pizza"?(r?r.value:"Classico"):null,shQ,[...shSenza],{...shExtra});
+document.getElementById("shAdd").onclick=()=>{const r=sheet.querySelector('input[name=shimp]:checked');var g=sheet.querySelector("input[name=shgusto]:checked");add(shId,ITEMS[shId].kind==="pizza"?(r?r.value:"Classico"):null,shQ,g?["Gusto: "+g.value]:[...shSenza],{...shExtra});
   const b=document.getElementById("shAdd");b.textContent="Aggiunta ✓";setTimeout(function(){closeSheet();var m=document.getElementById("cats");if(m&&location.pathname.indexOf("menu")>-1)m.scrollIntoView({behavior:"smooth"})},550)};
 addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();
   if(e.key==="Tab"&&sheet.classList.contains("open")){const f=[...sheet.querySelectorAll("button,input")].filter(x=>!x.closest("[hidden]"));const a=f[0],z=f[f.length-1];
