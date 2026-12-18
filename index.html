@@ -29,6 +29,7 @@
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500 600;font-display:swap;src:url("assets/fonts/cormorant-garamond-italic.woff2") format("woff2")}
 @font-face{font-family:"Jost";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/jost.woff2") format("woff2")}
 .menu-sec,#ordina,.ribbon{display:none!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,transparent,#17110e);pointer-events:none}
 </style>
 <style>
 /* Layout: notte lavica con trama di curve di livello (le colate del soffitto del locale), sezioni chiare color intonaco, bordeaux e oro dei LED come accenti. */
@@ -603,7 +604,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   <div class="wrap"><div class="icons" id="icons"></div></div>
 </section>
 
-<section id="scopriMenu" aria-label="Scopri il nostro menù" style="background:#241611;color:#f5ead9;padding:clamp(18px,4vh,54px) 20px clamp(84px,10vh,110px);text-align:center;overflow:hidden">
+<section id="scopriMenu" aria-label="Scopri il nostro menù" style="background:linear-gradient(180deg,#17110e,#241611 180px);color:#f5ead9;padding:clamp(18px,4vh,54px) 20px clamp(84px,10vh,110px);text-align:center;overflow:hidden">
 <p style="margin:0 0 6px;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;color:#e8b34b;font-weight:700">Pizze, fritti e birre dell'Etna</p>
 <h2 style="font:italic 500 clamp(30px,5.2vh,46px)/1.1 Georgia,serif;margin:0 0 8px">Scopri il nostro menù</h2>
 <p style="margin:0 auto 14px;max-width:540px;line-height:1.45;font-size:15px;color:#e9dcc4">Grano antico Perciasacchi, cornicione alto e soffice, ingredienti dell'Etna. Ogni pizza racconta la montagna.</p>
