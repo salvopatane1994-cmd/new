@@ -554,7 +554,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   // Per riattivarlo mettere SOLO_PRIMA_VISITA=true.
   var SOLO_PRIMA_VISITA=true;
   if(SOLO_PRIMA_VISITA){var visto=0;try{visto=+localStorage.getItem("mb-pre-ts")||0}catch(e){}
-    if(Date.now()-visto<3600000&&location.hash!=="#intro"&&!/[?&]intro\b/.test(location.search)){pre.remove();return}
+    if(Date.now()-visto<3600000){pre.remove();return}
     try{localStorage.setItem("mb-pre-ts",Date.now())}catch(e){}}
   root.classList.add("loading","intro");pre.style.setProperty("--pre-dur",PRE_SEC+"s");
   setTimeout(function(){t.textContent="La pizza è pronta"},PRE_SEC*700);
