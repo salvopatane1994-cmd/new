@@ -567,7 +567,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   /* ---------- COLATA DI LAVA (sinistra) ---------- */
   /* LARGHEZZA LAVA: cambia width qui (mobile) e nella media query desktop */
   .mgb-storia .mgb-lava-wrap {
-    position: absolute; top: 0; bottom: 0; left: 0; width: 30px; z-index: 0; pointer-events: none;
+    position: absolute; top: 0; bottom: 0; left: 0; width: 46px; z-index: 0; pointer-events: none;
     background: linear-gradient(to right, rgba(232, 105, 42, .07), rgba(232, 105, 42, 0) 90%);
   }
   .mgb-storia .mgb-lava-mask { position: absolute; inset: 0; overflow: hidden; }
@@ -578,8 +578,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     /* Riserva statica: se il canvas non viene disegnato, si vede comunque una colata scesa */
     background:
       radial-gradient(ellipse 90% 4% at 45% 99%, rgba(255, 200, 87, .8), rgba(232, 105, 42, .45) 55%, rgba(232, 105, 42, 0) 78%),
-      linear-gradient(to right, #1c1614 0 52%, rgba(28, 22, 20, .92) 68%, rgba(28, 22, 20, 0) 96%),
-      repeating-linear-gradient(173deg, rgba(232, 105, 42, .5) 0 2px, rgba(138, 31, 26, .25) 3px 5px, rgba(28, 22, 20, 0) 6px 26px);
+      linear-gradient(to right, #1c1614 0 52%, rgba(28, 22, 20, .92) 68%, rgba(28, 22, 20, 0) 96%);
   }
   /* Il canvas disegna la lava vera: crosta a placche e crepe incandescenti */
   .mgb-storia .mgb-lava-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -594,8 +593,9 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     position: absolute; left: 50%; bottom: -16px; width: 150%; height: 92px;
     transform: translateX(-50%);
     background:
-      radial-gradient(ellipse 34% 46% at 30% 62%, #1c1614 0 55%, rgba(28, 22, 20, 0) 72%),
-      radial-gradient(ellipse 30% 40% at 72% 58%, #1c1614 0 55%, rgba(28, 22, 20, 0) 72%),
+      radial-gradient(ellipse 26% 30% at 16% 26%, rgba(28, 22, 20, .9) 0 52%, rgba(28, 22, 20, 0) 74%),
+      radial-gradient(ellipse 20% 24% at 82% 16%, rgba(28, 22, 20, .85) 0 52%, rgba(28, 22, 20, 0) 74%),
+      radial-gradient(ellipse 16% 18% at 63% 84%, rgba(28, 22, 20, .8) 0 52%, rgba(28, 22, 20, 0) 74%),
       radial-gradient(ellipse 62% 78% at 50% 58%, #FFC857 0%, #E8692A 46%, rgba(138, 31, 26, .85) 74%, rgba(138, 31, 26, 0) 100%);
   }
   /* Alone caldo finale dietro il pulsante (si accende a fine sezione) */
@@ -626,7 +626,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   .mgb-storia.mgb-pausa .mgb-zona-c, .mgb-storia.mgb-pausa .mgb-corrente { animation-play-state: paused; }
 
   /* ---------- Colonna di testo ---------- */
-  .mgb-storia .mgb-col { position: relative; z-index: 2; max-width: 62ch; margin: 0 auto; padding: 0 20px 0 52px; }
+  .mgb-storia .mgb-col { position: relative; z-index: 2; max-width: 62ch; margin: 0 auto; padding: 0 20px 0 66px; }
   .mgb-storia .mgb-blocco { margin-top: 25vh; }
   .mgb-storia .mgb-intro { margin-top: 0; }
   .mgb-storia h2, .mgb-storia h3 {
@@ -730,7 +730,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   /* ---------- COLATA DI LAVA (sinistra) ---------- */
   /* LARGHEZZA LAVA: cambia width qui (mobile) e nella media query desktop */
   .mgb-storia .mgb-lava-wrap {
-    position: absolute; top: 0; bottom: 0; left: 0; width: 30px; z-index: 0; pointer-events: none;
+    position: absolute; top: 0; bottom: 0; left: 0; width: 46px; z-index: 0; pointer-events: none;
     background: linear-gradient(to right, rgba(232, 105, 42, .07), rgba(232, 105, 42, 0) 90%);
   }
   .mgb-storia .mgb-lava-mask { position: absolute; inset: 0; overflow: hidden; }
@@ -741,8 +741,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     /* Riserva statica: se il canvas non viene disegnato, si vede comunque una colata scesa */
     background:
       radial-gradient(ellipse 90% 4% at 45% 99%, rgba(255, 200, 87, .8), rgba(232, 105, 42, .45) 55%, rgba(232, 105, 42, 0) 78%),
-      linear-gradient(to right, #1c1614 0 52%, rgba(28, 22, 20, .92) 68%, rgba(28, 22, 20, 0) 96%),
-      repeating-linear-gradient(173deg, rgba(232, 105, 42, .5) 0 2px, rgba(138, 31, 26, .25) 3px 5px, rgba(28, 22, 20, 0) 6px 26px);
+      linear-gradient(to right, #1c1614 0 52%, rgba(28, 22, 20, .92) 68%, rgba(28, 22, 20, 0) 96%);
   }
   /* Il canvas disegna la lava vera: crosta a placche e crepe incandescenti */
   .mgb-storia .mgb-lava-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -757,8 +756,9 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     position: absolute; left: 50%; bottom: -16px; width: 150%; height: 92px;
     transform: translateX(-50%);
     background:
-      radial-gradient(ellipse 34% 46% at 30% 62%, #1c1614 0 55%, rgba(28, 22, 20, 0) 72%),
-      radial-gradient(ellipse 30% 40% at 72% 58%, #1c1614 0 55%, rgba(28, 22, 20, 0) 72%),
+      radial-gradient(ellipse 26% 30% at 16% 26%, rgba(28, 22, 20, .9) 0 52%, rgba(28, 22, 20, 0) 74%),
+      radial-gradient(ellipse 20% 24% at 82% 16%, rgba(28, 22, 20, .85) 0 52%, rgba(28, 22, 20, 0) 74%),
+      radial-gradient(ellipse 16% 18% at 63% 84%, rgba(28, 22, 20, .8) 0 52%, rgba(28, 22, 20, 0) 74%),
       radial-gradient(ellipse 62% 78% at 50% 58%, #FFC857 0%, #E8692A 46%, rgba(138, 31, 26, .85) 74%, rgba(138, 31, 26, 0) 100%);
   }
   /* Alone caldo finale dietro il pulsante (si accende a fine sezione) */
@@ -789,7 +789,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   .mgb-storia.mgb-pausa .mgb-zona-c, .mgb-storia.mgb-pausa .mgb-corrente { animation-play-state: paused; }
 
   /* ---------- Colonna di testo ---------- */
-  .mgb-storia .mgb-col { position: relative; z-index: 2; max-width: 62ch; margin: 0 auto; padding: 0 20px 0 52px; }
+  .mgb-storia .mgb-col { position: relative; z-index: 2; max-width: 62ch; margin: 0 auto; padding: 0 20px 0 66px; }
   .mgb-storia .mgb-blocco { margin-top: 25vh; }
   .mgb-storia .mgb-intro { margin-top: 0; }
   .mgb-storia h2, .mgb-storia h3 {
@@ -1558,7 +1558,7 @@ window.addEventListener('DOMContentLoaded', function () {
   (function () {
     if (!canvasLava || !canvasLava.getContext) return;
     var ctx = canvasLava.getContext('2d');
-    canvasLava.width = window.innerWidth >= 900 ? 72 : 36;
+    canvasLava.width = window.innerWidth >= 900 ? 72 : 48;
     var W = canvasLava.width, H = canvasLava.height;
     function griglia() {
       var g = [], N = 32, i;
@@ -1587,18 +1587,20 @@ window.addEventListener('DOMContentLoaded', function () {
           var k = (y * W + x) * 4;
           var a = ss(bordo + 2, bordo - 7, x);                   /* sfumatura sul bordo destro */
           if (a <= 0.01) { dati[k + 3] = 0; continue; }
-          var n1 = rumoreA(x * 0.16, y * 0.16 + flusso);         /* placche */
+          var n1 = rumoreA(x * 0.085, y * 0.085 + flusso);       /* placche grandi */
           var n2 = rumoreB(x * 0.5, y * 0.5 - flusso * 0.4);     /* dettaglio fine */
           var vena = 1 - Math.abs(n1 * 2 - 1);
-          var crepa = ss(0.90, 0.995, vena);                     /* crepe sottili tra le placche */
+          var crepa = ss(0.935, 0.995, vena);                    /* crepe sottili tra le placche */
+          var alone = ss(0.72, 0.99, vena) * 0.3;                /* alone caldo intorno alle crepe */
+          var placca = Math.floor(n1 * 6) / 6;                   /* ogni placca ha la sua tonalità */
           var temp = base * (0.6 + 0.4 * n2);
           var nucleo = ss(0.93, 1.0, yn) * 0.35 * (0.5 + 0.5 * n2); /* vicino al fronte */
           var g = Math.min(crepa * Math.min(temp * 1.5, 1) * pulsa + nucleo, 1);
           var caldo = Math.min(temp * (0.7 + 0.6 * crepa), 1);
           var gr = 138 + 117 * caldo, gg = 28 + 155 * caldo * caldo, gb = 18 + 70 * caldo * caldo * caldo;
-          var cr = (20 + n2 * 16) * freddo + crepa * base * 38;   /* crosta con alone rosso alle crepe */
-          var cg = (15 + n2 * 11) * freddo + crepa * base * 10;
-          var cb = (12 + n2 * 8) * freddo;
+          var cr = (16 + placca * 15 + n2 * 8) * freddo + (crepa + alone) * base * 42;
+          var cg = (12 + placca * 10 + n2 * 6) * freddo + (crepa + alone) * base * 11;
+          var cb = (10 + placca * 7 + n2 * 5) * freddo;
           dati[k]     = cr * (1 - g) + gr * g;
           dati[k + 1] = cg * (1 - g) + gg * g;
           dati[k + 2] = cb * (1 - g) + gb * g;
