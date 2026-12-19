@@ -774,7 +774,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   </div>
 </footer>
 
-<div class="orderbar" id="orderbar"><div class="ob-in"><span class="st" data-status hidden></span><button class="btn btn-oro" type="button" id="obBtn">Ordina ora</button></div></div>
+<div class="orderbar" id="orderbar"><div class="ob-in"><span class="st" id="obLaunch" hidden>Apriamo domenica 20 dicembre · Vieni alla nostra inaugurazione!</span><button class="btn btn-oro" type="button" id="obBtn">Ordina ora</button></div></div>
 
 <div class="sh-scrim" id="shScrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true" inert>
@@ -1234,6 +1234,17 @@ var av=e.target.closest("[data-edit-var]");if(av){var li=cart[+av.dataset.editVa
 document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="none";document.getElementById("suggestWrap").style.display="none";window.aggiornaPassi=function(n){var p=document.querySelectorAll("#passiOrdine span");p.forEach(function(el,i){el.style.background=i<n?"#5b1f24":"rgba(59,35,24,.1)";el.style.color=i<n?"#f5ead9":"#6b5540"})};document.addEventListener("click",function(e){if(e.target.id==="indietro2"||e.target.id==="passo1"){document.getElementById("dimenticato").style.display="";document.getElementById("checkout").style.display="none";document.getElementById("lines").style.display="";document.getElementById("suggestWrap").style.display="none";document.getElementById("prosegui").style.display="";aggiornaPassi(1);document.querySelector(".dbody").style.overflow="";document.querySelector(".dbody").scrollTop=0}
 if(e.target.id==="indietro3"){document.getElementById("dimenticato").style.display="none";document.querySelector(".dfoot").style.display="none";document.getElementById("checkout").style.display="";document.getElementById("suggestWrap").style.display="";aggiornaPassi(2);document.querySelector(".dbody").scrollTop=0}
 if(e.target.id==="fase3Btn"){var nome=document.getElementById("f-nome").value.trim();var ind=document.getElementById("f-indirizzo").value.trim();var dom=document.getElementById("m-domicilio").getAttribute("aria-pressed")==="true";if(!nome||(dom&&!ind)){var er=document.getElementById("err2");if(er){er.textContent=!nome?"Scrivi il tuo nome per continuare.":"Scrivi l'indirizzo di consegna per continuare.";er.style.display="";er.scrollIntoView({behavior:"smooth",block:"center"})}return}var er2=document.getElementById("err2");if(er2)er2.style.display="none";var ri=document.getElementById("riepilogo3");document.getElementById("suggestWrap").style.display="none";if(ri)ri.innerHTML=cart.map(function(l){var det=[];if(l.imp)det.push("Impasto "+l.imp+(impSup(l.imp)?" +"+euro(impSup(l.imp)):""));var mt=modsTxt(l);if(mt)det.push(mt);return "<div style=\"display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(59,35,24,.1)\"><span>"+l.q+"× "+ITEMS[l.id].name+(det.length?"<br><small style=\"color:#7a6a5e\">"+det.join(" · ")+"</small>":"")+"</span><b>"+euro(linePrice(l))+"</b></div>"}).join("");document.getElementById("checkout").style.display="none";document.querySelector(".dfoot").style.display="";aggiornaPassi(3);document.querySelector(".dbody").style.overflow="";document.querySelector(".dbody").scrollTop=0;document.querySelector(".dfoot").scrollIntoView({behavior:"smooth"})}});setInterval(renderSugg,4000);renderSugg();
+})();
+</script>
+<script>
+/* Barra sotto provvisoria fino all'apertura: testo inaugurazione + tasto Raggiungici (posizione del locale).
+   Dopo l'apertura (20/12/2026 19:30) torna tutto normale: testo nascosto e tasto Ordina ora. */
+(function(){
+  var pre=new Date()<new Date("2026-12-20T19:30:00+01:00");
+  if(!pre)return;
+  var l=document.getElementById("obLaunch"); if(l)l.hidden=false;
+  var b=document.getElementById("obBtn");
+  if(b){var a=document.createElement("a");a.className="btn btn-oro";a.href="https://www.google.com/maps/dir/?api=1&destination=Mungibeddu+Pizzeria+Via+Etnea+37+95010+Milo+CT";a.target="_blank";a.rel="noopener";a.textContent="Raggiungici";b.replaceWith(a)}
 })();
 </script>
 </body>
