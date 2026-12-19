@@ -829,9 +829,9 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
 <button type="button" id="prosegui" style="width:100%;margin-top:16px;background:#5b1f24;color:#f5ead9;border:0;font-weight:700;font-size:18px;padding:18px;border-radius:999px;cursor:pointer">Prosegui con l'ordinazione</button>
     <div id="suggestWrap" style="margin:22px 0 6px">
 <div id="suggestBox">
-<h3 style="font:italic 500 24px Georgia,serif;color:#5b1f24;margin:22px 0 4px">I clienti ordinano spesso insieme</h3>
-<p style="margin:0 0 14px;color:#6b5540;font-size:14px">Un fritto e una bibita fredda completano la pizza.</p>
-<div id="suggestGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div></div>
+<h3 style="font:italic 500 24px Georgia,serif;color:#5b1f24;margin:22px 0 4px">Vuoi aggiungere qualcosa?</h3>
+<p style="margin:0 0 14px;color:#6b5540;font-size:14px">Qualcosa in più per completare l'ordine.</p>
+<div id="suggestGrid" style="display:flex;flex-direction:column;gap:10px"></div></div>
 </div>
     <div id="checkout">
       
@@ -1228,8 +1228,8 @@ else if(kinds.indexOf("fritto")<0)pool=["patatine","anelli","crocchette","twiste
 else pool=["pistacchiosa","norma","vulcanica","mungibeddu"];
 var inCart=cart.map(function(l){return l.id});
 var items=pool.filter(function(id){return inCart.indexOf(id)<0}).map(function(id){return ITEMS[id]}).filter(Boolean).slice(0,4);
-g.innerHTML=items.map(function(it){var src=it.img?("assets/"+it.img):("assets/pizze/"+it.id+".webp");
-return '<article style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);border-radius:18px;overflow:hidden;display:flex;flex-direction:column"><img src="'+src+'" alt="'+it.name+'" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:12px;display:flex;flex-direction:column;gap:4px;flex:1"><b style="font-size:15px;line-height:1.25">'+it.name+'</b><span style="color:#6b5540;font-size:14px">'+euro(it.price)+'</span><button type="button" data-sugg="'+it.id+'" style="margin-top:auto;background:#e8b34b;border:0;border-radius:999px;padding:11px;font-weight:700;cursor:pointer">Aggiungi +</button></div></article>'}).join("");
+g.innerHTML=items.map(function(it,idx){var src=it.img?("assets/"+it.img):("assets/pizze/"+it.id+".webp");
+return '<article style="background:#fffaf0;border:1px solid rgba(59,35,24,.14);border-radius:16px;display:flex;align-items:center;gap:12px;padding:10px"><img src="'+src+'" alt="'+it.name+'" loading="lazy" style="width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none"><div style="flex:1;min-width:0"><b style="font-size:15.5px;line-height:1.25;display:block">'+it.name+'</b><span style="color:#6b5540;font-size:14px">'+euro(it.price)+'</span>'+(idx===0?' <span style="background:#5b1f24;color:#f5ead9;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;vertical-align:2px">★ Consigliato</span>':'')+'</div><button type="button" data-sugg="'+it.id+'" style="background:#e8b34b;border:0;border-radius:999px;padding:11px 16px;font-weight:700;cursor:pointer;flex:none">Aggiungi +</button></article>'}).join("");
 g.querySelectorAll("[data-sugg]").forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.sugg;if(ITEMS[id].kind==="pizza"||VARIANTI[id]){openCart(false);openSheet(id)}else{add(id);renderSugg()}})});}
 document.addEventListener("click",function(e){
 if(e.target.id==="dimenticato"){openCart(false);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();var m=document.querySelector(".mgroup.panel")||document.getElementById("cats");if(m&&m.offsetParent!==null){setTimeout(function(){m.scrollIntoView({behavior:"smooth",block:"start"})},80)}else location.href="menu.html"}
