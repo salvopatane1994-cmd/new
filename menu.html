@@ -1016,6 +1016,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#cat-"]
 if(document.documentElement.classList.contains("anim")){
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
   document.querySelectorAll("[data-a]").forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll("[data-a]:not(.in)").forEach(el=>el.classList.add("in")),2800);
 }
 
 /* ===== Parallasse, header, categorie ===== */
