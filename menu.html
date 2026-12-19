@@ -763,7 +763,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     </div>
     <div class="social" data-a="up">
       <a href="/#contatti" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.3 4.2 4.5 4.8l1.2-1.2 1.8.8c-.3 1.2-1.3 1.8-2.3 1.6-3.3-.6-5.8-3.2-6.3-6.3-.2-1 .5-2 1.6-2.3l.8 1.8z"/></svg></a>
-      <a href="https://wa.me/393928825961" target="_blank" rel="noopener" style="font-weight:700;letter-spacing:.05em;color:#e8b34b;white-space:nowrap;text-decoration:none;font-size:17px">392 882 5961</a>
+      <a href="https://wa.me/393928825961" target="_blank" rel="noopener" aria-label="WhatsApp" style="font-weight:700;letter-spacing:.05em;color:#e8b34b;white-space:nowrap;text-decoration:none;font-size:17px">392 882 5961</a>
       <a href="/#contatti" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg></a>
       <a href="/#contatti" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
     </div>
@@ -901,7 +901,7 @@ aggiornaStato();setInterval(aggiornaStato,60000);
   }
   if(CONFIG.recensioniGoogle){document.querySelectorAll("[data-review]").forEach(p=>{p.hidden=false;p.querySelector("a").href=CONFIG.recensioniGoogle})}
   const soc={instagram:CONFIG.instagram,facebook:CONFIG.facebook,whatsapp:CONFIG.canaleWhatsapp||(CONFIG.whatsapp&&"https://wa.me/"+CONFIG.whatsapp)};
-  document.querySelectorAll(".social a").forEach(a=>{const k=a.getAttribute("aria-label").toLowerCase();if(soc[k]){a.href=soc[k];a.target="_blank";a.rel="noopener"}else a.hidden=true});
+  document.querySelectorAll(".social a").forEach(a=>{const k=(a.getAttribute("aria-label")||"").toLowerCase();if(soc[k]){a.href=soc[k];a.target="_blank";a.rel="noopener"}else a.hidden=true});
 })();
 
 /* ===== Menù (dal menù cartaceo) ===== */
