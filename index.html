@@ -548,6 +548,9 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 .trad-finale{max-width:36em;margin:54px auto 0;text-align:center}
 .trad-finale h3{font:italic 600 clamp(28px,5.8vw,42px)/1.12 var(--f-title);text-transform:uppercase;margin:0 0 14px}
 .trad-finale p{color:var(--muted-l);font-size:clamp(17px,1.7vw,19px);line-height:1.65;margin:0 0 16px}
+.farina-story{max-width:36em;margin:0 auto;text-align:center}
+.farina-story p{color:var(--muted-l);font-size:clamp(17px,1.7vw,19px);line-height:1.65;margin:0 0 16px}
+.farina-grani{max-width:920px;margin:36px auto 0;text-align:left}
 </style>
 </head>
 <body>
@@ -747,14 +750,26 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
   </div>
 </section>
 
-<!-- LA FARINA (focus) -->
-<div class="para" aria-label="La nostra farina" style="min-height:560px">
-  <div class="pbg" data-par=".22"><img src="assets/farina-800.webp" srcset="assets/farina-800.webp 800w, assets/farina-1200.webp 1200w" sizes="100vw" decoding="async" alt="Mani che lavorano l'impasto su un piano infarinato" width="1400" height="934" loading="lazy"></div>
-  <div class="inner">
-    <h2 data-a="up" style="--d:.1s">A nostra farina<span class="tr">La nostra farina</span></h2>
-    <p data-a="up" style="--d:.2s">Il punto di partenza di ogni pizza: farine di tipo 0 e tipo 1 e grano antico Perciasacchi bio, da un'antica varietà di grano duro siciliano coltivata secondo i principi dell'agricoltura biologica. La tipo 1 conserva parte del germe e della crusca, e si sente: più profumo, più carattere, un glutine più delicato. Con una maturazione studiata, l'impasto resta leggero e digeribile, con il cornicione soffice e alveolato e una piacevole croccantezza fuori.</p>
+<!-- LA FARINA (focus, strutturata come la sezione impasto, senza foto) -->
+<section class="light welcome" id="farina" aria-labelledby="farina-t">
+  <img class="mark" src="assets/logo-dark-sm.png" alt="" width="480" height="351" aria-hidden="true" data-par="-.12">
+  <div class="wrap">
+    <span class="caps kicker" data-a="up">Grano antico siciliano</span>
+    <h2 class="t-title" id="farina-t" data-a="up" style="--d:.1s">A nostra farina<span class="tr">La nostra farina</span></h2>
+    <p class="lead" data-a="up" style="--d:.2s">Il punto di partenza di ogni pizza: farine di tipo 0 e tipo 1 e grano antico Perciasacchi bio, da un'antica varietà di grano duro siciliano coltivata secondo i principi dell'agricoltura biologica.</p>
+    <div class="farina-story">
+      <p data-a="up">La tipo 0 dà leggerezza ed elasticità alla lievitazione; la tipo 1 conserva parte del germe e della crusca: più profumo, più carattere, un glutine più delicato.</p>
+      <p data-a="up" style="--d:.1s">Attraverso un'attenta lavorazione e una maturazione studiata, ricerchiamo il perfetto equilibrio tra leggerezza, fragranza e gusto: un cornicione soffice e alveolato, con una piacevole croccantezza esterna.</p>
+    </div>
+    <div class="grani farina-grani">
+      <div class="grano" data-a="up" style="--d:.1s"><div class="ico" data-ico="0"></div><div><h4>Farina tipo 0</h4><p>Leggerezza ed elasticità alla lievitazione.</p></div></div>
+      <div class="grano" data-a="up" style="--d:.22s"><div class="ico" data-ico="1"></div><div><h4>Farina tipo 1</h4><p>Conserva parte del germe e della crusca: più profumo.</p></div></div>
+      <div class="grano star" data-a="up" style="--d:.34s"><div class="ico"><img src="assets/grano.webp" alt="Spighe di grano dorate" width="180" height="270" decoding="async" loading="lazy"></div><div><h4>Perciasacchi <span class="pill">Bio</span></h4><p>Antico grano duro siciliano non OGM: carattere, fibre e un glutine più delicato.</p></div></div>
+    </div>
   </div>
-</div>
+</section>
+
+
 
 <!-- ORDINA E DOMICILIO (passi + a casa tua + avvisami) -->
 <section class="topo" id="ordina" aria-labelledby="ordina-t">
