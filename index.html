@@ -558,14 +558,16 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 .farina-dark .t-title{color:#F3EADF;font-weight:700}
 .farina-dark .muted{color:#CDBBA3}
 .mappa-full{width:100%;height:420px;border:0;display:block}
+.divisore{height:2px;background:linear-gradient(90deg,transparent,var(--bordeaux) 30%,var(--oro) 50%,var(--bordeaux) 70%,transparent);position:relative}
+.divisore::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;background:var(--oro);transform:translate(-50%,-50%) rotate(45deg);border:1px solid var(--bordeaux)}
 @media (max-width:760px){
   #contatti{padding-block:28px 0}
   #contatti .contact-h{margin-bottom:12px}
-  #contatti .t-title{font-size:34px}
+  #contatti .t-title{font-size:42px}
   #contatti .info{gap:10px}
   #contatti .info>div{padding:11px 14px}
   #contatti .info h3{margin-bottom:6px}
-  #contatti .info p{margin:2px 0;line-height:1.4;font-size:14px}
+  #contatti .info p{margin:3px 0;line-height:1.45}
   #contatti .mappa-full{height:300px}
 }
 
@@ -831,6 +833,7 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
   </div>
 </section>
 
+<div style="background:var(--pietra);padding:6px var(--gutter)" aria-hidden="true"><div class="divisore"></div></div>
 <section class="light" id="contatti" aria-labelledby="dove-t">
   <div class="wrap">
     <div class="contact-h"><span class="caps" style="color:var(--bordeaux)" data-a="up">Sutta a Muntagna</span><h2 class="t-title" id="dove-t" data-a="up" style="--d:.1s">Unni semu<span class="tr">Dove siamo</span></h2></div>
