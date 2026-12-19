@@ -51,19 +51,20 @@ td code{font-size:14px;background:var(--crema);padding:1px 6px;border-radius:5px
   <p class="lead">Il sito di Mungibeddu <strong>non usa cookie di profilazione, di analisi o pubblicitari</strong> e non ti traccia. Per questo non ti chiediamo il consenso con un banner.</p>
 
   <h2>Cosa salviamo sul tuo dispositivo</h2>
-  <p>Usiamo solo due piccole memorie tecniche del browser (<em>localStorage</em>), necessarie al funzionamento del sito. Restano sul tuo telefono o computer e <strong>non vengono inviate a noi né a terzi</strong>.</p>
+  <p>Usiamo solo piccole memorie tecniche del browser (<em>localStorage</em>), necessarie al funzionamento del sito. Restano sul tuo telefono o computer e <strong>non vengono inviate a noi né a terzi</strong>.</p>
   <div class="tw"><table>
     <thead><tr><th>Nome</th><th>A cosa serve</th><th>Quanto dura</th></tr></thead>
     <tbody>
-      <tr><td><code>mb-cart</code></td><td>Ricorda i prodotti nel tuo ordine, così non li perdi se ricarichi la pagina</td><td>Finché non svuoti l'ordine o cancelli i dati del browser</td></tr>
-      <tr><td><code>mb-pre</code></td><td>Ricorda se hai già visto l'animazione d'apertura oggi, per non mostrartela di nuovo</td><td>Finché non cancelli i dati del browser</td></tr>
+      <tr><td><code>mb-cart</code></td><td>Ricorda i prodotti nel tuo ordine, così non li perdi se ricarichi la pagina. L'ordine si svuota da solo dopo 40 minuti senza attività (scadenza in <code>mb-cart-ts</code>)</td><td>Finché non svuoti l'ordine, non scade o cancelli i dati del browser</td></tr>
+      <tr><td><code>mb-pre-ts</code></td><td>Ricorda quando hai visto l'animazione d'apertura, per non mostrartela a ogni visita: ricompare dopo un'ora</td><td>Finché non cancelli i dati del browser</td></tr>
+      <tr><td><code>mungibeddu-zona</code></td><td>Ricorda il paese di consegna che hai scelto, così non devi riselezionarlo</td><td>Finché non cancelli i dati del browser</td></tr>
     </tbody>
   </table></div>
   <p>Secondo le Linee guida del Garante per la protezione dei dati personali del 10 giugno 2021, gli strumenti tecnici come questi non richiedono il consenso.</p>
 
   <h2>Servizi di terze parti</h2>
-  <p>All'apertura il sito <strong>non carica nulla da altri siti</strong>: caratteri, immagini e codice sono tutti ospitati sul nostro sito.</p>
-  <p>Alcuni link portano a servizi esterni: WhatsApp, Google Maps, Instagram e Facebook. Solo se li apri, quei servizi possono usare i propri cookie, secondo le loro informative.</p>
+  <p>Caratteri, immagini e codice sono ospitati sul nostro sito. L'unico contenuto esterno è la <strong>mappa di Google Maps</strong> incorporata nella sezione “Dove siamo” della pagina principale: quando la pagina la carica, Google può usare i propri cookie secondo la sua informativa.</p>
+  <p>Il pulsante di ordine e i link alla mappa portano a servizi esterni (WhatsApp e Google Maps): se li apri, quei servizi possono usare i propri cookie, secondo le loro informative.</p>
 
   <h2>Come cancellare questi dati</h2>
   <p>Puoi cancellarli in qualsiasi momento dalle impostazioni del browser, nella sezione dedicata a "dati dei siti" o "cronologia e dati di navigazione". Il sito continuerà a funzionare; perderai solo l'ordine non ancora inviato.</p>
@@ -71,7 +72,7 @@ td code{font-size:14px;background:var(--crema);padding:1px 6px;border-radius:5px
   <h2>Per saperne di più</h2>
   <p>Per tutte le informazioni su come trattiamo i tuoi dati leggi la <a href="privacy.html">pagina sulla privacy</a>.</p>
 
-  <p class="upd">Ultimo aggiornamento: 18 novembre 2026</p>
+  <p class="upd">Ultimo aggiornamento: 19 dicembre 2026</p>
 </main>
 </body>
 </html>
