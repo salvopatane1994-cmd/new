@@ -937,11 +937,11 @@ const MENU = [
   ["mungibeddu","Mungibeddu",14,"Salsa di pomodoro, mozzarella di bufala, funghi porcini, salsiccia, granella di nocciole, scagliette di grana padano DOP, olio evo, basilico"]]},
  {id:"biviri", t:"Pi bìviri", g:"Da bere", img:"cat-biviri.webp", kind:"drink", items:[
   ["nat50","Acqua naturale 50 cl",1],["nat15","Acqua naturale 1,5 l",2],["friz50","Acqua frizzante 50 cl",1],["friz15","Acqua frizzante 1,5 l",2],
-  ["lanna","Nda lanna",2,"In lattina: Coca-Cola, Fanta, Sprite, Chinotto"],["buttigghia","Nda buttigghia",3.5,"Coca-Cola in bottiglia"],
-  ["canusciuti","Birri canusciuti",3,"Moretti, Heineken"],["putenti","Birri putenti",4,"Tennent's, Ceres"],["cca","Birri di cca",5,"Birrificio dell'Etna"]]}
+  ["coca","Coca-Cola",2,"In lattina"],["fanta","Fanta",2,"In lattina"],["sprite","Sprite",2,"In lattina"],["chinotto","Chinotto",2,"In lattina"],["buttigghia","Coca-Cola in bottiglia",3.5],
+  ["moretti","Moretti",3],["heineken","Heineken",3],["tennents","Tennent's",4],["ceres","Ceres",4],["cca","Birrificio dell'Etna",5]}
 ];
 const ITEMS={};
-MENU.forEach(c=>c.items.forEach(a=>{ITEMS[a[0]]={id:a[0],name:a[1],price:+a[2],desc:a[3]||"",tip:a[4]||"",kind:c.kind,img:c.kind==="pizza"?(a[0]==="tramonto"?"tramonto.webp":"pizze/"+a[0]+".webp"):"altro/"+a[0]+".webp?v=4"}}));
+MENU.forEach(c=>c.items.forEach(a=>{ITEMS[a[0]]={id:a[0],name:a[1],price:+a[2],desc:a[3]||"",tip:a[4]||"",kind:c.kind,img:c.kind==="pizza"?(a[0]==="tramonto"?"tramonto.webp":"pizze/"+a[0]+".webp"):(c.kind==="drink"?null:"altro/"+a[0]+".webp?v=4")}}));
 const euro=v=>(Number.isInteger(v)?v:v.toFixed(2).replace(".",","))+"€";
 
 /* ===== Icone (linea oro) ===== */
@@ -963,7 +963,7 @@ document.getElementById("track").innerHTML=Array(2).fill(["Grano antico Perciasa
 const PICCANTE=["vulcanica","sbampanti"];
 const VEG=["biancaneve","norma","vegetariana","quattro","margherita","giallognola","inversa","provolata"];
 // Allergeni per prodotto (Reg. UE 1169/2011): da compilare con il cliente, es. margherita:["Glutine","Latte"]
-const ALLERGENI={tramonto:["Glutine","Latte","Frutta a guscio (nocciole)"],biancaneve:["Glutine","Latte"],tedesca:["Glutine","Latte"],vulcanica:["Glutine","Latte"],norma:["Glutine","Latte"],ionica:["Glutine","Latte","Pesce"],capricciosa:["Glutine","Latte","Uovo"],parmigiana:["Glutine","Latte","Uovo"],vegetariana:["Glutine","Latte"],quattro:["Glutine","Latte"],parma:["Glutine","Latte"],carrettiera:["Glutine","Latte"],pistacchiosa:["Glutine","Latte","Frutta a guscio (pistacchio)"],versante:["Glutine","Latte","Frutta a guscio (pistacchio)"],margherita:["Glutine","Latte"],giallognola:["Glutine","Latte"],inversa:["Glutine","Latte"],provolata:["Glutine","Latte"],sfiziusa:["Glutine","Latte"],sbampanti:["Glutine","Latte"],curiosa:["Glutine","Latte","Frutta a guscio (pistacchio)"],salatazza:["Glutine","Pesce"],mungibeddu:["Glutine","Latte","Frutta a guscio (nocciole)"],canusciuti:["Glutine","Solfiti"],putenti:["Glutine","Solfiti"],cca:["Glutine","Solfiti"]};
+const ALLERGENI={tramonto:["Glutine","Latte","Frutta a guscio (nocciole)"],biancaneve:["Glutine","Latte"],tedesca:["Glutine","Latte"],vulcanica:["Glutine","Latte"],norma:["Glutine","Latte"],ionica:["Glutine","Latte","Pesce"],capricciosa:["Glutine","Latte","Uovo"],parmigiana:["Glutine","Latte","Uovo"],vegetariana:["Glutine","Latte"],quattro:["Glutine","Latte"],parma:["Glutine","Latte"],carrettiera:["Glutine","Latte"],pistacchiosa:["Glutine","Latte","Frutta a guscio (pistacchio)"],versante:["Glutine","Latte","Frutta a guscio (pistacchio)"],margherita:["Glutine","Latte"],giallognola:["Glutine","Latte"],inversa:["Glutine","Latte"],provolata:["Glutine","Latte"],sfiziusa:["Glutine","Latte"],sbampanti:["Glutine","Latte"],curiosa:["Glutine","Latte","Frutta a guscio (pistacchio)"],salatazza:["Glutine","Pesce"],mungibeddu:["Glutine","Latte","Frutta a guscio (nocciole)"],moretti:["Glutine","Solfiti"],heineken:["Glutine","Solfiti"],tennents:["Glutine","Solfiti"],ceres:["Glutine","Solfiti"],cca:["Glutine","Solfiti"]};
 const TAB_ORDER=["stissi","margheriti","cunsigghiati","spizzicari","biviri"];
 const IC={hot:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3c1 0 1.6.7 1.5 1.6 2.4.6 3.8 2.8 3.4 5.5-.6 4.5-5.4 10.3-12.6 10.9-2.4.2-3.7-1.6-2.2-3 3.6-3.2 5.6-6.4 6.3-10 .3-1.6 1.5-2.6 3-2.6.1-1.2.3-2.4.6-2.4z"/></svg>',
           veg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4c-9 0-15 4-15 11 0 1.6.4 3 1 4l-2 2 1.4 1.4 2-2c1 .6 2.4 1 4 1 7 0 11-6 8.6-17.4zM9 17c2-4 5-7 9-9-3 3-5 6-7 10z"/></svg>'};
@@ -1070,7 +1070,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-dec]");if(
 /* ===== Scheda prodotto ===== */
 const sheet=document.getElementById("sheet"),shScrim=document.getElementById("shScrim");let shId=null,shQ=1,shLast=null,shSenza=new Set(),shExtra={};
 function shPrice(){const it=ITEMS[shId];const r=sheet.querySelector('input[name=shimp]:checked');const sup=it.kind==="pizza"&&r?impSup(r.value):0;document.getElementById("shQ").textContent=shQ;document.getElementById("shAdd").textContent=`Aggiungi · ${euro((it.price+sup+extraPrice(shExtra))*shQ)}`}
-const VARIANTI={lanna:["Coca-Cola","Fanta","Sprite","Chinotto"],canusciuti:["Moretti","Heineken"],putenti:["Tennent's","Ceres"]};
+const VARIANTI={};
 function openSheet(id,from){const it=ITEMS[id],c=CAT[id];shId=id;shQ=1;shSenza=new Set();shExtra={};shLast=from||document.activeElement;
   document.getElementById("shImg").src="assets/"+(it.img||c.img);document.getElementById("shImg").alt=it.img?it.name:"Foto indicativa della categoria "+c.t;
   document.getElementById("shCat").textContent=c.t+" · "+c.g;document.getElementById("shT").textContent=it.name;
@@ -1215,7 +1215,7 @@ localStorage.setItem("mungibeddu-intro-vista","1");try{history.replaceState(null
 var sugg=["patatine","arancino","coca","birra"];
 function renderSugg(){var g=document.getElementById("suggestGrid");if(!g)return;
 var kinds=cart.map(function(l){return ITEMS[l.id].kind});var pool;
-if(kinds.indexOf("drink")<0)pool=["lanna","cca","buttigghia","canusciuti"];
+if(kinds.indexOf("drink")<0)pool=["coca","cca","buttigghia","moretti"];
 else if(kinds.indexOf("fritto")<0)pool=["patatine","anelli","crocchette","twister"];
 else pool=["pistacchiosa","norma","vulcanica","mungibeddu"];
 var inCart=cart.map(function(l){return l.id});
