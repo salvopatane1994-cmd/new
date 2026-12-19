@@ -938,7 +938,7 @@ const MENU = [
  {id:"biviri", t:"Pi bìviri", g:"Da bere", img:"cat-biviri.webp", kind:"drink", items:[
   ["nat50","Acqua naturale 50 cl",1],["nat15","Acqua naturale 1,5 l",2],["friz50","Acqua frizzante 50 cl",1],["friz15","Acqua frizzante 1,5 l",2],
   ["coca","Coca-Cola",2,"In lattina"],["fanta","Fanta",2,"In lattina"],["sprite","Sprite",2,"In lattina"],["chinotto","Chinotto",2,"In lattina"],["buttigghia","Coca-Cola in bottiglia",3.5],
-  ["moretti","Moretti",3],["heineken","Heineken",3],["tennents","Tennent's",4],["ceres","Ceres",4],["cca","Birrificio dell'Etna",5]}
+  ["moretti","Moretti",3],["heineken","Heineken",3],["tennents","Tennent's",4],["ceres","Ceres",4],["cca","Birrificio dell'Etna",5]]}
 ];
 const ITEMS={};
 MENU.forEach(c=>c.items.forEach(a=>{ITEMS[a[0]]={id:a[0],name:a[1],price:+a[2],desc:a[3]||"",tip:a[4]||"",kind:c.kind,img:c.kind==="pizza"?(a[0]==="tramonto"?"tramonto.webp":"pizze/"+a[0]+".webp"):(c.kind==="drink"?null:"altro/"+a[0]+".webp?v=4")}}));
