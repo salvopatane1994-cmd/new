@@ -19,7 +19,7 @@
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Mungibeddu Pizzeria","slogan":"La nostra terra, i nostri sapori.","servesCuisine":["Pizza","Italiana","Siciliana"],"priceRange":"€","image":"assets/og.jpg","logo":"assets/icon-512.png","hasMenu":"https://mungibeddupizzeria.it/menu.html","acceptsReservations":false,"url":"https://mungibeddupizzeria.it/","currenciesAccepted":"EUR","paymentAccepted":"Contanti, Carta di credito","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday","Sunday","Monday","Tuesday"],"opens":"19:30","closes":"22:30"},"telephone":"+393928825961","address":{"@type":"PostalAddress","streetAddress":"Via Etnea 37","addressLocality":"Milo","addressRegion":"CT","postalCode":"95010","addressCountry":"IT"},"areaServed":["Milo","Sant'Alfio","Zafferana Etnea"],"potentialAction":{"@type":"OrderAction","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet","http://purl.org/goodrelations/v1#DeliveryModePickUp"]}}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Mungibeddu Pizzeria","slogan":"La Nostra Terra, i Nostri Sapori","servesCuisine":["Pizza","Italiana","Siciliana"],"priceRange":"€","image":"assets/og.jpg","logo":"assets/icon-512.png","hasMenu":"https://mungibeddupizzeria.it/menu.html","acceptsReservations":false,"url":"https://mungibeddupizzeria.it/","currenciesAccepted":"EUR","paymentAccepted":"Contanti, Carta di credito","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday","Sunday","Monday","Tuesday"],"opens":"19:30","closes":"22:30"},"telephone":"+393928825961","address":{"@type":"PostalAddress","streetAddress":"Via Etnea 37","addressLocality":"Milo","addressRegion":"CT","postalCode":"95010","addressCountry":"IT"},"areaServed":["Milo","Sant'Alfio","Zafferana Etnea"],"potentialAction":{"@type":"OrderAction","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet","http://purl.org/goodrelations/v1#DeliveryModePickUp"]}}
 </script>
 <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
 <!-- Caratteri ospitati sul sito (nessuna richiesta a Google: vedi privacy e cookie) -->
@@ -539,6 +539,37 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 @media (prefers-reduced-motion:reduce){#smoke{display:none}html.intro .top,html.intro .hero-video,html.intro .hero-inner > *{opacity:1!important;transform:none!important}.pre-logo img{clip-path:none}.pre-txt{opacity:1}.puff{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* Blocchi del testo "Perché scegliere la nostra tradizione" nella sezione impasto (ramo tradizione) */
+.trad-blocco{max-width:36em;margin:46px auto 0;text-align:center}
+.trad-num{font:italic 600 clamp(44px,9vw,60px)/1 var(--f-title);color:var(--bordeaux);display:block;margin-bottom:4px}
+.trad-blocco h3{font:italic 600 clamp(26px,5.2vw,36px)/1.12 var(--f-title);text-transform:uppercase;margin:0 0 12px}
+.trad-blocco p{color:var(--muted-l);font-size:clamp(17px,1.7vw,19px);line-height:1.65;margin:0}
+.trad-finale{max-width:36em;margin:54px auto 0;text-align:center}
+.trad-finale h3{font:italic 600 clamp(28px,5.8vw,42px)/1.12 var(--f-title);text-transform:uppercase;margin:0 0 14px}
+.trad-finale p{color:var(--muted-l);font-size:clamp(17px,1.7vw,19px);line-height:1.65;margin:0 0 16px}
+.farina-story{max-width:36em;margin:0 auto;text-align:center}
+.farina-story p{color:var(--muted-l);font-size:clamp(17px,1.7vw,19px);line-height:1.65;margin:0 0 16px}
+.farina-grani{max-width:920px;margin:36px auto 0;text-align:left}
+.farina-dark{background:#17110e;color:#F3EADF}
+.farina-dark .caps{color:var(--oro)}
+.farina-dark .lead,.farina-dark .farina-story p{color:#CDBBA3}
+.farina-dark .tr{color:#CDBBA3}
+.farina-dark .t-title{color:#F3EADF;font-weight:700}
+.farina-dark .muted{color:#CDBBA3}
+.mappa-full{width:100%;height:420px;border:0;display:block}
+@media (max-width:760px){
+  #contatti{padding-block:38px 0}
+  #contatti .contact-h{margin-bottom:18px}
+  #contatti .t-title{font-size:42px}
+  #contatti .info{gap:12px}
+  #contatti .info>div{padding:14px 16px}
+  #contatti .info h3{margin-bottom:6px}
+  #contatti .info p{margin:3px 0;line-height:1.45}
+  #contatti .mappa-full{height:185px}
+}
+
+</style>
 </head>
 <body>
 <!-- PRELOADER: durata in secondi qui sotto (PRE_SEC). Tocca per saltare. -->
@@ -632,13 +663,12 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true" tabindex="-1"><source src="assets/hero.mp4" type="video/mp4"></video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-inner">
-    <h1>La nostra terra, i nostri sapori.</h1>
+    <h1>La Nostra Terra, i Nostri Sapori</h1>
     <p>Pizza a domicilio e da asporto alle pendici dell'Etna, con grano antico siciliano Perciasacchi.</p>
     <div class="launch" data-launch hidden>
       <span class="when" data-when></span>
-      <div class="cd" data-cd hidden><div><b data-u="d">0</b><small>Giorni</small></div><div><b data-u="h">0</b><small>Ore</small></div><div><b data-u="m">0</b><small>Min</small></div><div><b data-u="s">0</b><small>Sec</small></div></div>
-    </div>
-    <div class="launch-row"><a class="btn btn-oro" href="menu.html#intro">Scopri il menù</a><a class="btn btn-line" href="#" data-notify data-launch hidden>Avvisami all'apertura</a></div>
+          </div>
+    <div class="launch-row"><a class="btn btn-line" href="#contatti">Dove siamo</a><a class="btn btn-oro" href="menu.html#intro">Apri menù e ordina</a></div>
   </div>
   <span class="scroll-hint">Scorri</span>
 </section>
@@ -707,33 +737,56 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
   <img class="mark" src="assets/logo-dark-sm.png" alt="" width="480" height="351" aria-hidden="true" data-par="-.12">
   <div class="wrap">
     <span class="caps kicker" data-a="up">La nostra terra, i nostri sapori</span>
-    <h2 class="t-title" id="impasto-t" data-a="up" style="--d:.1s">Comu nasci a nostra pizza<span class="tr">Come nasce la nostra pizza</span></h2>
-    <p class="lead" data-a="up" style="--d:.2s">Da Mungibeddu ogni pizza nasce da un impasto curato con pazienza: grano antico Perciasacchi, maturazione lenta e un cornicione alto e soffice, leggero da mangiare e facile da digerire. Sopra, ingredienti riconoscibili e legati alla nostra terra: il pistacchio, i funghi porcini, la granella di nocciole.</p>
-    <p class="lead" data-a="up" style="--d:.25s">Scegliere una pizza non significa solo decidere cosa mangiare: significa cercare un impasto che non appesantisca e sapori che raccontano il posto da cui vengono. Da Mungibeddu, a Milo, la pizza è tecnica, tradizione e ricerca continua: gusto, leggerezza e territorio, ai piedi della montagna.</p>
+    <h2 class="t-title" id="impasto-t" data-a="up" style="--d:.1s">Perché scegliere la nostra tradizione</h2>
+    <p class="lead" data-a="up" style="--d:.2s">Da Mungibeddu la tradizione prende forma ogni giorno attraverso gesti semplici e scelte precise.</p>
+    <p class="lead" data-a="up" style="--d:.25s">Dall'impasto alla selezione degli ingredienti, ogni pizza nasce da esperienza, attenzione e rispetto per la materia prima. Un modo di fare pizza semplice e naturale, pensato per chi ci torna ogni settimana e per chi la prova la prima volta.</p>
 
-    <div class="impasto">
-      <div class="ph" data-a="up"><img src="assets/farina-800.webp" srcset="assets/farina-800.webp 800w, assets/farina-1200.webp 1200w" sizes="(min-width:900px) 50vw, 100vw" decoding="async" alt="Mani che lavorano l'impasto su un piano infarinato" width="1400" height="934" loading="lazy" data-par=".08"><div class="badge">Perciasacchi bio</div></div>
-      <div class="story">
-        <p data-a="up">Il nostro impasto unisce farine di tipo 0 e tipo 1 a una percentuale di farina Perciasacchi bio, da un'antica varietà di grano duro siciliano coltivata secondo i principi dell'agricoltura biologica.</p>
-        <p data-a="up" style="--d:.1s">Attraverso un'attenta lavorazione e una maturazione studiata, ricerchiamo il perfetto equilibrio tra leggerezza, fragranza e gusto: un cornicione soffice e alveolato, con una piacevole croccantezza esterna.</p>
-        <div class="grani">
-          <div class="grano" data-a="up" style="--d:.1s"><div class="ico" data-ico="0"></div><div><h4>Farina tipo 0</h4><p>Leggerezza ed elasticità alla lievitazione.</p></div></div>
-          <div class="grano" data-a="up" style="--d:.22s"><div class="ico" data-ico="1"></div><div><h4>Farina tipo 1</h4><p>Conserva parte del germe e della crusca: più profumo.</p></div></div>
-          <div class="grano star" data-a="up" style="--d:.34s"><div class="ico"><img src="assets/grano.webp" alt="Spighe di grano dorate" width="180" height="270" decoding="async" loading="lazy"></div><div><h4>Perciasacchi <span class="pill">Bio</span></h4><p>Antico grano duro siciliano non OGM: carattere, fibre e un glutine più delicato.</p></div></div>
-        </div>
-      </div>
+    <div class="trad-blocco" data-a="up">
+      <span class="trad-num" aria-hidden="true">01</span>
+      <h3>Impasti e tradizione</h3>
+      <p>Ogni pizza è il risultato di gesti precisi e di una lavorazione attenta, che parte dall'impasto e arriva al forno senza compromessi. Il nostro impasto unisce farine tipo 0 e tipo 1 al grano antico Perciasacchi bio, con una maturazione studiata che lo rende fragrante, digeribile e fedele ai sapori di una volta.</p>
+    </div>
+
+    <div class="trad-blocco" data-a="up">
+      <span class="trad-num" aria-hidden="true">02</span>
+      <h3>Qualità degli ingredienti</h3>
+      <p>La selezione delle materie prime è una scelta quotidiana. Ingredienti riconoscibili e prodotti di stagione: il pistacchio, i funghi porcini, la granella di nocciole, la bufala DOP, il grana padano DOP. Il menù segue le stagioni — la pizza del periodo cambia quando cambiano i prodotti — e ogni ingrediente deve meritarsi il suo posto.</p>
+    </div>
+
+    <div class="trad-blocco" data-a="up">
+      <span class="trad-num" aria-hidden="true">03</span>
+      <h3>Varietà e identità</h3>
+      <p>Accanto alle pizze di sempre trovano spazio le Margherite, i nostri consigliati e gli impasti speciali e ai cereali. Una varietà pensata per gusti diversi, mantenendo sempre una forte identità: quella di una pizzeria che resta fedele alla propria idea di pizza.</p>
+    </div>
+
+    <div class="trad-finale" data-a="up">
+      <h3>Mungibeddu — Pizza, passione autentica</h3>
+      <p>Da Mungibeddu la pizza nasce da esperienza, ricerca e rispetto per la tradizione. Ogni impasto viene lavorato con cura, ogni ingrediente è scelto per valorizzare il gusto senza compromessi, seguendo una visione di cucina sincera e riconoscibile.</p>
+      <p>Accanto alle pizze classiche trovano spazio le speciali della casa e la pizza di stagione. Una pizzeria semplice e curata, dove la qualità resta sempre al centro — a domicilio e da asporto, dalla prima all'ultima pizza della sera.</p>
     </div>
   </div>
 </section>
 
-<!-- IL LOCALE -->
-<div class="para" aria-label="Il locale" style="min-height:560px">
-  <div class="pbg" data-par=".22"><img src="assets/locale-800.webp" srcset="assets/locale-800.webp 800w, assets/locale-1272.webp 1272w" sizes="100vw" decoding="async" alt="Interno della pizzeria con volte, banconi in pietra lavica e sgabelli bordeaux" width="1272" height="1388" loading="lazy"></div>
-  <div class="inner">
-    <h2 data-a="up" style="--d:.1s">U nostru locali<span class="tr">Il nostro locale</span></h2>
-    <p data-a="up" style="--d:.2s">Pietra lavica, volte e il calore del forno. Banconi in pietra dell'Etna, sgabelli in velluto per chi aspetta la sua pizza e, sul soffitto, la mappa delle colate del vulcano.</p>
+<!-- LA FARINA (focus, strutturata come la sezione impasto, senza foto) -->
+<section class="welcome farina-dark" id="farina" aria-labelledby="farina-t">
+  <img class="mark" src="assets/logo-light-sm.png" alt="" width="480" height="351" aria-hidden="true" data-par="-.12">
+  <div class="wrap">
+    <span class="caps kicker" data-a="up">Grano antico siciliano</span>
+    <h2 class="t-title" id="farina-t" data-a="up" style="--d:.1s">A nostra farina<span class="tr">La nostra farina</span></h2>
+    <p class="lead" data-a="up" style="--d:.2s">Il punto di partenza di ogni pizza: farine di tipo 0 e tipo 1 e grano antico Perciasacchi bio, da un'antica varietà di grano duro siciliano coltivata secondo i principi dell'agricoltura biologica.</p>
+    <div class="farina-story">
+      <p data-a="up">La tipo 0 dà leggerezza ed elasticità alla lievitazione; la tipo 1 conserva parte del germe e della crusca: più profumo, più carattere, un glutine più delicato.</p>
+      <p data-a="up" style="--d:.1s">Attraverso un'attenta lavorazione e una maturazione studiata, ricerchiamo il perfetto equilibrio tra leggerezza, fragranza e gusto: un cornicione soffice e alveolato, con una piacevole croccantezza esterna.</p>
+    </div>
+    <div class="grani farina-grani">
+      <div class="grano" data-a="up" style="--d:.1s"><div class="ico" data-ico="0"></div><div><h4>Farina tipo 0</h4><p>Leggerezza ed elasticità alla lievitazione.</p></div></div>
+      <div class="grano" data-a="up" style="--d:.22s"><div class="ico" data-ico="1"></div><div><h4>Farina tipo 1</h4><p>Conserva parte del germe e della crusca: più profumo.</p></div></div>
+      <div class="grano star" data-a="up" style="--d:.34s"><div class="ico"><img src="assets/grano.webp" alt="Spighe di grano dorate" width="180" height="270" decoding="async" loading="lazy"></div><div><h4>Perciasacchi <span class="pill">Bio</span></h4><p>Antico grano duro siciliano non OGM: carattere, fibre e un glutine più delicato.</p></div></div>
+    </div>
   </div>
-</div>
+</section>
+
+
 
 <!-- ORDINA E DOMICILIO (passi + a casa tua + avvisami) -->
 <section class="topo" id="ordina" aria-labelledby="ordina-t">
@@ -768,16 +821,29 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
 </section>
 
 <!-- CONTATTI -->
+<!-- ORARI (sezione separata) -->
+<section class="light welcome" id="orari" aria-labelledby="orari-t">
+  <img class="mark" src="assets/logo-dark-sm.png" alt="" width="480" height="351" aria-hidden="true" data-par="-.12">
+  <div class="wrap">
+    <span class="caps kicker" data-a="up">Mercoledì chiuso</span>
+    <h2 class="t-title" id="orari-t" data-a="up" style="--d:.1s">Orari<span class="tr">Quando siamo aperti</span></h2>
+    <div data-a="up" style="--d:.2s"><span class="st" data-status hidden></span><ul class="orari-list" id="orariList" hidden></ul><p id="orariTodo" style="font-size:clamp(18px,1.8vw,21px)">Giovedì–martedì 19:30–22:30 · mercoledì chiuso</p><p class="muted">Nel weekend conviene ordinare con un po' di anticipo.</p></div>
+  </div>
+</section>
+
 <section class="light" id="contatti" aria-labelledby="dove-t">
   <div class="wrap">
     <div class="contact-h"><span class="caps" style="color:var(--bordeaux)" data-a="up">Sutta a Muntagna</span><h2 class="t-title" id="dove-t" data-a="up" style="--d:.1s">Unni semu<span class="tr">Dove siamo</span></h2></div>
     <div class="info">
-      <div data-a="up" style="--d:.12s"><h3>Orari</h3><span class="st" data-status hidden></span><ul class="orari-list" id="orariList" hidden></ul><p id="orariTodo">Giovedì–martedì 19:30–22:30 · mercoledì chiuso</p><p class="muted">Nel weekend conviene ordinare con un po' di anticipo.</p></div>
-      <div data-a="up"><h3>Indirizzo</h3><p>Via Etnea 37, Milo (CT) — domicilio e ritiro/asporto</p><p><a href="https://www.google.com/maps/search/?api=1&query=Via+Etnea+37+Milo+CT" target="_blank" rel="noopener">Apri in Google Maps</a></p><div style="margin-top:16px"><iframe title="Mappa Mungibeddu Pizzeria, Via Etnea 37 Milo" src="https://www.google.com/maps?q=Mungibeddu%20Pizzeria%20Via%20Etnea%2037%2095010%20Milo%20CT&output=embed" style="width:100%;height:300px;border:0;border-radius:16px;display:block" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
+      <div data-a="up"><h3>Indirizzo</h3><p>Via Etnea 37, Milo (CT) — domicilio e ritiro/asporto</p><p><a href="https://www.google.com/maps/search/?api=1&query=Via+Etnea+37+Milo+CT" target="_blank" rel="noopener">Apri in Google Maps</a></p></div>
       <div data-a="up" style="--d:.24s"><h3>Ordini, domicilio e ritiro</h3><p>WhatsApp ordini: <a href="https://wa.me/393928825961" target="_blank" rel="noopener">392 882 5961</a></p><p class="muted">Domicilio e ritiro/asporto, stessi orari. Consegna a pizza: Milo 1€ · Sant'Alfio/Zafferana Etnea 1,50€ · altri paesi 2€. Nessun ordine minimo. Pagamento contanti o carta. Impasto Etna o ai cereali +2,50€ a pizza.</p><p data-review hidden><a class="review-link" href="#" target="_blank" rel="noopener">★ Lascia una recensione su Google</a></p></div>
     </div>
   </div>
+  <div style="margin-top:26px"><iframe title="Mappa Mungibeddu Pizzeria, Via Etnea 37 Milo" src="https://www.google.com/maps?q=Mungibeddu%20Pizzeria%20Via%20Etnea%2037%2095010%20Milo%20CT&output=embed" class="mappa-full" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
+
+
+
 </main>
 
 <footer class="topo">
