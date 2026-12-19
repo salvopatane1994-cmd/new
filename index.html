@@ -551,6 +551,10 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 .farina-story{max-width:36em;margin:0 auto;text-align:center}
 .farina-story p{color:var(--muted-l);font-size:clamp(17px,1.7vw,19px);line-height:1.65;margin:0 0 16px}
 .farina-grani{max-width:920px;margin:36px auto 0;text-align:left}
+.farina-dark{background:#17110e;color:#F3EADF}
+.farina-dark .caps{color:var(--oro)}
+.farina-dark .lead,.farina-dark .farina-story p{color:#CDBBA3}
+.farina-dark .tr{color:#CDBBA3}
 </style>
 </head>
 <body>
@@ -751,8 +755,8 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
 </section>
 
 <!-- LA FARINA (focus, strutturata come la sezione impasto, senza foto) -->
-<section class="light welcome" id="farina" aria-labelledby="farina-t">
-  <img class="mark" src="assets/logo-dark-sm.png" alt="" width="480" height="351" aria-hidden="true" data-par="-.12">
+<section class="welcome farina-dark" id="farina" aria-labelledby="farina-t">
+  <img class="mark" src="assets/logo-light-sm.png" alt="" width="480" height="351" aria-hidden="true" data-par="-.12">
   <div class="wrap">
     <span class="caps kicker" data-a="up">Grano antico siciliano</span>
     <h2 class="t-title" id="farina-t" data-a="up" style="--d:.1s">A nostra farina<span class="tr">La nostra farina</span></h2>
