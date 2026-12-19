@@ -651,16 +651,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 <!-- MENU (subito dopo la prima schermata) -->
 <section class="light menu-sec" id="menu" aria-labelledby="menu-t">
   <div class="wrap">
-    <section id="introOrdina" style="background:linear-gradient(180deg,#f7efe0,#efe3cb);color:#3b2318;border:1px solid rgba(59,35,24,.14);border-radius:28px;padding:12px 12px 12px;margin:2px 0 10px;text-align:center;box-shadow:0 18px 40px rgba(59,35,24,.12)">
-<p style="margin:2px 0 2px;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;color:#8a5a2b;font-weight:700">Come ordinare</p>
-<h2 style="font:italic 500 31px/1.1 Georgia,serif;margin:0 0 4px;color:#5b1f24">Comu s'ordina</h2>
-<p style="margin:0 auto 8px;max-width:440px;line-height:1.35;font-size:15px;color:#5c4633">Senza app e senza commissioni. Ordini dal menù, l'ordine ci arriva su WhatsApp già scritto, paghi alla consegna o al ritiro.</p>
-<div style="display:grid;gap:6px;max-width:520px;margin:0 auto 10px;text-align:left">
-<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:16px;padding:8px 11px;line-height:1.32;font-size:14.5px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 16px Georgia,serif">1</span><span><b>Scegli dal menù</b><br>Aggiungi pizze, fritti e bibite con il +. Impasto, ingredienti da togliere o aggiungere: decidi tu.</span></p>
-<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:16px;padding:8px 11px;line-height:1.32;font-size:14.5px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 16px Georgia,serif">2</span><span><b>Invia su WhatsApp</b><br>Domicilio o ritiro, orario 19:30–22:30, mercoledì chiuso. Premi invia: ti confermiamo in chat.</span></p>
-<p style="margin:0;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid rgba(59,35,24,.12);border-radius:16px;padding:8px 11px;line-height:1.32;font-size:14.5px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#5b1f24;color:#f5ead9;display:grid;place-items:center;font:italic 600 16px Georgia,serif">3</span><span><b>Paghi alla consegna</b><br>Contanti o carta, a domicilio o al ritiro in Via Etnea 37. Nessun ordine minimo.</span></p></div>
-<button type="button" id="introContinua" style="display:block;width:100%;max-width:520px;margin:0 auto;background:#5b1f24;color:#f5ead9;border:0;font:700 18px system-ui,sans-serif;padding:16px;border-radius:999px;cursor:pointer">Clicca qui per continuare</button>
-</section>
+    
     <div class="head"><span class="caps" style="color:var(--bordeaux)" data-a="up">Pizze, fritti e birre dell'Etna</span><h2 class="t-title" id="menu-t" data-a="up" style="--d:.1s">U Menù<span class="tr">Il menù</span></h2></div>
     
     <div id="menuFeature"></div>
@@ -1203,18 +1194,7 @@ document.getElementById("sendWa").addEventListener("click",e=>{if(e.currentTarge
 
 setMode("domicilio");render();
 </script>
-<script>
-/* Intro "come ordinare": prima volta solo questa schermata, poi dritti al menù */
-(function(){try{
-var intro=document.getElementById("introOrdina");
-var resto=document.querySelectorAll(".menu-sec .head,.menu-sec .legend,#menuFeature,#cats,#menuList,.allergeni,.orderbar");
-function mostraMenu(){resto.forEach(function(el){el.style.display=""});intro.style.display="none";document.documentElement.style.overflow="";document.body.style.overflow=""}
-if(localStorage.getItem("mungibeddu-intro-vista")&&location.hash!=="#intro"){mostraMenu();return}
-resto.forEach(function(el){el.style.display="none"});document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";
-document.getElementById("introContinua").addEventListener("click",function(){
-localStorage.setItem("mungibeddu-intro-vista","1");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}mostraMenu();scrollTo({top:0,behavior:"smooth"});});
-}catch(e){}})();
-</script>
+
 <script>
 /* Suggerimenti carrello + prosegui */
 (function(){
