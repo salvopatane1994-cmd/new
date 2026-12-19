@@ -540,155 +540,110 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
-/* ===== Sezione "Perche scegliere la nostra tradizione" (ramo tradizione) ===== */ e <script> in fondo a questa pagina.
-  ============================================================
--->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  /* Shell della pagina di anteprima (fuori dalla sezione) */
-  html, body { margin: 0; padding: 0; background: #171211; }
-
-  /* ==========================================================
-     COLORI — cambia qui l'intera palette della sezione
-     ========================================================== */
-  .mgb-tradizione {
+  /* ===== Sezione storia "Perché scegliere la nostra tradizione" (ramo tradizione) ===== */
+  .mgb-storia {
     --mgb-sfondo: #171211;      /* sfondo quasi nero */
     --mgb-crema: #F3EADF;       /* testo principale */
-    --mgb-bordeaux: #5A1E24;    /* accento bordeaux / pulsante */
-    --mgb-oro: #E3B04B;         /* accento oro */
-    --mgb-lava: #E8692A;        /* arancio incandescente della colata */
+    --mgb-bordeaux: #5A1E24;    /* pulsante */
+    --mgb-oro: #E3B04B;         /* numeri e accenti */
+    --mgb-lava: #E8692A;        /* arancio della lava */
+    position: relative;
     background: var(--mgb-sfondo);
     color: var(--mgb-crema);
     font-family: "Jost", system-ui, sans-serif;
     font-weight: 300;
-    position: relative;
     overflow: hidden;
-    padding: 72px 0 96px;
+    padding: 110px 0 130px;
     box-sizing: border-box;
   }
-  .mgb-tradizione *, .mgb-tradizione *::before, .mgb-tradizione *::after { box-sizing: inherit; }
+  .mgb-storia *, .mgb-storia *::before, .mgb-storia *::after { box-sizing: inherit; }
+  /* Raccordo morbido in alto e in basso (80px) con le sezioni vicine */
+  .mgb-storia::before, .mgb-storia::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 80px; z-index: 1; pointer-events: none;
+  }
+  .mgb-storia::before { top: 0; background: linear-gradient(to bottom, rgba(10, 7, 6, .55), rgba(23, 18, 17, 0)); }
+  .mgb-storia::after { bottom: 0; background: linear-gradient(to top, rgba(10, 7, 6, .55), rgba(23, 18, 17, 0)); }
 
-  /* ---------- FILO DI LAVA (lato sinistro) ---------- */
-  .mgb-tradizione .mgb-lava {
-    position: absolute; top: 0; bottom: 0; left: 16px; width: 3px; z-index: 3;
+  /* ---------- COLATA DI LAVA (sinistra) ---------- */
+  /* LARGHEZZA LAVA: cambia width qui (mobile) e nella media query desktop */
+  .mgb-storia .mgb-lava-wrap {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 30px; z-index: 0; pointer-events: none;
+    background: linear-gradient(to right, rgba(232, 105, 42, .07), rgba(232, 105, 42, 0) 90%);
   }
-  .mgb-tradizione .mgb-lava-track {
-    position: absolute; inset: 0; border-radius: 3px;
-    background: rgba(243, 234, 223, .10);
+  .mgb-storia .mgb-lava-mask { position: absolute; inset: 0; overflow: hidden; }
+  /* Il corpo della colata viene spostato solo con transform (JS):
+     senza JS resta giù fino in fondo, come da specifiche */
+  .mgb-storia .mgb-lava-body { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
+  .mgb-storia .mgb-lava-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Bagliore caldo vicino al fronte (gradiente radiale, niente blur) */
+  .mgb-storia .mgb-lava-glow {
+    position: absolute; left: -70px; top: 0; width: 190px; height: 190px; z-index: 0;
+    background: radial-gradient(circle, rgba(232, 105, 42, .38) 0%, rgba(232, 105, 42, .12) 45%, rgba(232, 105, 42, 0) 68%);
+    will-change: transform; pointer-events: none;
   }
-  .mgb-tradizione .mgb-lava-fill {
-    position: absolute; inset: 0; border-radius: 3px; transform-origin: top center; transform: scaleY(0);
-    background: linear-gradient(to bottom, var(--mgb-bordeaux), var(--mgb-lava));
-    box-shadow: 0 0 12px 2px rgba(232, 105, 42, .55);
+  /* Fronte della colata: largo, arrotondato, molto luminoso */
+  .mgb-storia .mgb-lava-front {
+    position: absolute; left: 50%; bottom: -16px; width: 150%; height: 92px;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(ellipse 34% 46% at 30% 62%, #1c1614 0 55%, rgba(28, 22, 20, 0) 72%),
+      radial-gradient(ellipse 30% 40% at 72% 58%, #1c1614 0 55%, rgba(28, 22, 20, 0) 72%),
+      radial-gradient(ellipse 62% 78% at 50% 58%, #FFC857 0%, #E8692A 46%, rgba(138, 31, 26, .85) 74%, rgba(138, 31, 26, 0) 100%);
   }
-  /* Alone caldo dove la colata arriva in fondo (nel finale) */
-  .mgb-tradizione .mgb-lava-glow {
-    position: absolute; left: 50%; bottom: -14px; width: 90px; height: 90px;
-    transform: translateX(-50%); border-radius: 50%; opacity: 0; pointer-events: none;
-    background: radial-gradient(circle, rgba(232, 105, 42, .75) 0%, rgba(232, 105, 42, 0) 70%);
+  /* Alone caldo finale dietro il pulsante (si accende a fine sezione) */
+  .mgb-storia .mgb-lava-halo {
+    position: absolute; left: -30px; bottom: -70px; width: 300px; height: 300px; z-index: 0; opacity: 0;
+    background: radial-gradient(circle, rgba(232, 105, 42, .4) 0%, rgba(232, 105, 42, 0) 65%);
+    pointer-events: none;
   }
-  /* Punti luminosi in corrispondenza dei blocchi 01 / 02 / 03 */
-  /* Il "left" dei punti viene calcolato da JS: stesso asse della colata,
-     allineati all'inizio di ogni blocco 01/02/03 (vedi funzione posPunti) */
-  .mgb-tradizione .mgb-punto {
-    position: absolute; left: 0; top: 10px; width: 11px; height: 11px;
-    border-radius: 50%; background: #4a3a33; z-index: 4; transition: background .4s, box-shadow .4s;
-  }
-  .mgb-tradizione .mgb-punto.acceso {
-    background: var(--mgb-lava);
-    box-shadow: 0 0 14px 4px rgba(232, 105, 42, .65);
-  }
+  /* Pulsazioni lente e irregolari del magma nelle crepe (solo opacity) */
+  @keyframes mgb-pulsa-a { from { opacity: .55; } to { opacity: 1; } }
+  @keyframes mgb-pulsa-b { from { opacity: .8; } to { opacity: .45; } }
+  @keyframes mgb-pulsa-c { from { opacity: .35; } to { opacity: .75; } }
+  .mgb-storia .mgb-zona-a { animation: mgb-pulsa-a 6.5s ease-in-out infinite alternate; }
+  .mgb-storia .mgb-zona-b { animation: mgb-pulsa-b 9s ease-in-out infinite alternate; }
+  .mgb-storia .mgb-zona-c { animation: mgb-pulsa-c 11.5s ease-in-out infinite alternate; }
+  /* Lenta corrente verso il basso (solo transform) */
+  @keyframes mgb-corrente { from { transform: translateY(-46px); } to { transform: translateY(46px); } }
+  .mgb-storia .mgb-corrente { animation: mgb-corrente 30s linear infinite alternate; }
+  /* Quando un blocco entra al centro: lieve aumento di intensità per ~1s */
+  .mgb-storia .mgb-crepe { transition: opacity .6s ease; }
+  .mgb-storia.mgb-boost .mgb-crepe { opacity: 1; }
+  .mgb-storia.mgb-boost .mgb-lava-glow { background: radial-gradient(circle, rgba(232, 105, 42, .55) 0%, rgba(232, 105, 42, .18) 45%, rgba(232, 105, 42, 0) 68%); }
+  /* Versione semplificata (telefoni deboli / risparmio dati): niente pulsazioni né corrente */
+  .mgb-storia.mgb-semplice .mgb-zona-a, .mgb-storia.mgb-semplice .mgb-zona-b,
+  .mgb-storia.mgb-semplice .mgb-zona-c, .mgb-storia.mgb-semplice .mgb-corrente { animation: none; }
+  /* Pausa quando la sezione non è visibile */
+  .mgb-storia.mgb-pausa .mgb-zona-a, .mgb-storia.mgb-pausa .mgb-zona-b,
+  .mgb-storia.mgb-pausa .mgb-zona-c, .mgb-storia.mgb-pausa .mgb-corrente { animation-play-state: paused; }
 
-  /* ---------- Struttura blocchi ---------- */
-  .mgb-tradizione .mgb-inner { max-width: 1060px; margin: 0 auto; padding: 0 22px 0 46px; position: relative; z-index: 2; }
-  .mgb-tradizione .mgb-blocco { position: relative; margin-top: 110px; }
-  .mgb-tradizione .mgb-intro { margin-top: 0; }
-  .mgb-tradizione h2, .mgb-tradizione h3 {
+  /* ---------- Colonna di testo ---------- */
+  .mgb-storia .mgb-col { position: relative; z-index: 2; max-width: 62ch; margin: 0 auto; padding: 0 20px 0 52px; }
+  .mgb-storia .mgb-blocco { margin-top: 25vh; }
+  .mgb-storia .mgb-intro { margin-top: 0; }
+  .mgb-storia h2, .mgb-storia h3 {
     font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
     line-height: 1.08; margin: 0 0 22px; color: var(--mgb-crema);
   }
-  .mgb-tradizione .mgb-titolo { font-size: clamp(42px, 9.5vw, 76px); }
-  .mgb-tradizione h3 { font-size: clamp(30px, 6.4vw, 46px); text-transform: uppercase; }
-  .mgb-tradizione p { font-size: clamp(16.5px, 2.4vw, 19px); line-height: 1.65; margin: 0 0 18px; max-width: 62ch; }
-  .mgb-tradizione .mgb-eyebrow {
-    font-family: "Jost", sans-serif; font-weight: 500; letter-spacing: .34em; text-transform: uppercase;
-    font-size: 12px; color: var(--mgb-oro); margin: 0 0 16px;
-  }
+  .mgb-storia .mgb-titolo { font-size: clamp(42px, 9.5vw, 72px); }
+  .mgb-storia h3 { font-size: clamp(28px, 6vw, 42px); text-transform: uppercase; }
+  .mgb-storia p { font-size: clamp(17px, 2.4vw, 19px); line-height: 1.65; margin: 0 0 18px; }
   /* Parole del titolo: maschera per la salita parola per parola */
-  .mgb-tradizione .mgb-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
-  .mgb-tradizione .mgb-wi { display: inline-block; will-change: transform; }
+  .mgb-storia .mgb-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
+  .mgb-storia .mgb-wi { display: inline-block; will-change: transform; }
 
-  /* Numeri 01 / 02 / 03: SVG con contorno oro che si disegna (stroke)
-     e poi si riempie d'oro — animazione in scrub nel JS */
-  .mgb-tradizione .mgb-num { margin: 0 0 6px; line-height: 0; }
-  .mgb-tradizione .mgb-num svg { width: clamp(118px, 30vw, 210px); height: auto; display: block; overflow: visible; }
-  .mgb-tradizione .mgb-num-t {
+  /* Numeri 01 / 02 / 03: SVG, contorno oro che si disegna e poi riempimento */
+  .mgb-storia .mgb-num { margin: 0 0 4px; line-height: 0; }
+  .mgb-storia .mgb-num svg { width: clamp(110px, 28vw, 190px); height: auto; display: block; overflow: visible; }
+  .mgb-storia .mgb-num-t {
     font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
     font-size: 104px; fill: var(--mgb-oro); stroke: var(--mgb-oro); stroke-width: 1.1;
   }
 
-  /* ---------- Riquadri immagine ---------- */
-  .mgb-tradizione .mgb-frame {
-    position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 5;
-    max-width: 520px; margin: 30px auto 0; background: #0d0a09;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
-  }
-  .mgb-tradizione .mgb-frame img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1;
-  }
-  /* SEGNAPOSTO: se l'immagine non si carica resta visibile questo riquadro
-     scuro con il nome del file in oro (l'immagine rotta viene nascosta da JS) */
-  .mgb-tradizione .mgb-ph {
-    position: absolute; inset: 0; z-index: 0; display: grid; place-items: center;
-    background: #0d0a09; color: var(--mgb-oro); font-family: "Jost", sans-serif;
-    font-size: 15px; letter-spacing: .14em; text-align: center; padding: 12px;
-  }
-  .mgb-tradizione img.mgb-ko { opacity: 0 !important; }
-  .mgb-tradizione .mgb-frame--doppia .mgb-img-b { opacity: 0; }
-  .mgb-tradizione .mgb-frame--finale .mgb-img-6 { opacity: 0; }
-  /* Particelle di farina nell'intro (create da JS) */
-  .mgb-tradizione .mgb-farina {
-    position: absolute; border-radius: 50%; pointer-events: none; z-index: 2;
-    background: radial-gradient(circle, rgba(243, 234, 223, .85) 0%, rgba(243, 234, 223, 0) 70%);
-  }
-
-  /* ---------- Pillole ingredienti (blocco 02) ---------- */
-  .mgb-tradizione .mgb-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 4px; padding: 0; list-style: none; }
-  .mgb-tradizione .mgb-pill {
-    border: 1px solid rgba(227, 176, 75, .65); color: var(--mgb-oro);
-    background: rgba(90, 30, 36, .28); border-radius: 999px; padding: 8px 16px;
-    font-size: 14.5px; font-weight: 400; letter-spacing: .04em;
-  }
-
-  /* ---------- Card varietà (blocco 03) ---------- */
-  .mgb-tradizione .mgb-cards { overflow: hidden; margin-top: 30px; }
-  .mgb-tradizione .mgb-track { display: flex; gap: 16px; will-change: transform; }
-  .mgb-tradizione .mgb-card {
-    flex: 0 0 76%; max-width: 340px; margin: 0; border-radius: 14px; overflow: hidden;
-    background: #0d0a09; box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
-    transition: transform .45s ease, opacity .45s ease; opacity: .72;
-  }
-  .mgb-tradizione .mgb-card.attiva { transform: scale(1.045); opacity: 1; }
-  .mgb-tradizione .mgb-card .mgb-card-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
-  .mgb-tradizione .mgb-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
-  .mgb-tradizione .mgb-card figcaption {
-    padding: 14px 16px 16px; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
-    font-size: 22px; color: var(--mgb-crema);
-  }
-
   /* ---------- Finale ---------- */
-  .mgb-tradizione .mgb-finale { position: relative; }
-  .mgb-tradizione .mgb-warm {
-    position: absolute; inset: -40px -22px; z-index: -1; opacity: 0; pointer-events: none;
-    background: radial-gradient(ellipse 90% 55% at 50% 108%, rgba(232, 105, 42, .38) 0%, rgba(90, 30, 36, .22) 45%, rgba(23, 18, 17, 0) 75%);
-  }
-  .mgb-tradizione .mgb-finale h3 {
-    font-size: clamp(30px, 6.8vw, 52px); text-transform: none; letter-spacing: .01em;
-  }
+  .mgb-storia .mgb-finale-t { font-size: clamp(32px, 7vw, 54px); }
   /* LINK PULSANTE: cambia href nel tag <a class="mgb-cta"> qui sotto */
-  .mgb-tradizione .mgb-cta {
+  .mgb-storia .mgb-cta {
     display: inline-block; margin-top: 30px; background: var(--mgb-bordeaux); color: var(--mgb-crema);
     font-family: "Jost", sans-serif; font-weight: 500; font-size: 18px; letter-spacing: .06em;
     text-decoration: none; padding: 16px 42px; border-radius: 999px;
@@ -697,33 +652,17 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
 
   /* ---------- Desktop ---------- */
   @media (min-width: 900px) {
-    .mgb-tradizione { padding: 110px 0 140px; }
-    .mgb-tradizione .mgb-lava { left: max(26px, calc(50% - 530px + 8px)); }
-    .mgb-tradizione .mgb-inner { padding: 0 30px 0 64px; }
-    .mgb-tradizione .mgb-blocco { margin-top: 150px; }
-    .mgb-tradizione .mgb-frame { margin-left: 0; }
-    /* BLOCCO 01 su desktop: testo a sinistra, immagine a destra */
-    .mgb-tradizione .mgb-blocco--01 { display: grid; grid-template-columns: 1fr minmax(300px, 440px); column-gap: 46px; }
-    .mgb-tradizione .mgb-blocco--01 .mgb-num,
-    .mgb-tradizione .mgb-blocco--01 h3,
-    .mgb-tradizione .mgb-blocco--01 p { grid-column: 1; }
-    .mgb-tradizione .mgb-blocco--01 .mgb-frame { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: start; width: 100%; }
-    /* BLOCCO 03: anche su desktop le card scorrono in orizzontale (pin sul contenitore) */
-    .mgb-tradizione .mgb-card { flex-basis: 320px; }
+    .mgb-storia { padding: 140px 0 160px; }
+    .mgb-storia .mgb-lava-wrap { width: 96px; }
+    .mgb-storia .mgb-lava-glow { left: -60px; width: 300px; height: 300px; }
+    .mgb-storia .mgb-col { padding: 0 30px; transform: translateX(34px); }
   }
 
-  /* ---------- Reduced motion: nessuna animazione ---------- */
+  /* ---------- Reduced motion: nessun movimento, lava statica accesa ---------- */
   @media (prefers-reduced-motion: reduce) {
-    .mgb-tradizione *, .mgb-tradizione *::before, .mgb-tradizione *::after {
-      animation: none !important; transition: none !important;
-    }
-    .mgb-tradizione .mgb-lava-fill { transform: scaleY(1); }
-    .mgb-tradizione .mgb-frame--doppia .mgb-img-b { opacity: 0; } /* resta visibile la prima immagine */
-    .mgb-tradizione .mgb-track { flex-wrap: wrap; }
-    .mgb-tradizione .mgb-card { flex: 1 1 140px; opacity: 1; }
+    .mgb-storia *, .mgb-storia *::before, .mgb-storia *::after { animation: none !important; transition: none !important; }
   }
 
-</style>
 </head>
 <body>
 <!-- PRELOADER: durata in secondi qui sotto (PRE_SEC). Tocca per saltare. -->
@@ -828,6 +767,285 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   <span class="scroll-hint">Scorri</span>
 </section>
 
+<!-- PERCHÉ SCEGLIERE LA NOSTRA TRADIZIONE (storia con colata di lava) -->
+<section class="mgb-storia" id="tradizione"> con il
+  suo <style> e i suoi <script>: sta sotto la hero.
+  DOVE CAMBIARE LE COSE:
+  · TESTI .......... nel corpo della sezione (testo del cliente, non toccare)
+  · COLORI ......... variabili CSS in .mgb-storia (blocco "COLORI")
+  · LAVA ........... larghezza: .mgb-lava-wrap; intensità: opacità dei
+                     gruppi .mgb-crepe e del bagliore .mgb-lava-glow
+  · LINK PULSANTE .. href del tag <a class="mgb-cta"> in fondo alla sezione
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Shell della pagina di prova (fuori dalla sezione) */
+  html, body { margin: 0; padding: 0; background: #171211; }
+  .hero-finta { height: 100svh; display: grid; place-items: center; background: #241611; color: #F3EADF; font-family: "Jost", sans-serif; letter-spacing: .2em; }
+  .prossima-finta { min-height: 70vh; display: grid; place-items: center; background: #f3eadf; color: #241611; font-family: "Jost", sans-serif; letter-spacing: .2em; }
+
+  /* ==========================================================
+     COLORI — cambia qui l'intera palette della sezione
+     ========================================================== */
+  .mgb-storia {
+    --mgb-sfondo: #171211;      /* sfondo quasi nero */
+    --mgb-crema: #F3EADF;       /* testo principale */
+    --mgb-bordeaux: #5A1E24;    /* pulsante */
+    --mgb-oro: #E3B04B;         /* numeri e accenti */
+    --mgb-lava: #E8692A;        /* arancio della lava */
+    position: relative;
+    background: var(--mgb-sfondo);
+    color: var(--mgb-crema);
+    font-family: "Jost", system-ui, sans-serif;
+    font-weight: 300;
+    overflow: hidden;
+    padding: 110px 0 130px;
+    box-sizing: border-box;
+  }
+  .mgb-storia *, .mgb-storia *::before, .mgb-storia *::after { box-sizing: inherit; }
+  /* Raccordo morbido in alto e in basso (80px) con le sezioni vicine */
+  .mgb-storia::before, .mgb-storia::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 80px; z-index: 1; pointer-events: none;
+  }
+  .mgb-storia::before { top: 0; background: linear-gradient(to bottom, rgba(10, 7, 6, .55), rgba(23, 18, 17, 0)); }
+  .mgb-storia::after { bottom: 0; background: linear-gradient(to top, rgba(10, 7, 6, .55), rgba(23, 18, 17, 0)); }
+
+  /* ---------- COLATA DI LAVA (sinistra) ---------- */
+  /* LARGHEZZA LAVA: cambia width qui (mobile) e nella media query desktop */
+  .mgb-storia .mgb-lava-wrap {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 30px; z-index: 0; pointer-events: none;
+    background: linear-gradient(to right, rgba(232, 105, 42, .07), rgba(232, 105, 42, 0) 90%);
+  }
+  .mgb-storia .mgb-lava-mask { position: absolute; inset: 0; overflow: hidden; }
+  /* Il corpo della colata viene spostato solo con transform (JS):
+     senza JS resta giù fino in fondo, come da specifiche */
+  .mgb-storia .mgb-lava-body { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
+  .mgb-storia .mgb-lava-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Bagliore caldo vicino al fronte (gradiente radiale, niente blur) */
+  .mgb-storia .mgb-lava-glow {
+    position: absolute; left: -70px; top: 0; width: 190px; height: 190px; z-index: 0;
+    background: radial-gradient(circle, rgba(232, 105, 42, .38) 0%, rgba(232, 105, 42, .12) 45%, rgba(232, 105, 42, 0) 68%);
+    will-change: transform; pointer-events: none;
+  }
+  /* Fronte della colata: largo, arrotondato, molto luminoso */
+  .mgb-storia .mgb-lava-front {
+    position: absolute; left: 50%; bottom: -16px; width: 150%; height: 92px;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(ellipse 34% 46% at 30% 62%, #1c1614 0 55%, rgba(28, 22, 20, 0) 72%),
+      radial-gradient(ellipse 30% 40% at 72% 58%, #1c1614 0 55%, rgba(28, 22, 20, 0) 72%),
+      radial-gradient(ellipse 62% 78% at 50% 58%, #FFC857 0%, #E8692A 46%, rgba(138, 31, 26, .85) 74%, rgba(138, 31, 26, 0) 100%);
+  }
+  /* Alone caldo finale dietro il pulsante (si accende a fine sezione) */
+  .mgb-storia .mgb-lava-halo {
+    position: absolute; left: -30px; bottom: -70px; width: 300px; height: 300px; z-index: 0; opacity: 0;
+    background: radial-gradient(circle, rgba(232, 105, 42, .4) 0%, rgba(232, 105, 42, 0) 65%);
+    pointer-events: none;
+  }
+  /* Pulsazioni lente e irregolari del magma nelle crepe (solo opacity) */
+  @keyframes mgb-pulsa-a { from { opacity: .55; } to { opacity: 1; } }
+  @keyframes mgb-pulsa-b { from { opacity: .8; } to { opacity: .45; } }
+  @keyframes mgb-pulsa-c { from { opacity: .35; } to { opacity: .75; } }
+  .mgb-storia .mgb-zona-a { animation: mgb-pulsa-a 6.5s ease-in-out infinite alternate; }
+  .mgb-storia .mgb-zona-b { animation: mgb-pulsa-b 9s ease-in-out infinite alternate; }
+  .mgb-storia .mgb-zona-c { animation: mgb-pulsa-c 11.5s ease-in-out infinite alternate; }
+  /* Lenta corrente verso il basso (solo transform) */
+  @keyframes mgb-corrente { from { transform: translateY(-46px); } to { transform: translateY(46px); } }
+  .mgb-storia .mgb-corrente { animation: mgb-corrente 30s linear infinite alternate; }
+  /* Quando un blocco entra al centro: lieve aumento di intensità per ~1s */
+  .mgb-storia .mgb-crepe { transition: opacity .6s ease; }
+  .mgb-storia.mgb-boost .mgb-crepe { opacity: 1; }
+  .mgb-storia.mgb-boost .mgb-lava-glow { background: radial-gradient(circle, rgba(232, 105, 42, .55) 0%, rgba(232, 105, 42, .18) 45%, rgba(232, 105, 42, 0) 68%); }
+  /* Versione semplificata (telefoni deboli / risparmio dati): niente pulsazioni né corrente */
+  .mgb-storia.mgb-semplice .mgb-zona-a, .mgb-storia.mgb-semplice .mgb-zona-b,
+  .mgb-storia.mgb-semplice .mgb-zona-c, .mgb-storia.mgb-semplice .mgb-corrente { animation: none; }
+  /* Pausa quando la sezione non è visibile */
+  .mgb-storia.mgb-pausa .mgb-zona-a, .mgb-storia.mgb-pausa .mgb-zona-b,
+  .mgb-storia.mgb-pausa .mgb-zona-c, .mgb-storia.mgb-pausa .mgb-corrente { animation-play-state: paused; }
+
+  /* ---------- Colonna di testo ---------- */
+  .mgb-storia .mgb-col { position: relative; z-index: 2; max-width: 62ch; margin: 0 auto; padding: 0 20px 0 52px; }
+  .mgb-storia .mgb-blocco { margin-top: 25vh; }
+  .mgb-storia .mgb-intro { margin-top: 0; }
+  .mgb-storia h2, .mgb-storia h3 {
+    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
+    line-height: 1.08; margin: 0 0 22px; color: var(--mgb-crema);
+  }
+  .mgb-storia .mgb-titolo { font-size: clamp(42px, 9.5vw, 72px); }
+  .mgb-storia h3 { font-size: clamp(28px, 6vw, 42px); text-transform: uppercase; }
+  .mgb-storia p { font-size: clamp(17px, 2.4vw, 19px); line-height: 1.65; margin: 0 0 18px; }
+  /* Parole del titolo: maschera per la salita parola per parola */
+  .mgb-storia .mgb-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
+  .mgb-storia .mgb-wi { display: inline-block; will-change: transform; }
+
+  /* Numeri 01 / 02 / 03: SVG, contorno oro che si disegna e poi riempimento */
+  .mgb-storia .mgb-num { margin: 0 0 4px; line-height: 0; }
+  .mgb-storia .mgb-num svg { width: clamp(110px, 28vw, 190px); height: auto; display: block; overflow: visible; }
+  .mgb-storia .mgb-num-t {
+    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
+    font-size: 104px; fill: var(--mgb-oro); stroke: var(--mgb-oro); stroke-width: 1.1;
+  }
+
+  /* ---------- Finale ---------- */
+  .mgb-storia .mgb-finale-t { font-size: clamp(32px, 7vw, 54px); }
+  /* LINK PULSANTE: cambia href nel tag <a class="mgb-cta"> qui sotto */
+  .mgb-storia .mgb-cta {
+    display: inline-block; margin-top: 30px; background: var(--mgb-bordeaux); color: var(--mgb-crema);
+    font-family: "Jost", sans-serif; font-weight: 500; font-size: 18px; letter-spacing: .06em;
+    text-decoration: none; padding: 16px 42px; border-radius: 999px;
+    box-shadow: 0 14px 34px rgba(90, 30, 36, .55);
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 900px) {
+    .mgb-storia { padding: 140px 0 160px; }
+    .mgb-storia .mgb-lava-wrap { width: 96px; }
+    .mgb-storia .mgb-lava-glow { left: -60px; width: 300px; height: 300px; }
+    .mgb-storia .mgb-col { padding: 0 30px; transform: translateX(34px); }
+  }
+
+  /* ---------- Reduced motion: nessun movimento, lava statica accesa ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .mgb-storia *, .mgb-storia *::before, .mgb-storia *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO FINTA (solo pagina di prova) -->
+<div class="hero-finta">HERO · 100svh</div>
+
+<!-- ================================================================
+     SEZIONE "PERCHÉ SCEGLIERE LA NOSTRA TRADIZIONE" (id="tradizione")
+     Da incollare nella home sotto la hero, con <style> e <script>.
+     TESTI: testo del cliente, riportati esattamente.
+     ================================================================ -->
+<section class="mgb-storia" id="tradizione">
+
+  <!-- COLATA DI LAVA: grafica in codice (SVG), nessun contenuto -->
+  <div class="mgb-lava-wrap" aria-hidden="true">
+    <div class="mgb-lava-glow"></div>
+    <div class="mgb-lava-mask">
+      <div class="mgb-lava-body">
+        <svg class="mgb-lava-svg" viewBox="0 0 100 1600" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <!-- Profilo irregolare: disturbo applicato UNA SOLA VOLTA agli strati statici -->
+            <filter id="mgb-ruvido" x="-20%" y="-5%" width="140%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.008" numOctaves="2" seed="7" result="n" />
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="30" />
+            </filter>
+            <filter id="mgb-ruvido-fine" x="-20%" y="-5%" width="140%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.06 0.02" numOctaves="2" seed="11" result="n" />
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="9" />
+            </filter>
+            <!-- Texture rugosa della crosta -->
+            <filter id="mgb-grana" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="n" />
+              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0.9 0.9 0 -0.9" />
+            </filter>
+            <clipPath id="mgb-forma">
+              <path d="M34,-20 C58,90 22,210 40,330 C56,440 24,560 42,690 C58,800 26,930 44,1070 C60,1190 30,1330 42,1470 C48,1540 40,1580 46,1620 L80,1620 C72,1460 90,1310 74,1150 C62,1010 92,880 76,730 C64,600 88,450 72,310 C60,190 84,70 68,-20 Z" />
+            </clipPath>
+            <linearGradient id="mgb-freddo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#171211" stop-opacity=".62" />
+              <stop offset=".45" stop-color="#171211" stop-opacity=".18" />
+              <stop offset=".8" stop-color="#171211" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <g clip-path="url(#mgb-forma)">
+            <!-- CROSTA: scura e porosa -->
+            <path filter="url(#mgb-ruvido)" fill="#1c1614" d="M34,-20 C58,90 22,210 40,330 C56,440 24,560 42,690 C58,800 26,930 44,1070 C60,1190 30,1330 42,1470 C48,1540 40,1580 46,1620 L80,1620 C72,1460 90,1310 74,1150 C62,1010 92,880 76,730 C64,600 88,450 72,310 C60,190 84,70 68,-20 Z" />
+            <rect x="0" y="0" width="100" height="1600" filter="url(#mgb-grana)" opacity=".16" />
+
+            <!-- CREPE INCANDESCENTI: in alto deboli e fredde, in basso forti -->
+            <g class="mgb-crepe" fill="none" stroke-linecap="round" filter="url(#mgb-ruvido-fine)">
+              <g class="mgb-zona-c" stroke="#8A1F1A">
+                <path d="M48,60 C44,120 56,170 50,230" stroke-width="2.4" opacity=".6" />
+                <path d="M58,300 C52,350 62,400 56,450" stroke-width="2" opacity=".5" />
+                <path d="M44,520 C52,570 44,620 52,665" stroke-width="2.2" opacity=".55" />
+              </g>
+              <g class="mgb-zona-b" stroke="#E8692A">
+                <path d="M52,760 C46,830 60,890 52,960" stroke-width="3" opacity=".7" />
+                <path d="M60,1010 C52,1070 64,1130 56,1190" stroke-width="2.6" opacity=".65" />
+                <path d="M46,900 C54,930 48,965 54,1000" stroke-width="2" opacity=".5" />
+              </g>
+              <!-- Lenta corrente: un secondo strato di crepe che scorre piano -->
+              <g class="mgb-corrente" stroke="#E8692A">
+                <path d="M50,1120 C58,1180 46,1240 54,1300" stroke-width="3" opacity=".7" />
+                <path d="M62,1330 C54,1380 62,1430 56,1470" stroke-width="2.4" opacity=".6" />
+              </g>
+              <g class="mgb-zona-a" stroke="#E8692A">
+                <path d="M50,1260 C44,1330 60,1400 52,1470 C47,1520 56,1560 52,1600" stroke-width="4" opacity=".9" />
+                <path d="M64,1420 C58,1470 66,1520 60,1570" stroke-width="2.8" opacity=".8" />
+              </g>
+              <g class="mgb-zona-a" stroke="#FFC857">
+                <path d="M52,1480 C49,1520 55,1560 52,1595" stroke-width="2" opacity=".85" />
+                <path d="M58,1545 C55,1565 58,1580 56,1598" stroke-width="1.6" opacity=".7" />
+              </g>
+            </g>
+
+            <!-- Raffreddamento verso l'alto: più si sale, più la crosta si spegne -->
+            <rect x="0" y="0" width="100" height="1600" fill="url(#mgb-freddo)" />
+          </g>
+        </svg>
+        <!-- FRONTE: la punta luminosa che scende con chi legge -->
+        <div class="mgb-lava-front"></div>
+      </div>
+    </div>
+    <div class="mgb-lava-halo"></div>
+  </div>
+
+  <div class="mgb-col">
+
+    <!-- ============ INTRO ============ -->
+    <div class="mgb-intro">
+      <!-- TESTO: titolo e paragrafi introduttivi (testo del cliente) -->
+      <h2 class="mgb-titolo">Perché scegliere la nostra tradizione</h2>
+      <p>Da Mungibeddu la tradizione prende forma ogni giorno attraverso gesti semplici e scelte precise.</p>
+      <p>Dall'impasto alla selezione degli ingredienti, ogni pizza nasce da esperienza, attenzione e rispetto per la materia prima. Un modo di fare pizza semplice e naturale, pensato per chi ci torna ogni settimana e per chi la prova la prima volta.</p>
+    </div>
+
+    <!-- ============ 01 · IMPASTI E TRADIZIONE ============ -->
+    <div class="mgb-blocco">
+      <div class="mgb-num" aria-hidden="true"><svg viewBox="0 0 190 118" focusable="false"><text class="mgb-num-t" x="2" y="96">01</text></svg></div>
+      <!-- TESTO: blocco 01 (il maiuscolo è solo CSS) -->
+      <h3>Impasti e tradizione</h3>
+      <p>Ogni pizza è il risultato di gesti precisi e di una lavorazione attenta, che parte dall'impasto e arriva al forno senza compromessi. Il nostro impasto unisce farine tipo 0 e tipo 1 al grano antico Perciasacchi bio, con una maturazione studiata che lo rende fragrante, digeribile e fedele ai sapori di una volta.</p>
+    </div>
+
+    <!-- ============ 02 · QUALITÀ DEGLI INGREDIENTI ============ -->
+    <div class="mgb-blocco">
+      <div class="mgb-num" aria-hidden="true"><svg viewBox="0 0 190 118" focusable="false"><text class="mgb-num-t" x="2" y="96">02</text></svg></div>
+      <!-- TESTO: blocco 02 -->
+      <h3>Qualità degli ingredienti</h3>
+      <p>La selezione delle materie prime è una scelta quotidiana. Ingredienti riconoscibili e prodotti di stagione: il pistacchio, i funghi porcini, la granella di nocciole, la bufala DOP, il grana padano DOP. Il menù segue le stagioni — la pizza del periodo cambia quando cambiano i prodotti — e ogni ingrediente deve meritarsi il suo posto.</p>
+    </div>
+
+    <!-- ============ 03 · VARIETÀ E IDENTITÀ ============ -->
+    <div class="mgb-blocco">
+      <div class="mgb-num" aria-hidden="true"><svg viewBox="0 0 190 118" focusable="false"><text class="mgb-num-t" x="2" y="96">03</text></svg></div>
+      <!-- TESTO: blocco 03 -->
+      <h3>Varietà e identità</h3>
+      <p>Accanto alle pizze di sempre trovano spazio le Margherite, i nostri consigliati e gli impasti speciali e ai cereali. Una varietà pensata per gusti diversi, mantenendo sempre una forte identità: quella di una pizzeria che resta fedele alla propria idea di pizza.</p>
+    </div>
+
+    <!-- ============ FINALE ============ -->
+    <div class="mgb-blocco mgb-finale">
+      <!-- TESTO: titolo e paragrafi finali -->
+      <h3 class="mgb-finale-t">Mungibeddu — Pizza, passione autentica</h3>
+      <p>Da Mungibeddu la pizza nasce da esperienza, ricerca e rispetto per la tradizione. Ogni impasto viene lavorato con cura, ogni ingrediente è scelto per valorizzare il gusto senza compromessi, seguendo una visione di cucina sincera e riconoscibile.</p>
+      <p>Accanto alle pizze classiche trovano spazio le speciali della casa e la pizza di stagione. Una pizzeria semplice e curata, dove la qualità resta sempre al centro — a domicilio e da asporto, dalla prima all'ultima pizza della sera.</p>
+      <!-- LINK PULSANTE: cambia href per modificare la destinazione -->
+      <a class="mgb-cta" href="#ordina">Ordina ora</a>
+    </div>
+
+  </div>
+</section>
+
 <!-- PUNTI DI FORZA (striscia compatta) -->
 <section class="topo strip" aria-label="Perché Mungibeddu">
   <div class="wrap"><div class="icons" id="icons"></div></div>
@@ -908,309 +1126,6 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- PERCHE SCEGLIERE LA NOSTRA TRADIZIONE -->
-<section class="mgb-tradizione">
-  insieme a <style> e <script> in fondo a questa pagina.
-  ============================================================
--->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  /* Shell della pagina di anteprima (fuori dalla sezione) */
-  html, body { margin: 0; padding: 0; background: #171211; }
-
-  /* ==========================================================
-     COLORI — cambia qui l'intera palette della sezione
-     ========================================================== */
-  .mgb-tradizione {
-    --mgb-sfondo: #171211;      /* sfondo quasi nero */
-    --mgb-crema: #F3EADF;       /* testo principale */
-    --mgb-bordeaux: #5A1E24;    /* accento bordeaux / pulsante */
-    --mgb-oro: #E3B04B;         /* accento oro */
-    --mgb-lava: #E8692A;        /* arancio incandescente della colata */
-    background: var(--mgb-sfondo);
-    color: var(--mgb-crema);
-    font-family: "Jost", system-ui, sans-serif;
-    font-weight: 300;
-    position: relative;
-    overflow: hidden;
-    padding: 72px 0 96px;
-    box-sizing: border-box;
-  }
-  .mgb-tradizione *, .mgb-tradizione *::before, .mgb-tradizione *::after { box-sizing: inherit; }
-
-  /* ---------- FILO DI LAVA (lato sinistro) ---------- */
-  .mgb-tradizione .mgb-lava {
-    position: absolute; top: 0; bottom: 0; left: 16px; width: 3px; z-index: 3;
-  }
-  .mgb-tradizione .mgb-lava-track {
-    position: absolute; inset: 0; border-radius: 3px;
-    background: rgba(243, 234, 223, .10);
-  }
-  .mgb-tradizione .mgb-lava-fill {
-    position: absolute; inset: 0; border-radius: 3px; transform-origin: top center; transform: scaleY(0);
-    background: linear-gradient(to bottom, var(--mgb-bordeaux), var(--mgb-lava));
-    box-shadow: 0 0 12px 2px rgba(232, 105, 42, .55);
-  }
-  /* Alone caldo dove la colata arriva in fondo (nel finale) */
-  .mgb-tradizione .mgb-lava-glow {
-    position: absolute; left: 50%; bottom: -14px; width: 90px; height: 90px;
-    transform: translateX(-50%); border-radius: 50%; opacity: 0; pointer-events: none;
-    background: radial-gradient(circle, rgba(232, 105, 42, .75) 0%, rgba(232, 105, 42, 0) 70%);
-  }
-  /* Punti luminosi in corrispondenza dei blocchi 01 / 02 / 03 */
-  /* Il "left" dei punti viene calcolato da JS: stesso asse della colata,
-     allineati all'inizio di ogni blocco 01/02/03 (vedi funzione posPunti) */
-  .mgb-tradizione .mgb-punto {
-    position: absolute; left: 0; top: 10px; width: 11px; height: 11px;
-    border-radius: 50%; background: #4a3a33; z-index: 4; transition: background .4s, box-shadow .4s;
-  }
-  .mgb-tradizione .mgb-punto.acceso {
-    background: var(--mgb-lava);
-    box-shadow: 0 0 14px 4px rgba(232, 105, 42, .65);
-  }
-
-  /* ---------- Struttura blocchi ---------- */
-  .mgb-tradizione .mgb-inner { max-width: 1060px; margin: 0 auto; padding: 0 22px 0 46px; position: relative; z-index: 2; }
-  .mgb-tradizione .mgb-blocco { position: relative; margin-top: 110px; }
-  .mgb-tradizione .mgb-intro { margin-top: 0; }
-  .mgb-tradizione h2, .mgb-tradizione h3 {
-    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
-    line-height: 1.08; margin: 0 0 22px; color: var(--mgb-crema);
-  }
-  .mgb-tradizione .mgb-titolo { font-size: clamp(42px, 9.5vw, 76px); }
-  .mgb-tradizione h3 { font-size: clamp(30px, 6.4vw, 46px); text-transform: uppercase; }
-  .mgb-tradizione p { font-size: clamp(16.5px, 2.4vw, 19px); line-height: 1.65; margin: 0 0 18px; max-width: 62ch; }
-  .mgb-tradizione .mgb-eyebrow {
-    font-family: "Jost", sans-serif; font-weight: 500; letter-spacing: .34em; text-transform: uppercase;
-    font-size: 12px; color: var(--mgb-oro); margin: 0 0 16px;
-  }
-  /* Parole del titolo: maschera per la salita parola per parola */
-  .mgb-tradizione .mgb-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
-  .mgb-tradizione .mgb-wi { display: inline-block; will-change: transform; }
-
-  /* Numeri 01 / 02 / 03: SVG con contorno oro che si disegna (stroke)
-     e poi si riempie d'oro — animazione in scrub nel JS */
-  .mgb-tradizione .mgb-num { margin: 0 0 6px; line-height: 0; }
-  .mgb-tradizione .mgb-num svg { width: clamp(118px, 30vw, 210px); height: auto; display: block; overflow: visible; }
-  .mgb-tradizione .mgb-num-t {
-    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
-    font-size: 104px; fill: var(--mgb-oro); stroke: var(--mgb-oro); stroke-width: 1.1;
-  }
-
-  /* ---------- Riquadri immagine ---------- */
-  .mgb-tradizione .mgb-frame {
-    position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 5;
-    max-width: 520px; margin: 30px auto 0; background: #0d0a09;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
-  }
-  .mgb-tradizione .mgb-frame img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1;
-  }
-  /* SEGNAPOSTO: se l'immagine non si carica resta visibile questo riquadro
-     scuro con il nome del file in oro (l'immagine rotta viene nascosta da JS) */
-  .mgb-tradizione .mgb-ph {
-    position: absolute; inset: 0; z-index: 0; display: grid; place-items: center;
-    background: #0d0a09; color: var(--mgb-oro); font-family: "Jost", sans-serif;
-    font-size: 15px; letter-spacing: .14em; text-align: center; padding: 12px;
-  }
-  .mgb-tradizione img.mgb-ko { opacity: 0 !important; }
-  .mgb-tradizione .mgb-frame--doppia .mgb-img-b { opacity: 0; }
-  .mgb-tradizione .mgb-frame--finale .mgb-img-6 { opacity: 0; }
-  /* Particelle di farina nell'intro (create da JS) */
-  .mgb-tradizione .mgb-farina {
-    position: absolute; border-radius: 50%; pointer-events: none; z-index: 2;
-    background: radial-gradient(circle, rgba(243, 234, 223, .85) 0%, rgba(243, 234, 223, 0) 70%);
-  }
-
-  /* ---------- Pillole ingredienti (blocco 02) ---------- */
-  .mgb-tradizione .mgb-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 4px; padding: 0; list-style: none; }
-  .mgb-tradizione .mgb-pill {
-    border: 1px solid rgba(227, 176, 75, .65); color: var(--mgb-oro);
-    background: rgba(90, 30, 36, .28); border-radius: 999px; padding: 8px 16px;
-    font-size: 14.5px; font-weight: 400; letter-spacing: .04em;
-  }
-
-  /* ---------- Card varietà (blocco 03) ---------- */
-  .mgb-tradizione .mgb-cards { overflow: hidden; margin-top: 30px; }
-  .mgb-tradizione .mgb-track { display: flex; gap: 16px; will-change: transform; }
-  .mgb-tradizione .mgb-card {
-    flex: 0 0 76%; max-width: 340px; margin: 0; border-radius: 14px; overflow: hidden;
-    background: #0d0a09; box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
-    transition: transform .45s ease, opacity .45s ease; opacity: .72;
-  }
-  .mgb-tradizione .mgb-card.attiva { transform: scale(1.045); opacity: 1; }
-  .mgb-tradizione .mgb-card .mgb-card-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
-  .mgb-tradizione .mgb-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
-  .mgb-tradizione .mgb-card figcaption {
-    padding: 14px 16px 16px; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
-    font-size: 22px; color: var(--mgb-crema);
-  }
-
-  /* ---------- Finale ---------- */
-  .mgb-tradizione .mgb-finale { position: relative; }
-  .mgb-tradizione .mgb-warm {
-    position: absolute; inset: -40px -22px; z-index: -1; opacity: 0; pointer-events: none;
-    background: radial-gradient(ellipse 90% 55% at 50% 108%, rgba(232, 105, 42, .38) 0%, rgba(90, 30, 36, .22) 45%, rgba(23, 18, 17, 0) 75%);
-  }
-  .mgb-tradizione .mgb-finale h3 {
-    font-size: clamp(30px, 6.8vw, 52px); text-transform: none; letter-spacing: .01em;
-  }
-  /* LINK PULSANTE: cambia href nel tag <a class="mgb-cta"> qui sotto */
-  .mgb-tradizione .mgb-cta {
-    display: inline-block; margin-top: 30px; background: var(--mgb-bordeaux); color: var(--mgb-crema);
-    font-family: "Jost", sans-serif; font-weight: 500; font-size: 18px; letter-spacing: .06em;
-    text-decoration: none; padding: 16px 42px; border-radius: 999px;
-    box-shadow: 0 14px 34px rgba(90, 30, 36, .55);
-  }
-
-  /* ---------- Desktop ---------- */
-  @media (min-width: 900px) {
-    .mgb-tradizione { padding: 110px 0 140px; }
-    .mgb-tradizione .mgb-lava { left: max(26px, calc(50% - 530px + 8px)); }
-    .mgb-tradizione .mgb-inner { padding: 0 30px 0 64px; }
-    .mgb-tradizione .mgb-blocco { margin-top: 150px; }
-    .mgb-tradizione .mgb-frame { margin-left: 0; }
-    /* BLOCCO 01 su desktop: testo a sinistra, immagine a destra */
-    .mgb-tradizione .mgb-blocco--01 { display: grid; grid-template-columns: 1fr minmax(300px, 440px); column-gap: 46px; }
-    .mgb-tradizione .mgb-blocco--01 .mgb-num,
-    .mgb-tradizione .mgb-blocco--01 h3,
-    .mgb-tradizione .mgb-blocco--01 p { grid-column: 1; }
-    .mgb-tradizione .mgb-blocco--01 .mgb-frame { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: start; width: 100%; }
-    /* BLOCCO 03: anche su desktop le card scorrono in orizzontale (pin sul contenitore) */
-    .mgb-tradizione .mgb-card { flex-basis: 320px; }
-  }
-
-  /* ---------- Reduced motion: nessuna animazione ---------- */
-  @media (prefers-reduced-motion: reduce) {
-    .mgb-tradizione *, .mgb-tradizione *::before, .mgb-tradizione *::after {
-      animation: none !important; transition: none !important;
-    }
-    .mgb-tradizione .mgb-lava-fill { transform: scaleY(1); }
-    .mgb-tradizione .mgb-frame--doppia .mgb-img-b { opacity: 0; } /* resta visibile la prima immagine */
-    .mgb-tradizione .mgb-track { flex-wrap: wrap; }
-    .mgb-tradizione .mgb-card { flex: 1 1 140px; opacity: 1; }
-  }
-</style>
-</head>
-<body>
-
-<!-- ================================================================
-     SEZIONE "PERCHÉ SCEGLIERE LA NOSTRA TRADIZIONE"
-     IMMAGINI: cambia i percorsi src="assets/tradizione/scena-X.jpg"
-     ================================================================ -->
-<section class="mgb-tradizione" id="mgb-tradizione">
-
-  <!-- Filo di lava -->
-  <div class="mgb-lava" aria-hidden="true">
-    <div class="mgb-lava-track"></div>
-    <div class="mgb-lava-fill"></div>
-    <div class="mgb-lava-glow"></div>
-  </div>
-
-  <div class="mgb-inner">
-
-    <!-- ============ INTRO ============ -->
-    <div class="mgb-blocco mgb-intro">
-      <!-- TESTO: titolo intro -->
-      <h2 class="mgb-titolo">Perché scegliere la nostra tradizione</h2>
-      <!-- TESTO: paragrafi introduttivi -->
-      <p>Da Mungibeddu la tradizione prende forma ogni giorno attraverso gesti semplici e scelte precise.</p>
-      <p>Dall'impasto alla selezione degli ingredienti, ogni pizza nasce da esperienza, attenzione e rispetto per la materia prima. Un modo di fare pizza semplice e naturale, pensato per chi ci torna ogni settimana e per chi la prova la prima volta.</p>
-      <figure class="mgb-frame mgb-frame--intro" style="margin-left:0">
-        <div class="mgb-ph" aria-hidden="true">scena-1.jpg</div>
-        <!-- IMMAGINE: scena-1 (intro) -->
-        <img class="mgb-img" src="assets/tradizione/scena-1.jpg" alt="Mani infarinate del pizzaiolo accanto a una pallina di impasto e alla pala di legno, con il bagliore del forno sullo sfondo" width="1024" height="1280" loading="lazy">
-      </figure>
-    </div>
-
-    <!-- ============ 01 · IMPASTI E TRADIZIONE ============ -->
-    <div class="mgb-blocco mgb-blocco--01">
-      <span class="mgb-punto" aria-hidden="true"></span>
-      <div class="mgb-num" aria-hidden="true"><svg viewBox="0 0 190 118" focusable="false"><text class="mgb-num-t" x="2" y="96">01</text></svg></div>
-      <!-- TESTO: blocco 01 -->
-      <h3>Impasti e tradizione</h3>
-      <p>Ogni pizza è il risultato di gesti precisi e di una lavorazione attenta, che parte dall'impasto e arriva al forno senza compromessi. Il nostro impasto unisce farine tipo 0 e tipo 1 al grano antico Perciasacchi bio, con una maturazione studiata che lo rende fragrante, digeribile e fedele ai sapori di una volta.</p>
-      <figure class="mgb-frame mgb-frame--doppia" style="margin-left:0">
-        <div class="mgb-ph" aria-hidden="true">scena-2a.jpg · scena-2b.jpg</div>
-        <!-- IMMAGINI: scena-2a (il grano) e scena-2b (l'impasto), si sfumano una nell'altra -->
-        <img class="mgb-img-a" src="assets/tradizione/scena-2a.jpg" alt="Spighe di grano antico Perciasacchi e due mucchietti di farina su pietra lavica" width="1024" height="1280" loading="lazy">
-        <img class="mgb-img-b" src="assets/tradizione/scena-2b.jpg" alt="Impasto gonfio dopo la lunga maturazione, in una ciotola di legno su pietra lavica" width="1024" height="1280" loading="lazy">
-      </figure>
-    </div>
-
-    <!-- ============ 02 · QUALITÀ DEGLI INGREDIENTI ============ -->
-    <div class="mgb-blocco mgb-blocco--02">
-      <span class="mgb-punto" aria-hidden="true"></span>
-      <div class="mgb-num" aria-hidden="true"><svg viewBox="0 0 190 118" focusable="false"><text class="mgb-num-t" x="2" y="96">02</text></svg></div>
-      <!-- TESTO: blocco 02 -->
-      <h3>Qualità degli ingredienti</h3>
-      <p>La selezione delle materie prime è una scelta quotidiana. Ingredienti riconoscibili e prodotti di stagione: il pistacchio, i funghi porcini, la granella di nocciole, la bufala DOP, il grana padano DOP. Il menù segue le stagioni — la pizza del periodo cambia quando cambiano i prodotti — e ogni ingrediente deve meritarsi il suo posto.</p>
-      <ul class="mgb-pills">
-        <li class="mgb-pill">Pistacchio</li>
-        <li class="mgb-pill">Funghi porcini</li>
-        <li class="mgb-pill">Granella di nocciole</li>
-        <li class="mgb-pill">Bufala DOP</li>
-        <li class="mgb-pill">Grana Padano DOP</li>
-      </ul>
-      <figure class="mgb-frame mgb-frame--parallasse" style="margin-left:0">
-        <div class="mgb-ph" aria-hidden="true">scena-3.jpg</div>
-        <!-- IMMAGINE: scena-3 (gli ingredienti) -->
-        <img src="assets/tradizione/scena-3.jpg" alt="Ingredienti dall'alto su pietra lavica: pistacchi, funghi porcini, granella di nocciole, bufala, grana e basilico" width="1024" height="1280" loading="lazy">
-      </figure>
-    </div>
-
-    <!-- ============ 03 · VARIETÀ E IDENTITÀ ============ -->
-    <div class="mgb-blocco mgb-blocco--03">
-      <span class="mgb-punto" aria-hidden="true"></span>
-      <div class="mgb-num" aria-hidden="true"><svg viewBox="0 0 190 118" focusable="false"><text class="mgb-num-t" x="2" y="96">03</text></svg></div>
-      <!-- TESTO: blocco 03 -->
-      <h3>Varietà e identità</h3>
-      <p>Accanto alle pizze di sempre trovano spazio le Margherite, i nostri consigliati e gli impasti speciali e ai cereali. Una varietà pensata per gusti diversi, mantenendo sempre una forte identità: quella di una pizzeria che resta fedele alla propria idea di pizza.</p>
-      <div class="mgb-cards">
-        <div class="mgb-track">
-          <!-- IMMAGINI: scena-4a/4b/4c/4d (le card) -->
-          <figure class="mgb-card attiva">
-            <div class="mgb-card-img"><div class="mgb-ph" aria-hidden="true">scena-4a.jpg</div><img src="assets/tradizione/scena-4a.jpg" alt="Pizza Margherita appena sfornata, con cornicione alto e maculato" width="1024" height="1280" loading="lazy"></div>
-            <figcaption>Le Margherite</figcaption>
-          </figure>
-          <figure class="mgb-card">
-            <div class="mgb-card-img"><div class="mgb-ph" aria-hidden="true">scena-4b.jpg</div><img src="assets/tradizione/scena-4b.jpg" alt="Pizza bianca al pistacchio appena sfornata, con cornicione alto e maculato" width="1024" height="1280" loading="lazy"></div>
-            <figcaption>I consigliati</figcaption>
-          </figure>
-          <figure class="mgb-card">
-            <div class="mgb-card-img"><div class="mgb-ph" aria-hidden="true">scena-4c.jpg</div><img src="assets/tradizione/scena-4c.jpg" alt="Pizza con funghi porcini e mozzarella appena sfornata" width="1024" height="1280" loading="lazy"></div>
-            <figcaption>Gli impasti speciali</figcaption>
-          </figure>
-          <figure class="mgb-card">
-            <div class="mgb-card-img"><div class="mgb-ph" aria-hidden="true">scena-4d.jpg</div><img src="assets/tradizione/scena-4d.jpg" alt="Pizza con impasto ai cereali, crosta più scura con semi, pomodoro e mozzarella" width="1024" height="1280" loading="lazy"></div>
-            <figcaption>Ai cereali</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============ FINALE ============ -->
-    <div class="mgb-blocco mgb-finale">
-      <div class="mgb-warm" aria-hidden="true"></div>
-      <!-- TESTO: titolo e paragrafi finali -->
-      <h3>Mungibeddu — Pizza, passione autentica</h3>
-      <p>Da Mungibeddu la pizza nasce da esperienza, ricerca e rispetto per la tradizione. Ogni impasto viene lavorato con cura, ogni ingrediente è scelto per valorizzare il gusto senza compromessi, seguendo una visione di cucina sincera e riconoscibile.</p>
-      <p>Accanto alle pizze classiche trovano spazio le speciali della casa e la pizza di stagione. Una pizzeria semplice e curata, dove la qualità resta sempre al centro — a domicilio e da asporto, dalla prima all'ultima pizza della sera.</p>
-      <figure class="mgb-frame mgb-frame--finale" style="margin-left:0">
-        <div class="mgb-ph" aria-hidden="true">scena-5.jpg · scena-6.jpg</div>
-        <!-- IMMAGINI: scena-5 (dal forno) e scena-6 (l'ultima pizza della sera) -->
-        <img class="mgb-img-5" src="assets/tradizione/scena-5.jpg" alt="Pizza appena sfornata, sollevata con la pala di legno" width="1024" height="1280" loading="lazy">
-        <img class="mgb-img-6" src="assets/tradizione/scena-6.jpg" alt="Cartone della pizza chiuso sul bancone di pietra lavica, con la sagoma dell'Etna di notte fuori dalla finestra" width="1024" height="1280" loading="lazy">
-      </figure>
-      <!-- LINK PULSANTE: cambia href per modificare la destinazione -->
-      <a class="mgb-cta" href="#ordina">Ordina ora</a>
-    </div>
-
   </div>
 </section>
 
@@ -1740,24 +1655,80 @@ if(e.target.id==="fase3Btn"){var nome=document.getElementById("f-nome").value.tr
 if(!ob||!hero)return;
 new IntersectionObserver(function(e){ob.style.visibility=e[0].isIntersecting?"hidden":""},{threshold:.55}).observe(hero);})();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script>
 /* ============================================================
-   Sezione "Perché scegliere la nostra tradizione" — animazioni
-   Solo transform e opacity. Con prefers-reduced-motion attivo
-   non viene creata nessuna animazione: il contenuto resta
-   fermo e leggibile (gli stati iniziali sono impostati da GSAP,
-   mai dal CSS).
+   Sezione storia — animazioni
+   - La lava segue lo scroll normale del browser (niente pin,
+     niente scroll-jacking): il fronte resta intorno al 65%
+     dell'altezza dello schermo mentre la sezione scorre.
+   - Si anima solo transform e opacity (più stroke-dashoffset
+     per i numeri). I filtri SVG sono statici, mai animati.
+   - Senza JS o con reduced-motion: testo visibile e lava
+     statica già scesa fino in fondo.
    ============================================================ */
-(function () {
-  if (!window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
+window.addEventListener('DOMContentLoaded', function () {
+  var sec = document.querySelector('.mgb-storia');
+  if (!sec) return;
+
+  /* Versione semplificata su telefoni deboli o con risparmio dati */
+  var semplice = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+    (navigator.connection && navigator.connection.saveData);
+  if (semplice) sec.classList.add('mgb-semplice');
+
+  /* Pausa delle pulsazioni quando la sezione non è visibile */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      sec.classList.toggle('mgb-pausa', !e[0].isIntersecting);
+    }, { threshold: 0 }).observe(sec);
+  }
 
   var ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ridotto) return; /* reduced-motion: tutto fermo e visibile */
 
-  /* --- Titolo intro: dividi in parole (span con maschera) --- */
-  var titolo = document.querySelector('.mgb-tradizione .mgb-titolo');
+  /* --- LAVA: il fronte segue chi legge (circa 65% dello schermo) --- */
+  var body = sec.querySelector('.mgb-lava-body');
+  var glow = sec.querySelector('.mgb-lava-glow');
+  var halo = sec.querySelector('.mgb-lava-halo');
+  var ticking = false;
+  function aggiornaLava() {
+    ticking = false;
+    var r = sec.getBoundingClientRect();
+    var vh = window.innerHeight;
+    /* quanto la sezione è stata percorsa: il fronte sta al 65% dello schermo */
+    var percorsa = Math.min(Math.max(vh * 0.65 - r.top, 0), r.height);
+    if (body) body.style.transform = 'translate3d(0,' + (percorsa - r.height) + 'px,0)';
+    if (glow) glow.style.transform = 'translate3d(0,' + (percorsa - glow.offsetHeight / 2) + 'px,0)';
+    if (halo) halo.style.opacity = percorsa >= r.height - 4 ? '1' : '0';
+  }
+  function suScroll() { if (!ticking) { ticking = true; requestAnimationFrame(aggiornaLava); } }
+  window.addEventListener('scroll', suScroll, { passive: true });
+  window.addEventListener('resize', suScroll);
+  aggiornaLava();
+
+  /* --- Picco di intensità quando un blocco entra al centro dello schermo --- */
+  if ('IntersectionObserver' in window) {
+    var timerBoost = null;
+    var oss = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        if (v.isIntersecting) {
+          sec.classList.add('mgb-boost');
+          clearTimeout(timerBoost);
+          timerBoost = setTimeout(function () { sec.classList.remove('mgb-boost'); }, 1100);
+        }
+      });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    sec.querySelectorAll('.mgb-blocco').forEach(function (b) { oss.observe(b); });
+  }
+
+  /* --- Animazioni del testo (GSAP, solo se caricato) --- */
+  if (!window.gsap) return;
+  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  /* Titolo: parola per parola dal basso */
+  var titolo = sec.querySelector('.mgb-titolo');
   if (titolo) {
     var parole = titolo.textContent.trim().split(/\s+/);
     titolo.innerHTML = parole.map(function (p) {
@@ -1765,183 +1736,43 @@ new IntersectionObserver(function(e){ob.style.visibility=e[0].isIntersecting?"hi
     }).join(' ');
   }
 
-  /* --- SEGNAPOSTO: se un'immagine non si carica, nascondila:
-         sotto resta il riquadro scuro con il nome del file in oro --- */
-  document.querySelectorAll('.mgb-tradizione img').forEach(function (img) {
-    function ko() { img.classList.add('mgb-ko'); }
-    img.addEventListener('error', ko);
-    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) ko();
-  });
-
-  /* --- PUNTI LUMINOSI: posizione calcolata rispetto alla sezione,
-         sullo stesso asse verticale della colata di lava --- */
-  function posPunti() {
-    var lava = document.querySelector('.mgb-tradizione .mgb-lava');
-    if (!lava) return;
-    var lr = lava.getBoundingClientRect();
-    document.querySelectorAll('.mgb-tradizione .mgb-punto').forEach(function (punto) {
-      var b = punto.parentElement.getBoundingClientRect();
-      punto.style.left = (lr.left + lr.width / 2 - b.left - 5.5) + 'px';
-    });
-  }
-  posPunti();
-  window.addEventListener('resize', posPunti);
-  window.addEventListener('load', posPunti);
-
-  if (ridotto) return; /* reduced-motion: nessuna animazione */
-
-  var mm = gsap.matchMedia();
-
-  mm.add('(prefers-reduced-motion: no-preference)', function () {
-
-    /* --- FILO DI LAVA: riempimento in base allo scroll della sezione --- */
-    gsap.fromTo('.mgb-tradizione .mgb-lava-fill',
-      { scaleY: 0 },
-      { scaleY: 1, ease: 'none',
-        scrollTrigger: { trigger: '.mgb-tradizione', start: 'top 65%', end: 'bottom 55%', scrub: 0.4 } });
-
-    /* --- Punti luminosi 01 / 02 / 03: si accendono a blocco in vista
-           e, una volta accesi, restano accesi --- */
-    ['.mgb-blocco--01', '.mgb-blocco--02', '.mgb-blocco--03'].forEach(function (sel) {
-      var blocco = document.querySelector(sel);
-      if (!blocco) return;
-      var punto = blocco.querySelector('.mgb-punto');
-      ScrollTrigger.create({
-        trigger: blocco, start: 'top 62%',
-        onEnter: function () { punto.classList.add('acceso'); }
+  if (window.ScrollTrigger) {
+    var mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', function () {
+      gsap.from('.mgb-storia .mgb-wi', {
+        yPercent: 115, duration: 0.9, stagger: 0.07, ease: 'power3.out',
+        scrollTrigger: { trigger: '.mgb-storia .mgb-intro', start: 'top 78%' }
+      });
+      gsap.from('.mgb-storia .mgb-intro p', {
+        opacity: 0, y: 26, duration: 0.85, stagger: 0.22, ease: 'power2.out',
+        scrollTrigger: { trigger: '.mgb-storia .mgb-intro', start: 'top 72%' }
+      });
+      /* Blocchi: paragrafi in dissolvenza salendo di poco */
+      sec.querySelectorAll('.mgb-blocco').forEach(function (b) {
+        gsap.from(b.querySelectorAll('h3, p'), {
+          opacity: 0, y: 26, duration: 0.85, stagger: 0.16, ease: 'power2.out',
+          scrollTrigger: { trigger: b, start: 'top 74%' }
+        });
+      });
+      /* Numeri: contorno oro che si disegna in scrub, poi riempimento */
+      sec.querySelectorAll('.mgb-num-t').forEach(function (t) {
+        var len = 900;
+        try { len = t.getComputedTextLength() * 2.6; } catch (e) {}
+        gsap.set(t, { strokeDasharray: len, strokeDashoffset: len, fillOpacity: 0 });
+        gsap.timeline({
+          scrollTrigger: { trigger: t.closest('.mgb-num'), start: 'top 88%', end: 'top 42%', scrub: true }
+        })
+        .to(t, { strokeDashoffset: 0, ease: 'none', duration: 1 })
+        .to(t, { fillOpacity: 1, ease: 'none', duration: 0.35 }, 0.75);
+      });
+      /* Pulsante finale: leggera salita e dissolvenza */
+      gsap.from('.mgb-storia .mgb-cta', {
+        opacity: 0, y: 30, duration: 0.8, ease: 'power2.out',
+        scrollTrigger: { trigger: '.mgb-storia .mgb-cta', start: 'top 92%' }
       });
     });
-    /* dopo ogni refresh dei pin, riallinea i punti sulla colata */
-    ScrollTrigger.addEventListener('refresh', posPunti);
-
-    /* --- INTRO: titolo parola per parola dal basso --- */
-    gsap.from('.mgb-tradizione .mgb-wi', {
-      yPercent: 115, duration: 0.9, stagger: 0.07, ease: 'power3.out',
-      scrollTrigger: { trigger: '.mgb-tradizione .mgb-intro', start: 'top 78%' }
-    });
-    /* INTRO: paragrafi in dissolvenza, uno dopo l'altro */
-    gsap.from('.mgb-tradizione .mgb-intro p', {
-      opacity: 0, y: 26, duration: 0.85, stagger: 0.22, ease: 'power2.out',
-      scrollTrigger: { trigger: '.mgb-tradizione .mgb-intro', start: 'top 72%' }
-    });
-    /* INTRO: immagine con zoom-out lento in scrub */
-    gsap.fromTo('.mgb-tradizione .mgb-frame--intro img',
-      { scale: 1.12 },
-      { scale: 1, ease: 'none',
-        scrollTrigger: { trigger: '.mgb-tradizione .mgb-frame--intro', start: 'top 95%', end: 'bottom 25%', scrub: true } });
-
-    /* INTRO: particelle di farina che galleggiano (max 14) */
-    var frameIntro = document.querySelector('.mgb-tradizione .mgb-frame--intro');
-    if (frameIntro) {
-      for (var i = 0; i < 12; i++) {
-        var f = document.createElement('span');
-        f.className = 'mgb-farina';
-        var dim = 3 + Math.random() * 7;
-        f.style.width = dim + 'px';
-        f.style.height = dim + 'px';
-        f.style.left = (4 + Math.random() * 92) + '%';
-        f.style.top = (6 + Math.random() * 88) + '%';
-        f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
-        frameIntro.appendChild(f);
-        gsap.to(f, {
-          x: (Math.random() * 36 - 18), y: -(14 + Math.random() * 30),
-          duration: 3.5 + Math.random() * 3.5, ease: 'sine.inOut',
-          repeat: -1, yoyo: true, delay: Math.random() * 2
-        });
-      }
-    }
-
-    /* --- Numeri 01 / 02 / 03: contorno oro che si disegna (stroke in scrub),
-           poi il numero si riempie d'oro --- */
-    document.querySelectorAll('.mgb-tradizione .mgb-num-t').forEach(function (t) {
-      var len = 900; /* stima di riserva */
-      try { len = t.getComputedTextLength() * 2.6; } catch (e) {}
-      gsap.set(t, { strokeDasharray: len, strokeDashoffset: len, fillOpacity: 0 });
-      gsap.timeline({
-        scrollTrigger: { trigger: t.closest('.mgb-num'), start: 'top 88%', end: 'top 42%', scrub: true }
-      })
-      .to(t, { strokeDashoffset: 0, ease: 'none', duration: 1 })
-      .to(t, { fillOpacity: 1, ease: 'none', duration: 0.35 }, 0.75);
-    });
-
-    /* --- BLOCCO 01: riquadro fermo (pin), il grano sfuma nell'impasto che "respira" --- */
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: '.mgb-tradizione .mgb-frame--doppia', start: 'center center',
-        end: '+=70%', scrub: true, pin: true, anticipatePin: 1
-      }
-    })
-    .to('.mgb-tradizione .mgb-img-a', { opacity: 0, duration: 1, ease: 'none' }, 0)
-    .fromTo('.mgb-tradizione .mgb-img-b',
-      { opacity: 0, scale: 1 },
-      { opacity: 1, scale: 1.08, duration: 1, ease: 'none' }, 0);
-
-    /* --- BLOCCO 02: pillole ingredienti che cadono una dopo l'altra --- */
-    gsap.from('.mgb-tradizione .mgb-pill', {
-      y: -26, opacity: 0, duration: 0.65, stagger: 0.13, ease: 'bounce.out',
-      scrollTrigger: { trigger: '.mgb-tradizione .mgb-pills', start: 'top 85%' }
-    });
-    /* BLOCCO 02: immagine con parallasse lento */
-    gsap.fromTo('.mgb-tradizione .mgb-frame--parallasse img',
-      { yPercent: -8, scale: 1.18 },
-      { yPercent: 8, scale: 1.18, ease: 'none',
-        scrollTrigger: { trigger: '.mgb-tradizione .mgb-frame--parallasse', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-    /* --- FINALE: lo sfondo si scalda (bagliore ambrato dal basso) --- */
-    gsap.to('.mgb-tradizione .mgb-warm', {
-      opacity: 1, ease: 'none',
-      scrollTrigger: { trigger: '.mgb-tradizione .mgb-finale', start: 'top 85%', end: 'top 25%', scrub: true }
-    });
-    /* FINALE: titolo e paragrafi in dissolvenza */
-    gsap.from('.mgb-tradizione .mgb-finale h3, .mgb-tradizione .mgb-finale p', {
-      opacity: 0, y: 26, duration: 0.85, stagger: 0.18, ease: 'power2.out',
-      scrollTrigger: { trigger: '.mgb-tradizione .mgb-finale', start: 'top 74%' }
-    });
-    /* FINALE: la pizza dal forno sfuma nel cartone sotto l'Etna */
-    gsap.timeline({
-      scrollTrigger: { trigger: '.mgb-tradizione .mgb-frame--finale', start: 'top 72%', end: '+=60%', scrub: true }
-    })
-    .fromTo('.mgb-tradizione .mgb-img-5', { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'none' }, 0)
-    .to('.mgb-tradizione .mgb-img-5', { opacity: 0, duration: 0.55, ease: 'none' }, 0.45)
-    .fromTo('.mgb-tradizione .mgb-img-6', { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'none' }, 0.45);
-    /* FINALE: la colata arriva in fondo e si allarga in un alone */
-    gsap.fromTo('.mgb-tradizione .mgb-lava-glow',
-      { opacity: 0, scale: 0.4 },
-      { opacity: 1, scale: 1.7, ease: 'none',
-        scrollTrigger: { trigger: '.mgb-tradizione .mgb-finale', start: 'top 55%', end: 'bottom bottom', scrub: true } });
-    /* FINALE: pulsante Ordina ora */
-    gsap.from('.mgb-tradizione .mgb-cta', {
-      opacity: 0, y: 30, duration: 0.8, ease: 'power2.out',
-      scrollTrigger: { trigger: '.mgb-tradizione .mgb-cta', start: 'top 90%' }
-    });
-  });
-
-  /* --- BLOCCO 03: pin del SOLO contenitore delle card (start "center center",
-         card sempre visibili per intero) e scorrimento orizzontale in scrub,
-         su mobile e su desktop --- */
-  mm.add('(prefers-reduced-motion: no-preference)', function () {
-    var track = document.querySelector('.mgb-tradizione .mgb-track');
-    var wrap = document.querySelector('.mgb-tradizione .mgb-cards');
-    if (!track || !wrap) return;
-    var distanza = function () { return Math.max(0, track.scrollWidth - wrap.clientWidth); };
-    var cards = track.children;
-    var tween = gsap.to(track, {
-      x: function () { return -distanza(); },
-      ease: 'none',
-      scrollTrigger: {
-        trigger: wrap, start: 'center center', end: function () { return '+=' + distanza(); },
-        scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: function (self) {
-          var idx = Math.round(self.progress * (cards.length - 1));
-          for (var i = 0; i < cards.length; i++) {
-            cards[i].classList.toggle('attiva', i === idx);
-          }
-        }
-      }
-    });
-    return function () { if (tween.scrollTrigger) tween.scrollTrigger.kill(); tween.kill(); gsap.set(track, { x: 0 }); };
-  });
-})();
+  }
+});
 </script>
 </body>
 </html>
