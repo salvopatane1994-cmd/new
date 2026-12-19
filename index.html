@@ -1297,10 +1297,7 @@ setMode("domicilio");render();
 (function(){
 var sugg=["patatine","arancino","coca","birra"];
 function renderSugg(){var g=document.getElementById("suggestGrid");if(!g)return;
-var kinds=cart.map(function(l){return ITEMS[l.id].kind});var pool;
-if(kinds.indexOf("drink")<0)pool=["coca","cca","buttigghia","moretti"];
-else if(kinds.indexOf("fritto")<0)pool=["patatine","anelli","crocchette","twister"];
-else pool=["pistacchiosa","norma","vulcanica","mungibeddu"];
+var pool=["patatine","coca","buttigghia","moretti","cca"];
 var inCart=cart.map(function(l){return l.id});
 var items=pool.filter(function(id){return inCart.indexOf(id)<0}).map(function(id){return ITEMS[id]}).filter(Boolean).slice(0,4);
 g.innerHTML=items.map(function(it,idx){var imgHtml=it.img?'<img src="assets/'+it.img+'" alt="'+it.name+'" loading="lazy" style="width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none">':'';
