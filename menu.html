@@ -941,7 +941,7 @@ const MENU = [
   ["canusciuti","Birri canusciuti",3,"Moretti, Heineken"],["putenti","Birri putenti",4,"Tennent's, Ceres"],["cca","Birri di cca",5,"Birrificio dell'Etna"]]}
 ];
 const ITEMS={};
-MENU.forEach(c=>c.items.forEach(a=>{ITEMS[a[0]]={id:a[0],name:a[1],price:+a[2],desc:a[3]||"",tip:a[4]||"",kind:c.kind,img:c.kind==="pizza"?(a[0]==="tramonto"?"tramonto.webp":"pizze/"+a[0]+".webp"):"altro/"+a[0]+".webp?v=3"}}));
+MENU.forEach(c=>c.items.forEach(a=>{ITEMS[a[0]]={id:a[0],name:a[1],price:+a[2],desc:a[3]||"",tip:a[4]||"",kind:c.kind,img:c.kind==="pizza"?(a[0]==="tramonto"?"tramonto.webp":"pizze/"+a[0]+".webp"):"altro/"+a[0]+".webp?v=4"}}));
 const euro=v=>(Number.isInteger(v)?v:v.toFixed(2).replace(".",","))+"€";
 
 /* ===== Icone (linea oro) ===== */
