@@ -714,7 +714,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
   <div class="wrap">
     <div class="steps-h"><h2 class="t-title" id="ordina-t" data-a="up">Comu s'ordina<span class="tr">Come ordinare</span></h2><p data-a="up" style="--d:.1s">Senza app e senza commissioni, in tre passi.</p></div>
     <div class="steps">
-      <div class="step" data-a="up"><h3>Scegli</h3><p>Aggiungi pizze, fritti e bibite dal menù. Per ogni pizza puoi scegliere l'impasto: Etna o ai cereali +2,50€.</p></div>
+      <div class="step" data-a="up"><h3>Scegli</h3><p>Aggiungi pizze, fritti e bibite dal menù. Per ogni pizza puoi scegliere l'impasto ai cereali +2,50€.</p></div>
       <div class="step" data-a="up" style="--d:.15s"><h3>Invia su WhatsApp</h3><p>Scegli domicilio o ritiro e orario (19:30–22:30, mercoledì chiuso). L'ordine arriva a noi già scritto, tu premi solo invia.</p></div>
       <div class="step" data-a="up" style="--d:.3s"><h3>Ricevi a casa</h3><p>Ti confermiamo l'orario in chat: consegna a casa o ritiro in pizzeria, come preferisci.</p></div>
     </div>
@@ -748,7 +748,7 @@ html.reveal .arrow,html.reveal .scroll-hint{transition:opacity .8s ease .8s}
     <div class="info">
       <div data-a="up" style="--d:.12s"><h3>Orari</h3><span class="st" data-status hidden></span><ul class="orari-list" id="orariList" hidden></ul><p id="orariTodo">Giovedì–martedì 19:30–22:30 · mercoledì chiuso</p><p class="muted">Nel weekend conviene ordinare con un po' di anticipo.</p></div>
       <div data-a="up"><h3>Indirizzo</h3><p>Via Etnea 37, Milo (CT) — domicilio e ritiro/asporto</p><p><a href="https://www.google.com/maps/search/?api=1&query=Via+Etnea+37+Milo+CT" target="_blank" rel="noopener">Apri in Google Maps</a></p><div style="margin-top:16px"><iframe title="Mappa Mungibeddu Pizzeria, Via Etnea 37 Milo" src="https://www.google.com/maps?q=Mungibeddu%20Pizzeria%20Via%20Etnea%2037%2095010%20Milo%20CT&output=embed" style="width:100%;height:300px;border:0;border-radius:16px;display:block" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
-      <div data-a="up" style="--d:.24s"><h3>Ordini, domicilio e ritiro</h3><p>WhatsApp ordini: <a href="https://wa.me/393928825961" target="_blank" rel="noopener">392 882 5961</a></p><p class="muted">Domicilio e ritiro/asporto, stessi orari. Consegna a pizza: Milo 1€ · Sant'Alfio/Zafferana Etnea 1,50€ · altri paesi 2€. Nessun ordine minimo. Pagamento contanti o carta. Impasto Etna o ai cereali +2,50€ a pizza.</p><p data-review hidden><a class="review-link" href="#" target="_blank" rel="noopener">★ Lascia una recensione su Google</a></p></div>
+      <div data-a="up" style="--d:.24s"><h3>Ordini, domicilio e ritiro</h3><p>WhatsApp ordini: <a href="https://wa.me/393928825961" target="_blank" rel="noopener">392 882 5961</a></p><p class="muted">Domicilio e ritiro/asporto, stessi orari. Consegna a pizza: Milo 1€ · Sant'Alfio/Zafferana Etnea 1,50€ · altri paesi 2€. Nessun ordine minimo. Pagamento contanti o carta. Impasto ai cereali +2,50€ a pizza.</p><p data-review hidden><a class="review-link" href="#" target="_blank" rel="noopener">★ Lascia una recensione su Google</a></p></div>
     </div>
   </div>
 </section>
@@ -857,8 +857,8 @@ const CONFIG = {
   // Paesi serviti a domicilio e costo di consegna A PIZZA in euro.
   zone: [{paese:"Milo",costo:1},{paese:"Sant'Alfio",costo:1.5},{paese:"Zafferana Etnea",costo:1.5},{paese:"Altri paesi",costo:2}], // costo A PIZZA, non a consegna
   minimoDomicilio: 0,      // ordine minimo per il domicilio in euro (0 = nessuno)
-  impasti: ["Classico", "Etna", "Ai cereali"],
-  impastiSupplemento: {"Etna":2.5, "Ai cereali":2.5} // supplemento a pizza, confermato 17 dicembre 2026
+  impasti: ["Classico", "Ai cereali"],
+  impastiSupplemento: {"Ai cereali":2.5} // supplemento a pizza, confermato 17 dicembre 2026
 };
 
 /* ===== Stato aperto / chiuso in tempo reale ===== */
@@ -908,13 +908,13 @@ aggiornaStato();setInterval(aggiornaStato,60000);
 /* ===== Menù (dal menù cartaceo) ===== */
 const MENU = [
  {id:"periudu", t:"Di stu periudu", g:"Di stagione", img:"tramonto.webp", kind:"pizza", items:[
-  ["tramonto","Tramonto",11,"Crema di zucca gialla, provola affumicata, fiordilatte, salsiccia, granella di nocciole, olio evo","Etna"]]},
+  ["tramonto","Tramonto",11,"Crema di zucca gialla, provola affumicata, fiordilatte, salsiccia, granella di nocciole, olio evo"]]},
  {id:"spizzicari", t:"Pi spizzicari", g:"Da sgranocchiare", img:"cat-spizzicari.webp", kind:"fritto", items:[
   ["patatine","Patatine fritte",3],["patazest","Patazest",4,"Lime e pepe"],["twister","Patatine twister",4],["anelli","Anelli di cipolla",4],["crocchette","Crocchette di patate",4]]},
  {id:"stissi", t:"Sempri i stissi", g:"Le classiche", img:"cat-stissi.webp", kind:"pizza", items:[
   ["biancaneve","Biancaneve",5,"Doppia mozzarella fiordilatte, olio evo, basilico"],
   ["tedesca","Tedesca",7,"Salsa di pomodoro, mozzarella fiordilatte, würstel, patatine fritte, olio evo"],
-  ["vulcanica","Vulcanica",7,"Salsa di pomodoro, mozzarella fiordilatte, salame piccante, cipolletta fresca, olio evo, basilico","Etna"],
+  ["vulcanica","Vulcanica",7,"Salsa di pomodoro, mozzarella fiordilatte, salame piccante, cipolletta fresca, olio evo, basilico"],
   ["norma","Norma",7.5,"Salsa di pomodoro, melanzane fritte, ricotta salata, olio evo, basilico"],
   ["ionica","Ionica",7.5,"Salsa di pomodoro, mozzarella fiordilatte, filetti di tonno del Mediterraneo, cipolletta fresca, olio evo, basilico"],
   ["capricciosa","Capricciosa",8.5,"Salsa di pomodoro, mozzarella fiordilatte, prosciutto cotto, funghi champignon, uovo, olio evo, basilico"],
@@ -932,7 +932,7 @@ const MENU = [
   ["provolata","Classica provolata",7,"Salsa di pomodoro, mozzarella fiordilatte, provola affumicata, olio evo, basilico"]]},
  {id:"cunsigghiati", t:"Sapuri cunsigghiati", g:"I consigliati", img:"cat-cunsigghiati.webp", kind:"pizza", items:[
   ["sfiziusa","Sfiziusa",13,"Mozzarella fiordilatte, provola affumicata, patate al forno, guanciale croccante, cipolletta fresca","cereali"],
-  ["sbampanti","Sbampanti",13,"Salsa di pomodoro, mozzarella fiordilatte, salame piccante, cipolla rossa, olive nere, peperoncini sott'olio, olio evo, basilico","Etna"],
+  ["sbampanti","Sbampanti",13,"Salsa di pomodoro, mozzarella fiordilatte, salame piccante, cipolla rossa, olive nere, peperoncini sott'olio, olio evo, basilico"],
   ["curiosa","Curiosa",13,"Crema di pistacchio artigianale, provola affumicata, mozzarella fiordilatte, salsiccia, funghi porcini, olio evo"],
   ["salatazza","Salatazza",12,"Salsa di pomodoro, capuliato di pomodorini secchi, filetti di acciughe, olive nere, olio evo, basilico"],
   ["mungibeddu","Mungibeddu",14,"Salsa di pomodoro, mozzarella di bufala, funghi porcini, salsiccia, granella di nocciole, scagliette di grana padano DOP, olio evo, basilico"]]},
@@ -1080,7 +1080,7 @@ function openSheet(id,from){const it=ITEMS[id],c=CAT[id];shId=id;shQ=1;shSenza=n
   document.getElementById("shTags").innerHTML=tg?`<span class="tags">${tg}</span> <span class="sh-tagtxt">${lbl}</span>`:"";
   document.getElementById("shDesc").textContent=it.desc||"";
   const w=document.getElementById("shImpWrap");w.hidden=it.kind!=="pizza";
-  if(it.kind==="pizza"){const d=defImp(it);const cons=it.tip==="Etna"?"Etna":it.tip==="cereali"?"Ai cereali":null;document.getElementById("shImp").innerHTML=CONFIG.impasti.map((o,k)=>`<label><input type="radio" name="shimp" id="shimp-${k}" value="${o}"${o===d?" checked":""}><span>${o}${impSup(o)?" +"+euro(impSup(o)):""}${o===cons?" <em>consigliato</em>":""}</span></label>`).join("");document.getElementById("shImp").querySelectorAll("input").forEach(r=>r.addEventListener("change",shPrice))}
+  if(it.kind==="pizza"){const d=defImp(it);const cons=it.tip==="cereali"?"Ai cereali":null;document.getElementById("shImp").innerHTML=CONFIG.impasti.map((o,k)=>`<label><input type="radio" name="shimp" id="shimp-${k}" value="${o}"${o===d?" checked":""}><span>${o}${impSup(o)?" +"+euro(impSup(o)):""}${o===cons?" <em>consigliato</em>":""}</span></label>`).join("");document.getElementById("shImp").querySelectorAll("input").forEach(r=>r.addEventListener("change",shPrice))}
   const isPizza=it.kind==="pizza";
   document.getElementById("shSenzaWrap").hidden=!isPizza&&!VARIANTI[id];if(VARIANTI[id]){document.querySelector("#shSenzaWrap h4, #shSenzaWrap .lab")&&(document.querySelector("#shSenzaWrap h4, #shSenzaWrap .lab").textContent="Scegli il gusto");document.getElementById("shSenza").innerHTML=VARIANTI[id].map((n,k)=>`<label class="senza"><input type="radio" name="shgusto" value="${n}"${k===0?" checked":""}><span>${n}</span></label>`).join("")}
   document.getElementById("shExtraWrap").hidden=!isPizza;

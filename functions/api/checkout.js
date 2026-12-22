@@ -4,7 +4,7 @@ const ITEMS={"tramonto": {"name": "Tramonto", "price": 11.0}, "patatine": {"name
 const EXTRA={"Cipolla": 1.0, "Cipolletta": 1.0, "Olive nere": 1.0, "Funghi champignon": 1.0, "Melanzane": 1.0, "Zucchine": 1.0, "Peperoni": 1.0, "Patate al forno": 1.0, "Rucola": 1.0, "Pomodoro ciliegino": 1.0, "Friarielli": 1.0, "Radicchio": 1.0, "Uovo": 1.0, "Mozzarella fiordilatte extra": 2.0, "Provola affumicata": 1.5, "Grana padano DOP": 1.5, "Gorgonzola": 1.5, "Ricotta salata": 1.5, "Prosciutto cotto": 1.5, "Salame piccante": 1.5, "Salsiccia": 1.5, "Tonno": 1.5, "Acciughe": 1.5, "Würstel": 1.5, "Bufala DOP": 2.5, "Crudo di Parma": 2.0, "Guanciale croccante": 1.5, "Funghi porcini": 2.0, "Pistacchio": 1.0, "Granella di nocciole": 1.0};
 const ZONE={"Milo":1,"Sant'Alfio":1.5,"Zafferana Etnea":1.5,"Altri paesi":2};
 const PIZZE=new Set(["tramonto", "biancaneve", "tedesca", "vulcanica", "norma", "ionica", "capricciosa", "parmigiana", "vegetariana", "quattro", "parma", "carrettiera", "pistacchiosa", "versante", "margherita", "giallognola", "inversa", "provolata", "sfiziusa", "sbampanti", "curiosa", "salatazza", "mungibeddu"]);
-const SUPP={"Etna":2.5,"Ai cereali":2.5};
+const SUPP={"Ai cereali":2.5};
 const cents=e=>Math.round(e*100);
 export async function onRequestPost({request,env}){
   if(!env.STRIPE_SECRET_KEY)return Response.json({error:"Pagamenti online non ancora attivi."},{status:503});
